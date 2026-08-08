@@ -1,19 +1,42 @@
+import { render } from "@gnim-js/gtk4"
 import Adw from "gi://Adw"
-import PreferencesPage from "./PreferencesPage"
+import { createContext } from "gnim"
+import { createDomain, type GettextDomain } from "gnim/intl"
+import { createSettings, type CreateSettings } from "gnim/schema"
+import { extensionSchema } from "org.gnome.shell.extensions.auto-always-on-top.gschema"
 import { ExtensionPreferences } from "resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js"
-import { This, createRoot } from "gnim"
-import { createExtensionSettings, SettingsContext } from "~schemas"
+import PreferencesPage from "./PreferencesPage"
+
+interface PrefsContext {
+  gettext: GettextDomain
+  settings: CreateSettings<typeof extensionSchema>
+  window: Adw.PreferencesWindow
+}
+
+const PrefsContext = createContext<PrefsContext | null>(null)
+
+export function usePrefs() {
+  const ctx = PrefsContext.use()
+  if (!ctx) throw Error("missing PrefsContext")
+  return ctx
+}
 
 export default class extends ExtensionPreferences {
   async fillPreferencesWindow(window: Adw.PreferencesWindow): Promise<void> {
-    const settings = createExtensionSettings(this.getSettings())
+    const settings = createSettings(this.getSettings(), extensionSchema)
+    const gettext = createDomain(this)
 
-    createRoot((dispose) => (
-      <This this={window} onCloseRequest={dispose}>
-        <SettingsContext value={settings}>
-          {() => <PreferencesPage window={window} />}
-        </SettingsContext>
-      </This>
-    ))
+    const dispose = render(() => {
+      return (
+        <PrefsContext value={{ settings, gettext, window }}>
+          <Adw.PreferencesWindow
+            construct={window}
+            onCloseRequest={() => (dispose(), false)}
+          >
+            <PreferencesPage />
+          </Adw.PreferencesWindow>
+        </PrefsContext>
+      )
+    })
   }
 }

@@ -1,27 +1,22 @@
 {
+  "name": "auto-always-on-top",
   "type": "module",
-  "scripts": {
-    "build": "./make.nu build",
-    "localinstall": "./make.nu install",
-    "dev": "./make.nu test",
-    "pack": "./make.nu pack"
+  "dependencies": {
+    "@gnim-js/gnome-shell": "^2.0.0-beta.11",
+    "@gnim-js/gtk4": "^2.0.0-beta.11",
+    "gnim": "^2.0.0-beta.11"
   },
   "devDependencies": {
-    "@girs/adw-1": "latest",
-    "@girs/gjs": "latest",
-    "@girs/gnome-shell": "latest",
-    "esbuild": "latest",
-    "nushell": "latest"
+    "nushell": "latest",
+    "rolldown": "^1.2.2"
   },
-  "dependencies": {
-    "gnim": "latest",
-    "gnim-schemas": "latest",
-    "~dbus": "link:src/dbus",
-    "~schemas": "link:src/schemas"
+  "scripts": {
+    "types": "nu ./scripts.nu types",
+    "build": "nu ./scripts.nu build",
+    "dev": "nu ./scripts.nu dev",
+    "gettext": "nu ./scripts.nu gettext",
+    "pack": "nu ./scripts.nu pack"
   },
-  "workspaces": [
-    "src/*"
-  ],
   "prettier": {
     "semi": false,
     "printWidth": 90,

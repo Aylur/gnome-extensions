@@ -1,9 +1,8 @@
-import { defineSchemaList, Schema } from "gnim-schemas"
+import { defineSchemaList, Schema } from "gnim/schema"
 
-const id = "@domain@"
-const path = `/${id.replaceAll(".", "/")}/`
+const ID = "org.gnome.shell.extensions.auto-always-on-top"
 
-export const extensionSchema = new Schema({ id, path })
+export const extensionSchema = new Schema(ID)
   .key("whitelist-mode", "b", {
     default: false,
     summary: "Wether the filter list should behave as a whitelist or blacklist",

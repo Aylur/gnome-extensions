@@ -1,6 +1,8 @@
+import "@gnim-js/gnome-shell"
 import { Extension } from "resource:///org/gnome/shell/extensions/extension.js"
-import { createExtensionSettings } from "~schemas"
-import WindowPicker from "~dbus/WindowPicker"
+import WindowPicker from "../WindowPicker"
+import { createSettings } from "gnim/schema"
+import { extensionSchema } from "org.gnome.shell.extensions.auto-always-on-top.gschema"
 
 export default class AutoAlwaysOnTop extends Extension {
   declare private handler: number
@@ -16,11 +18,11 @@ export default class AutoAlwaysOnTop extends Extension {
     this.windowPicker = new WindowPicker()
     this.windowPicker.serve()
 
-    const s = createExtensionSettings(this.getSettings())
+    const s = createSettings(this.getSettings(), extensionSchema)
 
     this.handler = global.display.connect("window-created", (_, w) => {
-      const whiteMode = s.whitelistMode.peek()
-      const list = whiteMode ? s.whitelist.peek() : s.blacklist.peek()
+      const whiteMode = s.whitelistMode()
+      const list = whiteMode ? s.whitelist() : s.blacklist()
 
       const found = list.some((name) => name === w.wmClass)
 

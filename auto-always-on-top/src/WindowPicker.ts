@@ -26,7 +26,7 @@ export default class WindowPicker extends Service {
     })
 
     return new Promise((resolve, reject) => {
-      inspector.connect("target", (_: typeof Inspector, target: Clutter.Actor) => {
+      inspector.connect("target", (_, target: Clutter.Actor) => {
         // Remove the red border effect when the window is picked.
         for (const effect of target.get_effects()) {
           if (effect.toString().includes("lookingGlass_RedBorderEffect")) {
@@ -50,7 +50,7 @@ export default class WindowPicker extends Service {
           return reject(new WindowNotFound("Could not find Meta.WindowActor"))
         }
 
-        const wmClass = actor.metaWindow.get_wm_class_instance()
+        const wmClass = actor.get_meta_window()?.get_wm_class_instance()
 
         if (wmClass) {
           return resolve([wmClass])

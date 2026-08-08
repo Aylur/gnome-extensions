@@ -1,12 +1,13 @@
 import Adw from "gi://Adw"
 import Gtk from "gi://Gtk"
-import { gettext as _ } from "resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js"
-import { createMemo, For } from "gnim"
-import { useSettings } from "~schemas"
-import WindowPicker from "~dbus/WindowPicker"
+import { computed, For } from "gnim"
+import { usePrefs } from "prefs"
+import WindowPicker from "WindowPicker"
 
-export default function PreferencesPage(props: { window: Adw.PreferencesWindow }) {
+export default function PreferencesPage() {
   let listEdited = 0
+
+  const { window, settings, gettext: t } = usePrefs()
 
   const {
     whitelistMode,
@@ -15,9 +16,9 @@ export default function PreferencesPage(props: { window: Adw.PreferencesWindow }
     setWhitelist,
     blacklist,
     setBlacklist,
-  } = useSettings()
+  } = settings
 
-  const list = createMemo(() => (whitelistMode() ? whitelist() : blacklist()))
+  const list = computed(() => (whitelistMode() ? whitelist() : blacklist()))
 
   function setList(value: string[]) {
     if (whitelistMode.peek()) {
@@ -50,9 +51,9 @@ export default function PreferencesPage(props: { window: Adw.PreferencesWindow }
       const [name] = await proxy.Pick()
       if (name) setItem(name, index)
     } catch (error) {
-      props.window.add_toast(
+      window.add_toast(
         new Adw.Toast({
-          title: _("Could not find window"),
+          title: t("Could not find window"),
           timeout: 1000,
         }),
       )
@@ -64,30 +65,30 @@ export default function PreferencesPage(props: { window: Adw.PreferencesWindow }
   return (
     <Adw.PreferencesPage>
       <Adw.PreferencesGroup
-        title={whitelistMode((w) =>
-          w ? _("Whitelisted items") : _("Blacklisted items"),
+        title={whitelistMode.as((w) =>
+          w ? t("Whitelisted items") : t("Blacklisted items"),
         )}
-        description={whitelistMode((w) =>
+        description={whitelistMode.as((w) =>
           w
-            ? _(
+            ? t(
                 'In whitelist mode no window is automatically "Always on Top", but only the ones specified in the list below.',
               )
-            : _(
+            : t(
                 'In blacklist mode every window is automatically "Always on Top", but the ones listed below are not.',
               ),
         )}
       >
-        <Gtk.Box $type="header-suffix" valign={Gtk.Align.CENTER} spacing={6}>
+        <Gtk.Box slot="header-suffix" valign={Gtk.Align.CENTER} spacing={6}>
           <Gtk.Button onClicked={addItem}>
             <Gtk.Box>
               <Gtk.Image iconName="list-add-symbolic" />
-              <Gtk.Label label={_("Add item")} />
+              <Gtk.Label label={t("Add item")} />
             </Gtk.Box>
           </Gtk.Button>
         </Gtk.Box>
 
         <Adw.SwitchRow
-          title={_("Enable Whitelist Mode")}
+          title={t("Enable Whitelist Mode")}
           active={whitelistMode}
           onNotifyActive={({ active }) => setWhitelistMode(active)}
         />
@@ -96,21 +97,21 @@ export default function PreferencesPage(props: { window: Adw.PreferencesWindow }
           {(name, index) => (
             <Adw.EntryRow
               showApplyButton
-              title={_("Window class")}
+              title={t("Window class")}
               text={name}
               onApply={({ text }) => setItem(text, index.peek())}
               onEntryActivated={({ text }) => setItem(text, index.peek())}
-              $={(self) => index.peek() === listEdited && self.grab_focus()}
+              ref={(self) => index.peek() === listEdited && self.grab_focus()}
             >
               <Gtk.Button
-                $type="prefix"
+                slot="prefix"
                 class="flat"
                 valign={Gtk.Align.CENTER}
                 iconName="find-location-symbolic"
                 onClicked={() => pickClass(index.peek())}
               />
               <Gtk.Button
-                $type="suffix"
+                slot="suffix"
                 class="flat destructive-action"
                 valign={Gtk.Align.CENTER}
                 iconName="user-trash-symbolic"
