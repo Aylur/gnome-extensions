@@ -15,7 +15,7 @@ if (!expression) {
 
 if (GLib.file_test(expression, GLib.FileTest.EXISTS)) {
   const rundir = GLib.get_user_runtime_dir() || "/tmp"
-  const now = GLib.DateTime.new_now_local().format("%H_%M_%S")!
+  const now = GLib.DateTime.new_now_local()!.format("%H_%M_%S")!
   const mod = `${rundir}/gnome-eval${now}.js`
 
   const esbuild = [

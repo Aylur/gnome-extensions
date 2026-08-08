@@ -1,0 +1,5 @@
+minimumReleaseAgeExclude:
+  - "@gnim-js/gnome-shell"
+  - "@gnim-js/gtk4"
+  - "@gnim-js/linux-x64"
+  - gnim

@@ -1,14 +1,20 @@
 {
-  "type": "module",
-  "devDependencies": {
-    "@girs/gjs": "latest",
-    "@girs/gnome-shell": "latest",
-    "esbuild": "latest"
-  },
   "dependencies": {
-    "gnim": "latest"
+    "@gnim-js/gnome-shell": "^2.0.0-beta.11",
+    "@gnim-js/gtk4": "^2.0.0-beta.11",
+    "gnim": "^2.0.0-beta.11"
+  },
+  "devDependencies": {
+    "nushell": "^0.111.0",
+    "rolldown": "1.0.0-rc.15"
+  },
+  "scripts": {
+    "types": "nu ./scripts.nu types",
+    "install": "nu ./scripts.nu install",
+    "dev": "nu ./scripts.nu dev"
   },
   "prettier": {
-    "semi": false
+    "semi": false,
+    "printWidth": 90
   }
 }

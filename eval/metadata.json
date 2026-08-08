@@ -1,7 +1,7 @@
 {
   "name": "Gnome Eval",
-  "description": "Evaluate scripts through DBus",
   "uuid": "gnome-eval@aylur",
-  "url": "https://github.com/aylur/gnome-eval",
-  "shell-version": ["48", "49"]
+  "description": "Evaluate scripts through DBus",
+  "url": "https://github.com/aylur/gnome-extensions",
+  "shell-version": ["48", "49", "50"]
 }

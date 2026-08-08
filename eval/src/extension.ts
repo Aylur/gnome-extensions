@@ -1,7 +1,7 @@
 import Eval from "./Eval"
 
 export default class EvalExtension {
-  eval?: Eval
+  eval: Eval | null = null
 
   enable() {
     this.eval = new Eval()
@@ -10,6 +10,6 @@ export default class EvalExtension {
 
   disable() {
     this.eval?.stop()
-    delete this.eval
+    this.eval = null
   }
 }
