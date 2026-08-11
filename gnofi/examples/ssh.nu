@@ -33,7 +33,7 @@ def search_results [text: string] {
       ]
     }
   } else {
-    [[Label { css:"padding: 9px 10px" text:"No match found" }]]
+    [[Label { style:"padding: 9px 10px" text:"No match found" }]]
   }
 }
 
@@ -46,6 +46,7 @@ def main [] {
         systemd-run --user $env.TERMINAL -e ssh $host
         [close]
       })
+      [exit] => (exit 0)
       [search $text] => [result (search_results $text)]
       _ => [ignore]
     }

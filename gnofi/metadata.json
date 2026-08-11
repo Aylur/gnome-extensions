@@ -2,14 +2,13 @@
   "name": "Gnofi",
   "description": "An extensible launcher, picker, search and command palette",
   "uuid": "gnofi@aylur",
-  "url": "https://github.com/aylur/gnofi-gnome-extension",
+  "url": "https://github.com/aylur/gnome-extensions",
   "settings-schema": "org.gnome.shell.extensions.gnofi",
-  "gettext-domain": "gnofi@aylur",
   "donations": {
     "kofi": "aylur",
     "github": "Aylur",
     "paypal": "KristofDemeter"
   },
-  "version-name": "0.5.2",
-  "shell-version": ["46", "47", "48", "49"]
+  "version-name": "0.6.0",
+  "shell-version": ["46", "47", "48", "49", "50"]
 }

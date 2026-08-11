@@ -17,7 +17,7 @@ let settings = {
 def Dock [] {
   $items | each {|item|
     [Button {
-      css:"padding:12px"
+      style:"padding:12px"
       onClicked:$item
     }
       [Icon {
@@ -28,22 +28,27 @@ def Dock [] {
   }
 }
 
-mut init = false
+mut state = "pre"
 
-while true {
+while $state != "exit" {
   match (head -n 1 | from json -s) {
-    [action $payload] => (do {
+    [action $payload] => {
       systemd-run --user gtk-launch $payload
       [close]
-    })
-    _ => (if (not $init) {
-      $init = true
-      [batch [
-        [settings $settings]
-        [result (Dock)]
-      ]]
-    } else {
+    }
+    [exit] => {
+      $state = "exit"
       [ignore]
+    }
+    _ => (match $state {
+      "pre" => {
+        $state = "post"
+        [batch [
+          [settings $settings]
+          [result (Dock)]
+        ]]
+      }
+      _ => [result (Dock)]
     })
   }
   | to json -r

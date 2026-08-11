@@ -1,38 +1,34 @@
 {
   "type": "module",
-  "version": "0.5.2",
   "homepage": "https://github.com/aylur/gnome-extensions",
   "license": "GPL-3.0-only",
-  "devDependencies": {
-    "@eslint/js": "latest",
-    "@girs/adw-1": "latest",
-    "@girs/girepository-2.0": "latest",
-    "@girs/gjs": "latest",
-    "@girs/gnome-shell": "latest",
-    "@types/mdast": "^4.0.4",
-    "esbuild": "latest",
-    "eslint": "latest",
-    "mdast-util-from-markdown": "^2.0.2",
-    "nushell": "latest",
-    "typescript": "latest",
-    "typescript-eslint": "latest",
-    "unist-util-visit": "^5.0.0"
-  },
   "dependencies": {
-    "gnim": "latest",
-    "gnim-hooks": "latest",
-    "gnim-schemas": "latest",
-    "gnofi": "latest",
-    "~dbus": "link:src/dbus",
-    "~schemas": "link:src/schemas"
+    "@gnim-js/gnome-shell": "^2.0.0-beta.14",
+    "@gnim-js/gtk4": "^2.0.0-beta.14",
+    "fuse.js": "^7.5.0",
+    "gnim": "^2.0.0-beta.14",
+    "gnofi": "github:aylur/marble#path:/packages/gnofi"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@stylistic/eslint-plugin": "^5.10.0",
+    "@types/mdast": "^4.0.4",
+    "esbuild": "^0.28.0",
+    "eslint": "^10.8.1",
+    "mdast-util-from-markdown": "^2.0.3",
+    "nushell": "^0.111.0",
+    "prettier": "^3.9.6",
+    "rolldown": "^1.2.0",
+    "typescript": "^6.0.0",
+    "typescript-eslint": "^8.66.0",
+    "unist-util-visit": "^5.1.0"
   },
   "scripts": {
-    "dev": "./make.nu dev",
-    "build": "./make.nu build",
-    "pack": "./make.nu pack",
-    "gettext": "./make.nu gettext",
-    "localinstall": "./make.nu install",
-    "lint": "eslint"
+    "types": "nu ./scripts.nu types",
+    "build": "nu ./scripts.nu build",
+    "lint": "ESLINT_FLAGS=\"unstable_native_nodejs_ts_config\" eslint",
+    "dev": "nu ./scripts.nu dev",
+    "typecheck": "tsc --noEmit"
   },
   "prettier": {
     "semi": false,

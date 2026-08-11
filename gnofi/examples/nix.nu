@@ -40,14 +40,14 @@ def result []: list<record> -> list {
       canFocus:true
       xExpand:true
       onClicked:$pkg.key
-      css:"padding:5px"
+      style:"padding:5px"
     }
       [Box { xExpand:true vertical:true }
         [Box { }
           [Label {
             xExpand:true
             text:$pkg.key
-            css:"font-weight:bold;text-size:1.1em;"
+            style:"font-weight:bold;text-size:1.1em;"
           }]
           [Label {
             text:$pkg.version
@@ -64,7 +64,7 @@ def result []: list<record> -> list {
 
 def initial-result [] {
   [Box {
-    css:"margin-top:6px;margin-bottom:2px"
+    style:"margin-top:6px;margin-bottom:2px"
     xAlign:center
     xExpand:true
   }
@@ -76,7 +76,7 @@ def initial-result [] {
     [Label {
       text:"Start typing to search..."
       yAlign:center
-      css:"font-weight:bold;text-size:1.1em;margin-left:4px"
+      style:"font-weight:bold;text-size:1.1em;margin-left:4px"
     }]
   ]
 }

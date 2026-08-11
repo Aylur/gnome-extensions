@@ -4,7 +4,7 @@ import WindowPicker from "../WindowPicker"
 import { createSettings } from "gnim/schema"
 import { extensionSchema } from "org.gnome.shell.extensions.auto-always-on-top.gschema"
 
-export default class AutoAlwaysOnTop extends Extension {
+export default class extends Extension {
   declare private handler: number
   declare private windowPicker?: WindowPicker
 

@@ -67,7 +67,7 @@ rendered into.
 - **breakpoint:** `number` The number of results in a row/column.
 - **gap:** `number` The gap between result items.
 - **margin:** `[number, number, number, number]` The margin around the Grid. It
-  is in CSS style: top, right, left, bottom.
+  is in CSS style: top, right, bottom, left.
 - **homogeneous:** `boolean` Whether the rows and columns are homogeneously
   sized. It is `true` by default.
 

@@ -1,13 +1,38 @@
 {
   "compilerOptions": {
-    "useDefineForClassFields": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "useDefineForClassFields": false,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+
     "module": "ES2022",
-    "target": "ES2020",
-    "lib": ["ES2024"],
-    "moduleResolution": "bundler",
-    "outDir": "./dist",
-    "noEmit": true,
+    "target": "ES2024",
+    "lib": ["ESNext"],
+
+    "inlineSourceMap": true,
+    "outDir": "dist",
+    "moduleResolution": "Bundler",
+
+    "skipLibCheck": true,
     "strict": true,
-    "jsx": "react-jsx"
-  }
+    "noUncheckedIndexedAccess": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitOverride": true,
+
+    "jsx": "react-jsx",
+    "jsxImportSource": "gnim",
+
+    "types": ["gi", "gnim"],
+    "typeRoots": ["./.gnim/types"],
+
+    "paths": {
+      "#extension/*": ["./src/extension/*"],
+      "#gnofi": ["./src/gnofi/index.ts"],
+      "#prefs/*": ["./src/prefs/*"],
+      "#schema": ["./src/schema.ts"],
+      "#dbus": ["./src/dbus.ts"]
+    }
+  },
+  "include": ["prefs.ts", "extension.ts", "./src/**/*"]
 }

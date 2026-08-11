@@ -10,7 +10,7 @@ declare module "resource:///org/gnome/shell/ui/main.js" {
 
 declare module "resource:///org/gnome/shell/ui/lookingGlass.js" {
   import type { LookingGlass } from "resource:///org/gnome/shell/ui/main.js"
-  import type GObject from "gi://GObject?version=2.0"
+  import type GObject from "gi://GObject"
   import type Clutter from "gi://Clutter"
 
   class Inspector extends GObject.Object {

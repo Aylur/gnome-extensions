@@ -76,7 +76,7 @@ gdbus call \
   --dest org.gnome.Shell.Extensions.Gnofi \
   --object-path /org/gnome/Shell/Extensions/Gnofi \
   --method org.gnome.Shell.Extensions.Gnofi.Extension.Open \
-  "" \ # text to fill the text entry
+  "" # text to fill the text entry
 ```
 
 > [!TIP]
@@ -116,6 +116,6 @@ echo "${leader}cmd"
 > [!NOTE]
 >
 > The
-> [IPC documentation](https://github.com/Aylur/gnome-extension/blob/main/gnofi/docs/IPC.md)
+> [IPC documentation](https://github.com/Aylur/gnome-extensions/blob/main/gnofi/docs/IPC.md)
 > in the preferences window currently cannot be translated. If there is
 > interest, I'll implement it.

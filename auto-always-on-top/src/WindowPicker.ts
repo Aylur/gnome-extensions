@@ -10,7 +10,7 @@ class WindowNotFound extends Error {
   }
 }
 
-@iface(DOMAIN)
+@iface(DOMAIN, { GTypeName: "AutoAlwaysOnTopWindowPicker" })
 export default class WindowPicker extends Service {
   @methodAsync([], ["s"])
   async Pick(): Promise<[string]> {

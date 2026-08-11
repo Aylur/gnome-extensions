@@ -18,7 +18,6 @@
       border: none;
       margin: 0;
       padding: 10px 0;
-
       selection-background-color: st-transparentize(-st-accent-color, 0.7);
     }
   }
@@ -29,7 +28,7 @@
 
   .gnofi-no-match-label {
     font-weight: bold;
-    text-size: 1.1em;
+    font-size: 1.1em;
     margin-top: 6px;
     margin-bottom: 2px;
   }

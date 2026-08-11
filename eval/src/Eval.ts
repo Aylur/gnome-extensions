@@ -3,7 +3,7 @@ import { Service, iface, methodAsync } from "gnim/dbus"
 
 const DOMAIN = "org.gnome.Shell.Extensions.GnomeEval"
 
-@iface(DOMAIN)
+@iface(DOMAIN, { GTypeName: "GnomeEval" })
 export default class Eval extends Service {
   modulesLoaded = new Set<string>()
 
