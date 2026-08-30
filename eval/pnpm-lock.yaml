@@ -9,14 +9,14 @@ importers:
   .:
     dependencies:
       '@gnim-js/gnome-shell':
-        specifier: ^2.0.0-beta.11
-        version: 2.0.0-beta.11
+        specifier: ^2.0.0-beta.14
+        version: 2.0.0-beta.14
       '@gnim-js/gtk4':
-        specifier: ^2.0.0-beta.11
-        version: 2.0.0-beta.11
+        specifier: ^2.0.0-beta.14
+        version: 2.0.0-beta.14
       gnim:
-        specifier: ^2.0.0-beta.11
-        version: 2.0.0-beta.11
+        specifier: ^2.0.0-beta.14
+        version: 2.0.0-beta.14
     devDependencies:
       nushell:
         specifier: ^0.111.0
@@ -45,16 +45,16 @@ packages:
   '@formatjs/icu-skeleton-parser@2.1.11':
     resolution: {integrity: sha512-j8cUmOJzVgkHuS0QiQ6ga76UIoLOFSAMWhs7aZJztH3aAdCOAE6vpC8KVvFB4cU10ON0y2/5oOVmPJ43s2lTwA==}
 
-  '@gnim-js/gnome-shell@2.0.0-beta.11':
-    resolution: {integrity: sha512-u1h6x6eJfrpDnEIZ76PiL5WRQel74aayPxKsvkr2/GL0hKgdDag8Udtl8JjrnpIaN6xa5E+Oc4l/9W0YwvyCXQ==}
+  '@gnim-js/gnome-shell@2.0.0-beta.14':
+    resolution: {integrity: sha512-z9ZDbHdNH3y/UdQsSSRZF5RfEQ3QKT/roQSg8FxchgLk3tICmNzKg9BQXY6PGATCsQSpv92dJo8h8y0LvdpK0A==}
     engines: {gjs: '>=1.83.0'}
 
-  '@gnim-js/gtk4@2.0.0-beta.11':
-    resolution: {integrity: sha512-1B3TAzSfkOl8NKHUhNvUFIFJYoCI2cpcT6jCksU82TI8ZMBNimAIoGV9jqBtQaQ9pI1/NQwAn2SdVCSX6TKJ/A==}
+  '@gnim-js/gtk4@2.0.0-beta.14':
+    resolution: {integrity: sha512-sWP2nc2IxJNfdwrnfCUYqxK8WaEu6OZ4itfV/OmufmaMNIFVwBa/f9d0cpWn6elFdCYWW9ym6BnVTIK4heuhXw==}
     engines: {gjs: '>=1.83.0'}
 
-  '@gnim-js/linux-x64@2.0.0-beta.11':
-    resolution: {integrity: sha512-+gLGyjGKNXYPWZiTyqJZFWKDX+uGXLibhMLs+3JmHIY93WygwCfn3STRVWXCHbs39X3VMxc9Uj/ZG6znIYFQhw==}
+  '@gnim-js/linux-x64@2.0.0-beta.14':
+    resolution: {integrity: sha512-I3fm0vZ60TIWq4YjIfibnQZQgHkQbvLyRvcz0QEmOeGzDtUar3UIDVxJPdbwDLk0A3g0taPp2UGFhVfVbHfLQw==}
     cpu: [x64]
     os: [linux]
 
@@ -209,8 +209,8 @@ packages:
   '@tybys/wasm-util@0.10.3':
     resolution: {integrity: sha512-F3fo1MYrRJYL3zER0OUOmkutjr1Vp23m7OsSgp7nq4SP6OqX6C/56XFIPAl5bt3zaBRjmW7SGz3u/6LwFpYcOg==}
 
-  gnim@2.0.0-beta.11:
-    resolution: {integrity: sha512-47qpfKXi2Cj/Jbyy57OjcXfN6RhVe/OeGKmf61DEK/+BKZtvXfftghXSVCY/MUYpfD+6sS/SrFGgIgUXI4Sbhg==}
+  gnim@2.0.0-beta.14:
+    resolution: {integrity: sha512-G/8PvRjCznZmvRWnOFlkiCSk/Aa/FJL3F2JyGmeXzqbe4SrtTSsPfuy5lBH5IEmvQItPsA2iA2D0o0ZJzVbeMw==}
     engines: {gjs: '>=1.83.0'}
     hasBin: true
 
@@ -256,15 +256,15 @@ snapshots:
 
   '@formatjs/icu-skeleton-parser@2.1.11': {}
 
-  '@gnim-js/gnome-shell@2.0.0-beta.11':
+  '@gnim-js/gnome-shell@2.0.0-beta.14':
     dependencies:
-      gnim: 2.0.0-beta.11
+      gnim: 2.0.0-beta.14
 
-  '@gnim-js/gtk4@2.0.0-beta.11':
+  '@gnim-js/gtk4@2.0.0-beta.14':
     dependencies:
-      gnim: 2.0.0-beta.11
+      gnim: 2.0.0-beta.14
 
-  '@gnim-js/linux-x64@2.0.0-beta.11':
+  '@gnim-js/linux-x64@2.0.0-beta.14':
     optional: true
 
   '@napi-rs/wasm-runtime@1.2.2(@emnapi/core@1.9.2)(@emnapi/runtime@1.9.2)':
@@ -356,11 +356,11 @@ snapshots:
       tslib: 2.8.1
     optional: true
 
-  gnim@2.0.0-beta.11:
+  gnim@2.0.0-beta.14:
     dependencies:
       intl-messageformat: 11.2.13
     optionalDependencies:
-      '@gnim-js/linux-x64': 2.0.0-beta.11
+      '@gnim-js/linux-x64': 2.0.0-beta.14
 
   intl-messageformat@11.2.13:
     dependencies:

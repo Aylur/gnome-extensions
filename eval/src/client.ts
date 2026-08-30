@@ -1,11 +1,15 @@
 #!/usr/bin/env -S gjs -m
 
 import GLib from "gi://GLib"
-import Eval from "./Eval"
+import { Eval, NAME, OBJECT_PATH } from "./Eval"
 import { gettext as t } from "gettext"
 import { exit } from "system"
 
-const proxy = await new Eval().proxy()
+const proxy = await Eval.proxy({
+  name: NAME,
+  objectPath: OBJECT_PATH,
+})
+
 const expression = ARGV[0]
 
 if (!expression) {
