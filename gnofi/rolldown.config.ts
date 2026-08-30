@@ -1,4 +1,4 @@
-import { defineConfig } from "rolldown"
+import { base, defineConfig } from "../rolldown.base"
 import { url } from "./metadata.json"
 
 declare global {
@@ -15,28 +15,10 @@ const version = process.env.GNOFI_VERSION ?? "dirty"
 const devel = process.env.GNOFI_DEVEL === "true"
 
 export default defineConfig({
+  ...base,
   input: ["extension.ts", "prefs.ts"],
-  tsconfig: "tsconfig.json",
-  external: /^(gi|resource):/,
-  output: {
-    dir: "dist",
-    format: "esm",
-    preserveModules: true,
-    comments: true,
-  },
-  treeshake: {
-    moduleSideEffects: false,
-  },
   transform: {
-    decorator: {
-      emitDecoratorMetadata: true,
-      legacy: true,
-    },
-    jsx: {
-      runtime: "automatic",
-      importSource: "gnim",
-      pure: false,
-    },
+    ...base.transform,
     define: {
       "import.meta.VERSION": JSON.stringify(version),
       "import.meta.DEVEL": String(devel),

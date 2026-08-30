@@ -5,13 +5,13 @@
     "gnim": "^2.0.0-beta.14"
   },
   "devDependencies": {
-    "nushell": "^0.111.0",
-    "rolldown": "1.0.0-rc.15"
+    "nushell": "^0.111.0"
   },
   "scripts": {
     "types": "nu ./scripts.nu types",
     "install": "nu ./scripts.nu install",
-    "dev": "nu ./scripts.nu dev"
+    "dev": "nu ./scripts.nu dev",
+    "build": "nu ./scripts.nu build"
   },
   "prettier": {
     "semi": false,

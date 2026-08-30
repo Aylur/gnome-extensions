@@ -1,6 +1,6 @@
 #!/usr/bin/env nu
 
-let UUID = open metadata.json | get uuid
+use ../script.nu
 
 def "main build" [--version: string] {
     rm -rf dist
@@ -14,11 +14,9 @@ def "main build" [--version: string] {
         "dirty"
     })
 
-
     with-env { GNOFI_VERSION: $version, GNOFI_DEVEL: $devel } {
-        rolldown --config rolldown.config.ts
+        script rolldown
     }
-
 
     # rolldown does not support css
     (esbuild
@@ -36,54 +34,30 @@ def "main build" [--version: string] {
     rm dist/src/prefs/data/index.ts
     # cp -r po/*.po dist/po
 
-    $env.ESLINT_FLAGS = "unstable_native_nodejs_ts_config"
-    eslint --fix --config eslint.dist.config.ts dist
-    prettier --write dist --ignore-path /dev/null --with-node-modules
+    script format-dist
 }
 
 def "main types" [] {
-    mkdir .gnim
-
-    let latest_ver = open metadata.json | get shell-version | last
-    let gnome_gir = $"node_modules/@gnim-js/gnome-shell/gir-1.0/gnome($latest_ver)"
-
-    flatpak run --command=cp --filesystem=home org.gnome.Sdk -r /usr/share/gir-1.0 ./.gnim/girs
-    gnim types -d $gnome_gir -d ./.gnim/girs --alias -i Gtk-3.0 -i Gdk-3.0
+    script types
 }
 
 def "main install" [] {
-    let path = $"($env.HOME)/.local/share/gnome-shell/extensions/($UUID)"
-
-    rm -rf $path
-    cp -r dist $path
-    rm -rf dist
+    script install
 }
 
 def "main dev" [] {
     main build
-    main install
-    dbus-run-session gnome-shell --devkit --wayland
+    script install
+    script run-shell
 }
 
 def "main gettext" [] {
-    mkdir po
-
-    let files = git ls-files "*.ts" "*.tsx" | split row "\n"
-
-    (xgettext ...$files
-        --from-code=UTF-8
-        --output=$"po/($UUID).pot"
-        --language=JavaScript
-        --keyword=p:1c,2
-        --keyword=t
-        --keyword=n:1,2
-    )
+    script gettext
 }
 
 def "main pack" [] {
     main build
-    cd dist/
-    ^zip -r $"($UUID).shell-extension.zip" .
+    script pack
 }
 
 def main [] {

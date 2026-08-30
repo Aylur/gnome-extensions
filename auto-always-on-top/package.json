@@ -7,8 +7,7 @@
     "gnim": "^2.0.0-beta.14"
   },
   "devDependencies": {
-    "nushell": "latest",
-    "rolldown": "^1.2.2"
+    "nushell": "latest"
   },
   "scripts": {
     "types": "nu ./scripts.nu types",

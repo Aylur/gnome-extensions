@@ -6,7 +6,7 @@ import { defineConfig } from "eslint/config"
 export default defineConfig(
   { ignores: ["!**/node_modules/"] },
   {
-    files: ["dist/**/*.js"],
+    files: ["**/dist/**/*.js"],
     plugins: { "@stylistic": stylistic },
     rules: {
       "@stylistic/padding-line-between-statements": [
