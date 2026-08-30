@@ -26,14 +26,14 @@ interface GridProps {
 const Orientation = (name: string, flags: ParamFlags) =>
   ParamSpec.enum(name, "", "", flags, Clutter.Orientation, Clutter.Orientation.HORIZONTAL)
 
-@register
+@register({ GTypeName: "GnofiGridPadding" })
 class GridPadding extends St.Widget {
   constructor() {
     super({ xExpand: true, yExpand: true })
   }
 }
 
-@register
+@register({ GTypeName: "GnofiGrid" })
 export default class Grid extends St.Widget implements Buildable {
   declare $readableProperties: St.Widget.ReadableProperties & GridProps
   declare $writableProperties: St.Widget.WritableProperties & GridProps

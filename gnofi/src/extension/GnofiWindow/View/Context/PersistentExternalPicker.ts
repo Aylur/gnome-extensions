@@ -2,7 +2,7 @@ import { register } from "gnim/gobject"
 import { ExternalPicker } from "./ExternalPicker"
 import { errorStr, subprocess } from "./subprocess"
 
-@register()
+@register({ GTypeName: "GnofiPersistentExternalPicker" })
 export class PersistentExternalPicker extends ExternalPicker {
   declare private proc?: ReturnType<typeof subprocess>
 

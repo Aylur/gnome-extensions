@@ -9,6 +9,8 @@ export default defineConfig(
     files: ["**/dist/**/*.js"],
     plugins: { "@stylistic": stylistic },
     rules: {
+      "no-var": "error",
+      "prefer-const": "warn",
       "@stylistic/padding-line-between-statements": [
         "error",
         { blankLine: "always", prev: "import", next: "*" },

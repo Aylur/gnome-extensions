@@ -13,7 +13,7 @@ interface EntryRowProps {
   explanation: string
 }
 
-@register
+@register({ GTypeName: "GnofiEntryRow" })
 export default class EntryRow extends Adw.EntryRow {
   declare $readableProperties: Adw.EntryRow.ReadableProperties & EntryRowProps
   declare $writableProperties: Adw.EntryRow.WritableProperties & EntryRowProps

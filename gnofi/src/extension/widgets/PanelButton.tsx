@@ -16,10 +16,10 @@ interface PanelButtonProps extends GObject.ConstructorProps<St.Widget> {
   name: string
 }
 
-@register
+@register({ GTypeName: "GnofiPanelButtonPopupContent" })
 class PanelButtonPopupContent extends St.Bin {}
 
-@register()
+@register({ GTypeName: "GnofiPanelButton" })
 export default class PanelButton extends PanelMenu.Button {
   static PopupContent = PanelButtonPopupContent
 

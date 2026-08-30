@@ -3,7 +3,7 @@ import { request, errorStr } from "./subprocess"
 import { ExternalPicker } from "./ExternalPicker"
 import Gio from "gi://Gio"
 
-@register()
+@register({ GTypeName: "GnofiTransientExternalPicker" })
 export class TransientExternalPicker extends ExternalPicker {
   private cancellable?: Gio.Cancellable = new Gio.Cancellable()
 

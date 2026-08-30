@@ -44,7 +44,7 @@ function isFocusTarget(target: unknown): target is Gnofi.FocusTarget {
 // Support inhibiting keybindings
 // for example to handle `<Ctrl>1` through `<Ctrl>9`
 
-@register
+@register({ GTypeName: "GnofiExternalPicker" })
 export abstract class ExternalPicker extends Picker<unknown> {
   declare $signals: ExternalPicker.SignalSignatures
   declare $readableProperties: ExternalPicker.ReadableProps

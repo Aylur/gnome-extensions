@@ -6,11 +6,13 @@ import { createSettings, type CreateSettings } from "gnim/schema"
 import { extensionSchema } from "org.gnome.shell.extensions.auto-always-on-top.gschema"
 import { ExtensionPreferences } from "resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js"
 import PreferencesPage from "./PreferencesPage"
+import type { Console } from "console"
 
 interface PrefsContext {
   gettext: GettextDomain
   settings: CreateSettings<typeof extensionSchema>
   window: Adw.PreferencesWindow
+  logger: Console
 }
 
 const PrefsContext = createContext<PrefsContext | null>(null)
@@ -25,10 +27,11 @@ export default class extends ExtensionPreferences {
   async fillPreferencesWindow(window: Adw.PreferencesWindow): Promise<void> {
     const settings = createSettings(this.getSettings(), extensionSchema)
     const gettext = createDomain(this)
+    const logger = this.getLogger()
 
     const dispose = render(() => {
       return (
-        <PrefsContext value={{ settings, gettext, window }}>
+        <PrefsContext value={{ settings, gettext, window, logger }}>
           <Adw.PreferencesWindow
             construct={window}
             onCloseRequest={() => (dispose(), false)}

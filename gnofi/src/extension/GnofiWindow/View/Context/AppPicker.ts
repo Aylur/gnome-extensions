@@ -50,7 +50,7 @@ function key(app: GioUnix.DesktopAppInfo, key: string): string[] {
   }
 }
 
-@register
+@register({ GTypeName: "GnofiAppPicker" })
 export class AppPicker extends Picker<GioUnix.DesktopAppInfo> {
   declare static $gtype: GType<AppPicker>
 

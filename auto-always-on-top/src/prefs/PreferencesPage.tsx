@@ -7,7 +7,7 @@ import { NAME, OBJECT_PATH, WindowPicker } from "WindowPicker"
 export default function PreferencesPage() {
   let listEdited = 0
 
-  const { window, settings, gettext: t } = usePrefs()
+  const { logger, window, settings, gettext: t } = usePrefs()
 
   const {
     whitelistMode,
@@ -53,6 +53,7 @@ export default function PreferencesPage() {
       const [name] = await proxy.Pick()
       if (name) setItem(name, index)
     } catch (error) {
+      logger.error(error)
       window.add_toast(
         new Adw.Toast({
           title: t("Could not find window"),
