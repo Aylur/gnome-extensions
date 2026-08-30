@@ -65,7 +65,7 @@ export default function SendMessageDialog({ ref, resolve }: DialogProps<void>) {
             tooltipText={text.as((v) =>
               v.length < 100
                 ? t("The message needs to be at least a 100 characters long")
-                : null,
+                : t("Send an HTTP request to https://inbox.aylur.dev"),
             )}
           >
             <With value={sending}>
