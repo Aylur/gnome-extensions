@@ -2,7 +2,7 @@ import Adw from "gi://Adw"
 import Gtk from "gi://Gtk"
 import { computed, For } from "gnim"
 import { usePrefs } from "prefs"
-import WindowPicker from "WindowPicker"
+import { NAME, OBJECT_PATH, WindowPicker } from "WindowPicker"
 
 export default function PreferencesPage() {
   let listEdited = 0
@@ -44,10 +44,12 @@ export default function PreferencesPage() {
   }
 
   async function pickClass(index: number) {
-    const picker = new WindowPicker()
+    const proxy = new WindowPicker.Proxy({
+      name: NAME,
+      objectPath: OBJECT_PATH,
+    })
 
     try {
-      const proxy = await picker.proxy()
       const [name] = await proxy.Pick()
       if (name) setItem(name, index)
     } catch (error) {
@@ -57,8 +59,6 @@ export default function PreferencesPage() {
           timeout: 1000,
         }),
       )
-    } finally {
-      picker.stop()
     }
   }
 

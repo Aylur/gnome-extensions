@@ -2,9 +2,9 @@
   "name": "auto-always-on-top",
   "type": "module",
   "dependencies": {
-    "@gnim-js/gnome-shell": "^2.0.0-beta.11",
-    "@gnim-js/gtk4": "^2.0.0-beta.11",
-    "gnim": "^2.0.0-beta.11"
+    "@gnim-js/gnome-shell": "^2.0.0-beta.14",
+    "@gnim-js/gtk4": "^2.0.0-beta.14",
+    "gnim": "^2.0.0-beta.14"
   },
   "devDependencies": {
     "nushell": "latest",
