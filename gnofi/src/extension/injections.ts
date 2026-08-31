@@ -26,8 +26,7 @@ function useReplaceOverviewSearch() {
     injectionManager.overrideMethod(searchControllerPrototype, "startSearch", () => {
       return function (e) {
         const event = e as Clutter.Event
-        gnofi.open("")
-        gnofi.text = String.fromCharCode(event.get_key_symbol())
+        gnofi.open(String.fromCharCode(event.get_key_symbol()))
       }
     })
   }

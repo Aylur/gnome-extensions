@@ -73,49 +73,49 @@ export default class extends Extension {
   private openAboutPage: (() => void) | null = null
 
   override enable(): void {
-    const logger = this.getLogger()
-    const t = createDomain(this)
-    const settings = createExtensionSettings(this.getSettings())
-    const gnofi = new Gnofi({ keys: Clutter })
-    const gnofiLogger = createGnofiLogger(settings)
-
-    const onDisable = (this.onDisable = new Set())
-
-    this.openAboutPage = () => {
-      settings.setPreferencesPage("about")
-      this.openPreferences()
-    }
-
-    const gnofiService = new GnofiExtension.Service(() => ({
-      Open(text) {
-        gnofi.open(text)
-      },
-      SendTipMessage: () => {
-        sendNotification({
-          imagePath: gnofiLogoPath,
-          summary: t("Tip"),
-          body: t(
-            'If you want to take advantage of Gnofi\'s extensible features and improve your workflow even more, try clicking the version number in the "About" page.',
-          ),
-          actions: [[t("Open About Page"), () => this.openAboutPage?.()]],
-        })
-      },
-    }))
-
-    const ctx: ExtensionContext = {
-      logger,
-      gettext: t,
-      extension: this,
-      settings,
-      gnofi,
-      gnofiLogger,
-      onDisable(fn) {
-        onDisable.add(fn)
-        return () => onDisable.delete(fn)
-      },
-    }
-
     this.dispose = render(() => {
+      const logger = this.getLogger()
+      const t = createDomain(this)
+      const settings = createExtensionSettings(this.getSettings())
+      const gnofi = new Gnofi({ keys: Clutter })
+      const gnofiLogger = createGnofiLogger(settings)
+
+      const onDisable = (this.onDisable = new Set())
+
+      this.openAboutPage = () => {
+        settings.setPreferencesPage("about")
+        this.openPreferences()
+      }
+
+      const gnofiService = new GnofiExtension.Service(() => ({
+        Open(text) {
+          gnofi.open(text)
+        },
+        SendTipMessage: () => {
+          sendNotification({
+            imagePath: gnofiLogoPath,
+            summary: t("Tip"),
+            body: t(
+              'If you want to take advantage of Gnofi\'s extensible features and improve your workflow even more, try clicking the version number in the "About" page.',
+            ),
+            actions: [[t("Open About Page"), () => this.openAboutPage?.()]],
+          })
+        },
+      }))
+
+      const ctx: ExtensionContext = {
+        logger,
+        gettext: t,
+        extension: this,
+        settings,
+        gnofi,
+        gnofiLogger,
+        onDisable(fn) {
+          onDisable.add(fn)
+          return () => onDisable.delete(fn)
+        },
+      }
+
       useGnofiBusName(() => logger.error(Error(t("Failed to own Gnofi DBus Name"))))
       useExportServiceObjects([gnofiLogger, gnofiService])
 

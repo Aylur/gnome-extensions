@@ -22,7 +22,7 @@ importers:
         version: 2.0.0-beta.16
       gnofi:
         specifier: github:aylur/marble#path:/packages/gnofi
-        version: git+ssh://git@github.com/aylur/marble.git#0ed18932daab16b76b23a905485991365698ae2f&path:/packages/gnofi
+        version: git+ssh://git@github.com/aylur/marble.git#100bb09b19467bbfc01eb8f713b72dbc9e8aa874&path:/packages/gnofi
     devDependencies:
       '@eslint/js':
         specifier: ^10.0.1
@@ -561,8 +561,8 @@ packages:
     engines: {gjs: '>=1.83.0'}
     hasBin: true
 
-  gnofi@git+ssh://git@github.com/aylur/marble.git#0ed18932daab16b76b23a905485991365698ae2f&path:/packages/gnofi:
-    resolution: {commit: 0ed18932daab16b76b23a905485991365698ae2f, path: /packages/gnofi, repo: git@github.com:aylur/marble.git, type: git}
+  gnofi@git+ssh://git@github.com/aylur/marble.git#100bb09b19467bbfc01eb8f713b72dbc9e8aa874&path:/packages/gnofi:
+    resolution: {commit: 100bb09b19467bbfc01eb8f713b72dbc9e8aa874, path: /packages/gnofi, repo: git@github.com:aylur/marble.git, type: git}
     version: 2.0.0
 
   ignore@5.3.2:
@@ -1257,7 +1257,7 @@ snapshots:
     optionalDependencies:
       '@gnim-js/linux-x64': 2.0.0-beta.16
 
-  gnofi@git+ssh://git@github.com/aylur/marble.git#0ed18932daab16b76b23a905485991365698ae2f&path:/packages/gnofi: {}
+  gnofi@git+ssh://git@github.com/aylur/marble.git#100bb09b19467bbfc01eb8f713b72dbc9e8aa874&path:/packages/gnofi: {}
 
   ignore@5.3.2: {}
 

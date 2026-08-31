@@ -36,6 +36,8 @@ export default function GnofiWindow() {
   }
 
   connectSignal(gnofi, "focus", (target) => {
+    if (!gnofi.isOpen) return
+
     if (target === "entry") {
       entry.grab_key_focus()
       modal.keyFocus = entry
