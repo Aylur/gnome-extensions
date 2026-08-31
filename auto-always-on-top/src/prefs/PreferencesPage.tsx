@@ -1,11 +1,13 @@
 import Adw from "gi://Adw"
+import Gio from "gi://Gio"
+import GLib from "gi://GLib"
 import Gtk from "gi://Gtk"
 import { computed, For } from "gnim"
 import { usePrefs } from "prefs"
-import { NAME, OBJECT_PATH, WindowPicker } from "WindowPicker"
+import { CANCELLED_ERROR, NAME, OBJECT_PATH, WindowPicker } from "WindowPicker"
 
 export default function PreferencesPage() {
-  let listEdited = 0
+  let listEdited = -1
 
   const { logger, window, settings, gettext: t } = usePrefs()
 
@@ -29,6 +31,7 @@ export default function PreferencesPage() {
   }
 
   function addItem() {
+    listEdited = list.peek().length
     setList([...list.peek(), ""])
   }
 
@@ -53,6 +56,13 @@ export default function PreferencesPage() {
       const [name] = await proxy.Pick()
       if (name) setItem(name, index)
     } catch (error) {
+      if (
+        error instanceof GLib.Error &&
+        Gio.dbus_error_get_remote_error(error) === CANCELLED_ERROR
+      ) {
+        return
+      }
+
       logger.error(error)
       window.add_toast(
         new Adw.Toast({

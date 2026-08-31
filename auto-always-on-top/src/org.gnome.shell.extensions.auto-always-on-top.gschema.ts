@@ -5,7 +5,7 @@ const ID = "org.gnome.shell.extensions.auto-always-on-top"
 export const extensionSchema = new Schema(ID)
   .key("whitelist-mode", "b", {
     default: false,
-    summary: "Wether the filter list should behave as a whitelist or blacklist",
+    summary: "Whether the filter list should behave as a whitelist or blacklist",
   })
   .key("whitelist", "as", {
     default: [],

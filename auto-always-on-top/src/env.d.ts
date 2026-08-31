@@ -20,5 +20,7 @@ declare module "resource:///org/gnome/shell/ui/lookingGlass.js" {
     }
 
     constructor(lg: LookingGlass)
+
+    _close(): void
   }
 }
