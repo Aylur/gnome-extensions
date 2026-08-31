@@ -9,20 +9,20 @@ importers:
   .:
     dependencies:
       '@gnim-js/gnome-shell':
-        specifier: ^2.0.0-beta.15
-        version: 2.0.0-beta.15
+        specifier: ^2.0.0-beta.16
+        version: 2.0.0-beta.16
       '@gnim-js/gtk4':
-        specifier: ^2.0.0-beta.15
-        version: 2.0.0-beta.15
+        specifier: ^2.0.0-beta.16
+        version: 2.0.0-beta.16
       fuse.js:
         specifier: ^7.5.0
         version: 7.5.0
       gnim:
-        specifier: ^2.0.0-beta.15
-        version: 2.0.0-beta.15
+        specifier: ^2.0.0-beta.16
+        version: 2.0.0-beta.16
       gnofi:
         specifier: github:aylur/marble#path:/packages/gnofi
-        version: git+ssh://git@github.com/aylur/marble.git#c76f3970dfc477e1425fd404f6be08f1b3ea88d8&path:/packages/gnofi
+        version: git+ssh://git@github.com/aylur/marble.git#0ed18932daab16b76b23a905485991365698ae2f&path:/packages/gnofi
     devDependencies:
       '@eslint/js':
         specifier: ^10.0.1
@@ -255,22 +255,22 @@ packages:
   '@formatjs/fast-memoize@3.1.7':
     resolution: {integrity: sha512-zXfhLpvA6T7+efdt9JLbBwZ00tT7NsBMDVnDu8rpHeNNv8KfRZAMo2gkG0k9lK/Nzc//3kJ9pImsfuJxk3KhUA==}
 
-  '@formatjs/icu-messageformat-parser@3.5.16':
-    resolution: {integrity: sha512-kl6b/4D56gjGZi4ZewSmvXbalHwjOUI5ogEHPZqw42goeXTTrL7/yuPzvdrvr0QigDtvaOeb+UeMf62jks43Yg==}
+  '@formatjs/icu-messageformat-parser@3.5.17':
+    resolution: {integrity: sha512-cN9jhVqT7u0K9tix43fhjoUwL0nazyW6zsNIXs2QdPADr+nurPfYyssUiMqcSCGlPcCiqnYVxgSn7zBSuI+5Bg==}
 
   '@formatjs/icu-skeleton-parser@2.1.11':
     resolution: {integrity: sha512-j8cUmOJzVgkHuS0QiQ6ga76UIoLOFSAMWhs7aZJztH3aAdCOAE6vpC8KVvFB4cU10ON0y2/5oOVmPJ43s2lTwA==}
 
-  '@gnim-js/gnome-shell@2.0.0-beta.15':
-    resolution: {integrity: sha512-YPX+au5vb9NjVgfIWIIoCtMoeL4AsK92G9kCYs6RqGSfCV7Y9uzm67reOO+TY0EjbM8+CYHB/1+toXe54dUZIA==}
+  '@gnim-js/gnome-shell@2.0.0-beta.16':
+    resolution: {integrity: sha512-8DyvLdRwR9aDcLKSiDpExbs7QK7lLLBJowKTO9FUlBDJNbFQqg0ovZstqKw/n8cpwuSQMYmM01lYwd+VYpHBFg==}
     engines: {gjs: '>=1.83.0'}
 
-  '@gnim-js/gtk4@2.0.0-beta.15':
-    resolution: {integrity: sha512-URqz77uAGpxmw8WhfuNYoHPEKj2y/f5EiratZpMt68CLMJF1BwIzhFqGuQ1FdN9fTqj23rGTeO6Y6lZo5NiYmw==}
+  '@gnim-js/gtk4@2.0.0-beta.16':
+    resolution: {integrity: sha512-LQzXAWeTvobBmOBRnZ8dyTu+TF7mBLgUPSVSkUBmGWZ7PL1YHIDBPIcg7T6BVJLhJNGuzZ36alO1dd8b01uU7A==}
     engines: {gjs: '>=1.83.0'}
 
-  '@gnim-js/linux-x64@2.0.0-beta.15':
-    resolution: {integrity: sha512-1oeVuf8WyEobnAVTz5pRVsfbH1onKuwgWAJY2uV1Yjgc7cY4+aIXjw1RStWjFRYxcYy5I2CfBgyrMendKWI4Pw==}
+  '@gnim-js/linux-x64@2.0.0-beta.16':
+    resolution: {integrity: sha512-U2Yl4cwB+YDeHvb2FNzxXieP7b9aSBhDQvIrvRHANZ/t8PpulDmT7/5qTOxLnamZjX2JYjpmY06p+DPTcDCSeg==}
     cpu: [x64]
     os: [linux]
 
@@ -556,13 +556,13 @@ packages:
     resolution: {integrity: sha512-XxwI8EOhVQgWp6iDL+3b0r86f4d6AX6zSU55HfB4ydCEuXLXc5FcYeOu+nnGftS4TEju/11rt4KJPTMgbfmv4A==}
     engines: {node: '>=10.13.0'}
 
-  gnim@2.0.0-beta.15:
-    resolution: {integrity: sha512-3up6KuIcyTAsSg6MDNzojuFKh10zHVgVNPrW6d+x4ere1qM3XJXevTI7CHKBBFWM/VUGyzXRcWswDwimUxd93A==}
+  gnim@2.0.0-beta.16:
+    resolution: {integrity: sha512-OWggFvWTF/cNQjcvKoozPaUTcqJpKw5QCS9GhYcb8vmVGjphigHZ1OYZK4w10LVfx7HsPjTTFi87dx/02IQ4fw==}
     engines: {gjs: '>=1.83.0'}
     hasBin: true
 
-  gnofi@git+ssh://git@github.com/aylur/marble.git#c76f3970dfc477e1425fd404f6be08f1b3ea88d8&path:/packages/gnofi:
-    resolution: {commit: c76f3970dfc477e1425fd404f6be08f1b3ea88d8, path: /packages/gnofi, repo: git@github.com:aylur/marble.git, type: git}
+  gnofi@git+ssh://git@github.com/aylur/marble.git#0ed18932daab16b76b23a905485991365698ae2f&path:/packages/gnofi:
+    resolution: {commit: 0ed18932daab16b76b23a905485991365698ae2f, path: /packages/gnofi, repo: git@github.com:aylur/marble.git, type: git}
     version: 2.0.0
 
   ignore@5.3.2:
@@ -577,8 +577,8 @@ packages:
     resolution: {integrity: sha512-JmXMZ6wuvDmLiHEml9ykzqO6lwFbof0GG4IkcGaENdCRDDmMVnny7s5HsIgHCbaq0w2MyPhDqkhTUgS2LU2PHA==}
     engines: {node: '>=0.8.19'}
 
-  intl-messageformat@11.2.13:
-    resolution: {integrity: sha512-JaPaE6TIX+TAS5XLhDUh41geLw4QfBHX4s5pW8Km+L9fVC8HzB9yOuhbh4EMR/F1+8C6b9qk4763Cv+LdOG1kg==}
+  intl-messageformat@11.2.14:
+    resolution: {integrity: sha512-9f2VD1HFuxUvMw0RxsaP8WmMns6JRTnsNB/zghTFrp11ZktiXWwVDeZBPQchBKEmo+Gx/ZhxI7Qht7YglFD4PA==}
 
   is-extglob@2.1.1:
     resolution: {integrity: sha512-SbKbANkN603Vi4jEZv49LeVJMn4yGwsbzZworEoyEiutsN3nJYdbO36zfhGJ6QEDpOZIFkDtnq5JRxmvl3jsoQ==}
@@ -915,21 +915,21 @@ snapshots:
 
   '@formatjs/fast-memoize@3.1.7': {}
 
-  '@formatjs/icu-messageformat-parser@3.5.16':
+  '@formatjs/icu-messageformat-parser@3.5.17':
     dependencies:
       '@formatjs/icu-skeleton-parser': 2.1.11
 
   '@formatjs/icu-skeleton-parser@2.1.11': {}
 
-  '@gnim-js/gnome-shell@2.0.0-beta.15':
+  '@gnim-js/gnome-shell@2.0.0-beta.16':
     dependencies:
-      gnim: 2.0.0-beta.15
+      gnim: 2.0.0-beta.16
 
-  '@gnim-js/gtk4@2.0.0-beta.15':
+  '@gnim-js/gtk4@2.0.0-beta.16':
     dependencies:
-      gnim: 2.0.0-beta.15
+      gnim: 2.0.0-beta.16
 
-  '@gnim-js/linux-x64@2.0.0-beta.15':
+  '@gnim-js/linux-x64@2.0.0-beta.16':
     optional: true
 
   '@humanfs/core@0.19.2':
@@ -1251,13 +1251,13 @@ snapshots:
     dependencies:
       is-glob: 4.0.3
 
-  gnim@2.0.0-beta.15:
+  gnim@2.0.0-beta.16:
     dependencies:
-      intl-messageformat: 11.2.13
+      intl-messageformat: 11.2.14
     optionalDependencies:
-      '@gnim-js/linux-x64': 2.0.0-beta.15
+      '@gnim-js/linux-x64': 2.0.0-beta.16
 
-  gnofi@git+ssh://git@github.com/aylur/marble.git#c76f3970dfc477e1425fd404f6be08f1b3ea88d8&path:/packages/gnofi: {}
+  gnofi@git+ssh://git@github.com/aylur/marble.git#0ed18932daab16b76b23a905485991365698ae2f&path:/packages/gnofi: {}
 
   ignore@5.3.2: {}
 
@@ -1265,10 +1265,10 @@ snapshots:
 
   imurmurhash@0.1.4: {}
 
-  intl-messageformat@11.2.13:
+  intl-messageformat@11.2.14:
     dependencies:
       '@formatjs/fast-memoize': 3.1.7
-      '@formatjs/icu-messageformat-parser': 3.5.16
+      '@formatjs/icu-messageformat-parser': 3.5.17
 
   is-extglob@2.1.1: {}
 

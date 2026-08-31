@@ -3,7 +3,7 @@ import Clutter from "gi://Clutter"
 import GObject from "gi://GObject"
 import St from "gi://St"
 import { bind, type Buildable, connectSignal, setChildren } from "gnim"
-import { ParamFlags, ParamSpec, property, register } from "gnim/gobject"
+import { property, register } from "gnim/gobject"
 
 export function chunks<T>(size: number, arr: T[]): T[][] {
   const result = [] as T[][]
@@ -23,27 +23,24 @@ interface GridProps {
   "breakpoint": number
 }
 
-const Orientation = (name: string, flags: ParamFlags) =>
-  ParamSpec.enum(name, "", "", flags, Clutter.Orientation, Clutter.Orientation.HORIZONTAL)
-
-@register({ GTypeName: "GnofiGridPadding" })
+@register
 class GridPadding extends St.Widget {
   constructor() {
     super({ xExpand: true, yExpand: true })
   }
 }
 
-@register({ GTypeName: "GnofiGrid" })
+@register
 export default class Grid extends St.Widget implements Buildable {
   declare $readableProperties: St.Widget.ReadableProperties & GridProps
   declare $writableProperties: St.Widget.WritableProperties & GridProps
 
-  @property(Orientation) orientation: Clutter.Orientation
-  @property columnHomogeneous: boolean
-  @property columnSpacing: number
-  @property rowHomogeneous: boolean
-  @property rowSpacing: number
-  @property breakpoint: number
+  @property(Clutter.Orientation) orientation
+  @property(Boolean) columnHomogeneous
+  @property(Number) columnSpacing
+  @property(Boolean) rowHomogeneous
+  @property(Number) rowSpacing
+  @property(Number) breakpoint
 
   declare private grid: Clutter.GridLayout
 

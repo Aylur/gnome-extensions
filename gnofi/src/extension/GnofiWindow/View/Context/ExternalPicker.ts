@@ -1,4 +1,4 @@
-import { type Annotations, property, register, signal } from "gnim/gobject"
+import { type Annotations, gtype, property, register, signal } from "gnim/gobject"
 import { Gnofi, Picker } from "gnofi"
 import type { Request } from "./subprocess"
 import { onCleanup } from "gnim"
@@ -45,7 +45,7 @@ function isFocusTarget(target: unknown): target is Gnofi.FocusTarget {
 // Support inhibiting keybindings
 // for example to handle `<Ctrl>1` through `<Ctrl>9`
 
-@register({ GTypeName: "GnofiExternalPicker" })
+@register
 export abstract class ExternalPicker extends Picker<unknown> {
   declare $signals: ExternalPicker.SignalSignatures
   declare $readableProperties: ExternalPicker.ReadableProps
@@ -57,29 +57,29 @@ export abstract class ExternalPicker extends Picker<unknown> {
   private delay: number = 0
   private debounce?: ReturnType<typeof setTimeout>
 
-  @property settings: Record<string | number, unknown> = {}
+  @property(Object) settings: Record<string | number, unknown> = {}
 
-  @signal
+  @signal([String, Object])
   setProps(id: string, props: object): void {
     void [id, props]
   }
 
-  @signal
+  @signal([String])
   error(error: string): void {
     void error
   }
 
-  @signal
+  @signal([String])
   warning(warning: string): void {
     void warning
   }
 
-  @signal
+  @signal([String])
   log(log: string): void {
     void log
   }
 
-  @signal
+  @signal([gtype<Data>(Object)])
   action(data: Data) {
     if (actionData in data) {
       this.request("action", data[actionData])

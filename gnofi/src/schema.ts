@@ -19,10 +19,10 @@ export const LabelLayout = Object.freeze({
 
 export type LabelLayout = (typeof LabelLayout)[keyof typeof LabelLayout]
 
-@register({ GTypeName: "GnofiPickerSchema" })
+@register
 export abstract class PickerSchema extends GObject.Object {
-  readonly id: string
-  readonly name: string
+  declare readonly id: string
+  declare readonly name: string
 
   constructor({ id, name, ...rest }: Dict) {
     super()
@@ -41,10 +41,10 @@ export abstract class PickerSchema extends GObject.Object {
   }
 }
 
-@register({ GTypeName: "GnofiExternalPickerSchema" })
+@register
 export class ExternalPickerSchema extends PickerSchema {
-  readonly executable: string
-  readonly type: "persistent" | "transient"
+  declare readonly executable: string
+  declare readonly type: "persistent" | "transient"
 
   static create(props: { id?: string; name?: string; type: "persistent" | "transient" }) {
     return new ExternalPickerSchema(props)
@@ -73,17 +73,17 @@ export class ExternalPickerSchema extends PickerSchema {
   }
 }
 
-@register({ GTypeName: "GnofiLayoutSchema" })
+@register
 export class LayoutSchema extends PickerSchema {
-  @property declare verticalGrid: boolean
-  @property declare verticalButton: boolean
-  @property declare limit: number
-  @property declare breakpoint: number
-  @property declare iconsize: number
-  @property declare label: LabelLayout
-  @property declare padding: number
-  @property declare gap: number
-  @property declare margin: number[]
+  @property(Boolean) declare verticalGrid: boolean
+  @property(Boolean) declare verticalButton: boolean
+  @property(Number) declare limit: number
+  @property(Number) declare breakpoint: number
+  @property(Number) declare iconsize: number
+  @property(Number) declare label: LabelLayout
+  @property(Number) declare padding: number
+  @property(Number) declare gap: number
+  @property(Array) declare margin: number[]
 
   override sync({
     verticalGrid,
@@ -129,14 +129,14 @@ export class LayoutSchema extends PickerSchema {
   }
 }
 
-@register({ GTypeName: "GnofiSearchPickerSchema" })
+@register
 export class SearchPickerSchema extends LayoutSchema {
-  readonly busName: string
-  readonly objectPath: string
-  readonly desktopId: string
-  readonly appInfo: GioUnix.DesktopAppInfo | null
+  declare readonly busName: string
+  declare readonly objectPath: string
+  declare readonly desktopId: string
+  declare readonly appInfo: GioUnix.DesktopAppInfo | null
 
-  @property declare copyOnly: boolean
+  @property(Boolean) declare copyOnly: boolean
 
   static create(props: {
     id?: string
@@ -182,7 +182,7 @@ export class SearchPickerSchema extends LayoutSchema {
   }
 }
 
-@register({ GTypeName: "GnofiAppPickerSchema" })
+@register
 export class AppPickerSchema extends LayoutSchema {
   static create(props: { id?: string; name: string }) {
     return new AppPickerSchema(props)

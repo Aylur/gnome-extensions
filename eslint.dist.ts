@@ -11,6 +11,8 @@ export default defineConfig(
     rules: {
       "no-var": "error",
       "prefer-const": "warn",
+      "curly": ["error", "all"],
+      "@stylistic/brace-style": ["error", "1tbs", { allowSingleLine: false }],
       "@stylistic/padding-line-between-statements": [
         "error",
         { blankLine: "always", prev: "import", next: "*" },

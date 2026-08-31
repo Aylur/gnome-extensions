@@ -13,13 +13,13 @@ interface EntryRowProps {
   explanation: string
 }
 
-@register({ GTypeName: "GnofiEntryRow" })
+@register
 export default class EntryRow extends Adw.EntryRow {
   declare $readableProperties: Adw.EntryRow.ReadableProperties & EntryRowProps
   declare $writableProperties: Adw.EntryRow.WritableProperties & EntryRowProps
 
-  @property(String) state: State
-  @property(String) explanation: string
+  @property(String) declare state
+  @property(String) declare explanation
 
   constructor({
     state: _state = "none",

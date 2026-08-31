@@ -124,6 +124,8 @@ export function subprocess(props: {
   const [, cmd] = GLib.shell_parse_argv(executable)
   if (cmd === null) throw Error(`shell_parse_argv failed: '${executable}'`)
 
+  let forceExitSource: GLib.Source | null = null
+
   const encoder = new TextEncoder()
   const cancallable = new Gio.Cancellable()
   const proc = Gio.Subprocess.new(
@@ -179,13 +181,24 @@ export function subprocess(props: {
     )
   }
 
+  function onForceExit() {
+    if (forceExitSource) {
+      clearTimeout(forceExitSource)
+      forceExitSource = null
+    }
+  }
+
   return {
     exit() {
       write(["exit"], null)
       cancallable.cancel()
 
-      const forceExit = setTimeout(() => proc.force_exit(), 10_000)
-      proc.wait_async(null, () => clearTimeout(forceExit))
+      forceExitSource = setTimeout(() => proc.force_exit(), 10_000)
+      proc.wait_async(null, onForceExit)
+    },
+    disable() {
+      onForceExit()
+      proc.force_exit()
     },
     request(...request: Request) {
       write(request, cancallable)

@@ -20,7 +20,7 @@ export default defineConfig({
   transform: {
     ...base.transform,
     define: {
-      "import.meta.DISABLE_GLOBAL_OVERRIDES": JSON.stringify(true),
+      "import.meta.GNIM_DISABLE_GLOBAL_OVERRIDES": JSON.stringify(true),
       "import.meta.VERSION": JSON.stringify(version),
       "import.meta.DEVEL": String(devel),
       "import.meta.GIT_URL": JSON.stringify(url),

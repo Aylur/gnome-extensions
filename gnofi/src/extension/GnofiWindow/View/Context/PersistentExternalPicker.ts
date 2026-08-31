@@ -2,13 +2,17 @@ import { register } from "gnim/gobject"
 import { ExternalPicker } from "./ExternalPicker"
 import { errorStr, subprocess } from "./subprocess"
 import { onCleanup } from "gnim"
+import { useExtension } from "#extension/index"
 
-@register({ GTypeName: "GnofiPersistentExternalPicker" })
+@register
 export class PersistentExternalPicker extends ExternalPicker {
   declare private proc?: ReturnType<typeof subprocess>
 
   constructor(props: ExternalPicker.ConstructorProps) {
     super(props)
+
+    const { onDisable } = useExtension()
+
     try {
       this.proc = subprocess({
         executable: this.executable,
@@ -25,8 +29,11 @@ export class PersistentExternalPicker extends ExternalPicker {
       this.error(errorStr(error))
     }
 
+    const disabled = onDisable(() => this.proc?.disable())
+
     onCleanup(() => {
-      this.proc?.exit()
+      this.proc?.disable()
+      disabled()
     })
   }
 

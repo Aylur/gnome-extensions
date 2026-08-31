@@ -58,9 +58,8 @@ export def gettext [] {
 # zip dist/ into an installable extension archive
 export def pack [] {
     let uuid = uuid
-    cd dist/
     rm dist/schemas/*.compiled
-    ^zip -r $"($uuid).shell-extension.zip" .
+    ^zip -r $"($uuid).shell-extension.zip" dist
 }
 
 # bundle with the extension's rolldown.config.ts using the root rolldown

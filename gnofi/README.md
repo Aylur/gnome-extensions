@@ -93,14 +93,7 @@ echo "${leader}cmd"
 1. Generate a `pot` file
 
    ```sh
-   mkdir -p po
-   xgettext **/*.ts **/*.tsx \
-     --from-code=UTF-8 \
-     --output=messages.pot \
-     --language=JavaScript \
-     --keyword=p:1c,2 \
-     --keyword=t \
-     --keyword=n:1,2
+   pnpm gettext
    ```
 
 2. Init translation in your chosen locale

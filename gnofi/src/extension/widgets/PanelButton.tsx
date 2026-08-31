@@ -16,24 +16,24 @@ interface PanelButtonProps extends GObject.ConstructorProps<St.Widget> {
   name: string
 }
 
-@register({ GTypeName: "GnofiPanelButtonPopupContent" })
+@register
 class PanelButtonPopupContent extends St.Bin {}
 
-@register({ GTypeName: "GnofiPanelButton" })
+@register
 export default class PanelButton extends PanelMenu.Button {
   static PopupContent = PanelButtonPopupContent
 
   declare $signals: PanelMenu.Button.SignalSignatures &
     Annotations<PanelButton, "primaryClicked" | "secondaryClicked">
 
-  @signal({ default: false })
+  @signal([], Boolean, { default: false })
   primaryClicked(): boolean {
-    return false
+    throw null
   }
 
-  @signal({ default: false })
+  @signal([], Boolean, { default: false })
   secondaryClicked(): boolean {
-    return false
+    throw null
   }
 
   constructor({

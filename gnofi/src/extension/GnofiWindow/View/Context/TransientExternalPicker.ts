@@ -4,7 +4,7 @@ import { ExternalPicker } from "./ExternalPicker"
 import Gio from "gi://Gio"
 import { onCleanup } from "gnim"
 
-@register({ GTypeName: "GnofiTransientExternalPicker" })
+@register
 export class TransientExternalPicker extends ExternalPicker {
   private cancellable?: Gio.Cancellable = new Gio.Cancellable()
 

@@ -56,6 +56,7 @@ interface ExtensionContext {
   settings: ExtensionSettings
   gnofi: Gnofi
   gnofiLogger: GnofiLogger
+  onDisable(fn: () => void): () => void
 }
 
 const ExtensionContext = createContext<ExtensionContext | null>(null)
@@ -67,6 +68,7 @@ export function useExtension() {
 }
 
 export default class extends Extension {
+  private onDisable: Set<() => void> | null = null
   private dispose: (() => void) | null = null
   private openAboutPage: (() => void) | null = null
 
@@ -76,6 +78,8 @@ export default class extends Extension {
     const settings = createExtensionSettings(this.getSettings())
     const gnofi = new Gnofi({ keys: Clutter })
     const gnofiLogger = createGnofiLogger(settings)
+
+    const onDisable = (this.onDisable = new Set())
 
     this.openAboutPage = () => {
       settings.setPreferencesPage("about")
@@ -105,6 +109,10 @@ export default class extends Extension {
       settings,
       gnofi,
       gnofiLogger,
+      onDisable(fn) {
+        onDisable.add(fn)
+        return () => onDisable.delete(fn)
+      },
     }
 
     this.dispose = render(() => {
@@ -122,6 +130,10 @@ export default class extends Extension {
   }
 
   override disable(): void {
+    for (const disable of this.onDisable!) {
+      disable()
+    }
+
     this.dispose?.()
     this.dispose = null
     this.openAboutPage = null

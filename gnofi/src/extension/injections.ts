@@ -6,6 +6,7 @@ import { overview, wm, layoutManager } from "resource:///org/gnome/shell/ui/main
 import { useExtension } from "./index"
 import { bind, connectSignal, effect, onCleanup, untrack } from "gnim"
 import { AppPickerSchema } from "#schema"
+import type GLib from "gi://GLib"
 
 function useReplaceOverviewSearch() {
   const { gnofi, settings } = useExtension()
@@ -20,25 +21,21 @@ function useReplaceOverviewSearch() {
   }
 
   function replace() {
-    if (entryContainer.visible) {
-      entryContainer.visible = false
-      entryContainer.height = 0
-      injectionManager.overrideMethod(searchControllerPrototype, "startSearch", () => {
-        return function (e) {
-          const event = e as Clutter.Event
-          gnofi.open("")
-          gnofi.text = String.fromCharCode(event.get_key_symbol())
-        }
-      })
-    }
+    entryContainer.visible = false
+    entryContainer.height = 0
+    injectionManager.overrideMethod(searchControllerPrototype, "startSearch", () => {
+      return function (e) {
+        const event = e as Clutter.Event
+        gnofi.open("")
+        gnofi.text = String.fromCharCode(event.get_key_symbol())
+      }
+    })
   }
 
   function disable() {
-    if (!entryContainer.visible) {
-      entryContainer.visible = entryVisibility
-      entryContainer.height = -1
-      injectionManager.restoreMethod(searchControllerPrototype, "startSearch")
-    }
+    entryContainer.visible = entryVisibility
+    entryContainer.height = -1
+    injectionManager.restoreMethod(searchControllerPrototype, "startSearch")
   }
 
   effect(() => {
@@ -81,9 +78,21 @@ function useOpenAtStartup() {
   const { gnofi, settings } = useExtension()
   const { openAtStartup } = settings
 
+  let source: GLib.Source | null = null
+
   connectSignal(layoutManager, "startup-complete", () => {
     if (openAtStartup()) {
-      setTimeout(() => gnofi.open(""))
+      source = setTimeout(() => {
+        gnofi.open("")
+        source = null
+      })
+    }
+  })
+
+  onCleanup(() => {
+    if (source) {
+      clearTimeout(source)
+      source = null
     }
   })
 }

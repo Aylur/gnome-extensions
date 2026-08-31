@@ -9,7 +9,7 @@ import { layoutManager } from "resource:///org/gnome/shell/ui/main.js"
 
 const OPEN_AND_CLOSE_TIME = 100
 
-@register({ GTypeName: "GnofiModal" })
+@register
 export default class Modal extends St.Widget {
   declare $signals: St.Widget.SignalSignatures & {
     opened: Modal["opened"]
@@ -23,9 +23,9 @@ export default class Modal extends St.Widget {
     "is-open": boolean
   }
 
-  @signal opened() {}
+  @signal([]) opened() {}
 
-  @property get isOpen(): boolean {
+  @property(Boolean) get isOpen() {
     return this.visible
   }
 

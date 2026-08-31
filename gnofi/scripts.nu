@@ -32,7 +32,10 @@ def "main build" [--version: string] {
 
     cp -r src/prefs/data dist/src/prefs
     rm dist/src/prefs/data/index.ts
-    # cp -r po/*.po dist/po
+
+    if ("po" | path exists) {
+        cp -r po/*.po dist/po
+    }
 
     script format-dist
 }
@@ -56,7 +59,7 @@ def "main gettext" [] {
 }
 
 def "main pack" [] {
-    main build
+    main build --version (open metadata.json | get version-name)
     script pack
 }
 
