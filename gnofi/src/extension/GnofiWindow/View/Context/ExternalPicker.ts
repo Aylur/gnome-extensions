@@ -1,6 +1,7 @@
 import { type Annotations, property, register, signal } from "gnim/gobject"
 import { Gnofi, Picker } from "gnofi"
 import type { Request } from "./subprocess"
+import { onCleanup } from "gnim"
 
 type Settings = Record<string | number, unknown>
 
@@ -115,6 +116,11 @@ export abstract class ExternalPicker extends Picker<unknown> {
     super(props)
     this.gnofi = gnofi
     this.executable = executable
+
+    onCleanup(() => {
+      if (this.debounce) clearTimeout(this.debounce)
+      delete this.debounce
+    })
   }
 
   protected handleRequest([action, payload]: Request) {
@@ -273,10 +279,6 @@ export abstract class ExternalPicker extends Picker<unknown> {
 
   protected async request(action: string, payload?: unknown): Promise<void> {
     void [action, payload]
-    throw Error("missing implementation")
-  }
-
-  public destroy() {
     throw Error("missing implementation")
   }
 }

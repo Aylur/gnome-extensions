@@ -47,7 +47,7 @@ export def gettext [] {
 
     (xgettext ...$files
         --from-code=UTF-8
-        --output=$"po/(uuid).pot"
+        --output="po/messages.pot"
         --language=JavaScript
         --keyword=p:1c,2
         --keyword=t
@@ -59,6 +59,7 @@ export def gettext [] {
 export def pack [] {
     let uuid = uuid
     cd dist/
+    rm dist/schemas/*.compiled
     ^zip -r $"($uuid).shell-extension.zip" .
 }
 

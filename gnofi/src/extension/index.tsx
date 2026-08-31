@@ -67,12 +67,20 @@ export function useExtension() {
 }
 
 export default class extends Extension {
+  private dispose: (() => void) | null = null
+  private openAboutPage: (() => void) | null = null
+
   override enable(): void {
     const logger = this.getLogger()
     const t = createDomain(this)
     const settings = createExtensionSettings(this.getSettings())
     const gnofi = new Gnofi({ keys: Clutter })
     const gnofiLogger = createGnofiLogger(settings)
+
+    this.openAboutPage = () => {
+      settings.setPreferencesPage("about")
+      this.openPreferences()
+    }
 
     const gnofiService = new GnofiExtension.Service(() => ({
       Open(text) {
@@ -85,16 +93,7 @@ export default class extends Extension {
           body: t(
             'If you want to take advantage of Gnofi\'s extensible features and improve your workflow even more, try clicking the version number in the "About" page.',
           ),
-
-          actions: [
-            [
-              t("Open About Page"),
-              () => {
-                settings.setPreferencesPage("about")
-                this.openPreferences()
-              },
-            ],
-          ],
+          actions: [[t("Open About Page"), () => this.openAboutPage?.()]],
         })
       },
     }))
@@ -108,7 +107,7 @@ export default class extends Extension {
       gnofiLogger,
     }
 
-    this.disable = render(() => {
+    this.dispose = render(() => {
       useGnofiBusName(() => logger.error(Error(t("Failed to own Gnofi DBus Name"))))
       useExportServiceObjects([gnofiLogger, gnofiService])
 
@@ -120,5 +119,11 @@ export default class extends Extension {
         </ExtensionContext>
       )
     })
+  }
+
+  override disable(): void {
+    this.dispose?.()
+    this.dispose = null
+    this.openAboutPage = null
   }
 }

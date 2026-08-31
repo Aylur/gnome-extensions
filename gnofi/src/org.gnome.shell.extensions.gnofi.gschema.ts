@@ -49,7 +49,7 @@ export const schema = new Schema("org.gnome.shell.extensions.gnofi")
   .key("save-logs-in-memory", "b", {
     default: false,
     description:
-      "Saves logs in memory so that its persistent between prefence dialog openings. Also helps debugging tremendously, since start up error logs are visible this way.",
+      "Saves logs in memory so that its persistent between preference dialog openings. Also helps debugging tremendously, since start up error logs are visible this way.",
   })
   .key("show-hidden-options", "b", {
     default: false,

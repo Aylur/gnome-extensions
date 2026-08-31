@@ -116,7 +116,14 @@ export default class Modal extends St.Widget {
     })
 
     onCleanup(() => {
-      global.focusManager.remove_group(this)
+      this.grab?.dismiss()
+      delete this.grab
+
+      if (this.focusActor && this.focusId && this.focusDestroyId) {
+        this.focusActor.disconnect(this.focusId)
+        this.focusActor.disconnect(this.focusDestroyId)
+        delete this.focusActor
+      }
     })
 
     return (

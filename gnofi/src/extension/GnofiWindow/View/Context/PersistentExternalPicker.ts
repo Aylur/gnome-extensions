@@ -1,6 +1,7 @@
 import { register } from "gnim/gobject"
 import { ExternalPicker } from "./ExternalPicker"
 import { errorStr, subprocess } from "./subprocess"
+import { onCleanup } from "gnim"
 
 @register({ GTypeName: "GnofiPersistentExternalPicker" })
 export class PersistentExternalPicker extends ExternalPicker {
@@ -23,6 +24,10 @@ export class PersistentExternalPicker extends ExternalPicker {
     } catch (error) {
       this.error(errorStr(error))
     }
+
+    onCleanup(() => {
+      this.proc?.exit()
+    })
   }
 
   protected override async request(action: string, payload?: unknown) {
@@ -31,9 +36,5 @@ export class PersistentExternalPicker extends ExternalPicker {
     }
 
     this.proc?.request(action, payload)
-  }
-
-  public override destroy() {
-    this.proc?.exit()
   }
 }

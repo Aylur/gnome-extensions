@@ -1,9 +1,11 @@
+import Fuse from "fuse.js/basic"
 import Gio from "gi://Gio"
-import GLib from "gi://GLib"
 import GioUnix from "gi://GioUnix"
+import GLib from "gi://GLib"
+import Shell from "gi://Shell"
+import { connectSignal } from "gnim"
 import { type GType, register } from "gnim/gobject"
 import { Picker } from "gnofi"
-import Fuse from "fuse.js/basic"
 
 const currentDesktops = GLib.getenv("XDG_CURRENT_DESKTOP")?.split(";")
 
@@ -11,8 +13,12 @@ function hasCommonItem(list1: string[], list2: string[]): boolean {
   return list1.some((item) => list2.includes(item))
 }
 
-function shouldShow(app: GioUnix.DesktopAppInfo | null): app is GioUnix.DesktopAppInfo {
-  if (!app || app.get_boolean("Hidden")) {
+function shouldShow(app: Gio.AppInfo): app is GioUnix.DesktopAppInfo {
+  if (!(app instanceof GioUnix.DesktopAppInfo)) {
+    return false
+  }
+
+  if (!app.get_id() || !app.get_name() || app.get_boolean("Hidden")) {
     return false
   }
 
@@ -60,24 +66,25 @@ export class AppPicker extends Picker<GioUnix.DesktopAppInfo> {
       Array.isArray(path) ? path.flatMap((p) => key(app, p)) : key(app, path),
   })
 
+  private appSystem = Shell.AppSystem.get_default()
+
   constructor({ icon = "system-search-symbolic", ...props }: Picker.ConstructorProps) {
     super({ icon, ...props })
     this.reload()
+
+    connectSignal(this.appSystem, "installed-changed", () => {
+      this.reload()
+    })
   }
 
   private reload() {
-    const items = Gio.AppInfo.get_all()
-      .filter((app) => app.get_id() && app.get_name())
-      .map((app) => GioUnix.DesktopAppInfo.new(app.get_id()!))
-      .filter(shouldShow)
-
-    this.fuse.setCollection(items)
+    // the shell returns GDesktopAppInfo instances, no need to recreate them
+    this.fuse.setCollection(this.appSystem.get_installed().filter(shouldShow))
   }
 
   override clear(): void {
     super.clear()
     this.result = []
-    this.reload()
   }
 
   override activate(text: string): void {

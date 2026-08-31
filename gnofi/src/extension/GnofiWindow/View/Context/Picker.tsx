@@ -83,10 +83,7 @@ export default function Picker(props: {
     if (schema.type === "transient") {
       return (
         <TransientExternalPicker
-          ref={(picker) => {
-            onCleanup(() => picker.destroy())
-            ref({ picker, schema })
-          }}
+          ref={(picker) => ref({ picker, schema })}
           command={id}
           description={name}
           gnofi={gnofi}
@@ -101,10 +98,7 @@ export default function Picker(props: {
     if (schema.type === "persistent") {
       return (
         <PersistentExternalPicker
-          ref={(picker) => {
-            onCleanup(() => picker.destroy())
-            ref({ picker, schema })
-          }}
+          ref={(picker) => ref({ picker, schema })}
           command={id}
           description={name}
           gnofi={gnofi}
