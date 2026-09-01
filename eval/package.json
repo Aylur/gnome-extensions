@@ -1,15 +1,14 @@
 {
   "dependencies": {
-    "@gnim-js/gnome-shell": "^2.0.0-beta.16",
-    "@gnim-js/gtk4": "^2.0.0-beta.16",
-    "gnim": "^2.0.0-beta.16"
+    "@gnim-js/gnome-shell": "^2.0.0-beta.18",
+    "@gnim-js/gtk4": "^2.0.0-beta.18",
+    "gnim": "^2.0.0-beta.18"
   },
   "devDependencies": {
     "nushell": "^0.111.0"
   },
   "scripts": {
     "types": "nu ./scripts.nu types",
-    "install": "nu ./scripts.nu install",
     "dev": "nu ./scripts.nu dev",
     "build": "nu ./scripts.nu build"
   },

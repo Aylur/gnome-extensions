@@ -9,17 +9,17 @@ importers:
   .:
     dependencies:
       '@gnim-js/gnome-shell':
-        specifier: ^2.0.0-beta.16
-        version: 2.0.0-beta.16
+        specifier: ^2.0.0-beta.18
+        version: 2.0.0-beta.18
       '@gnim-js/gtk4':
-        specifier: ^2.0.0-beta.16
-        version: 2.0.0-beta.16
+        specifier: ^2.0.0-beta.18
+        version: 2.0.0-beta.18
       fuse.js:
         specifier: ^7.5.0
         version: 7.5.0
       gnim:
-        specifier: ^2.0.0-beta.16
-        version: 2.0.0-beta.16
+        specifier: ^2.0.0-beta.18
+        version: 2.0.0-beta.18
       gnofi:
         specifier: github:aylur/marble#path:/packages/gnofi
         version: git+ssh://git@github.com/aylur/marble.git#100bb09b19467bbfc01eb8f713b72dbc9e8aa874&path:/packages/gnofi
@@ -261,16 +261,16 @@ packages:
   '@formatjs/icu-skeleton-parser@2.1.11':
     resolution: {integrity: sha512-j8cUmOJzVgkHuS0QiQ6ga76UIoLOFSAMWhs7aZJztH3aAdCOAE6vpC8KVvFB4cU10ON0y2/5oOVmPJ43s2lTwA==}
 
-  '@gnim-js/gnome-shell@2.0.0-beta.16':
-    resolution: {integrity: sha512-8DyvLdRwR9aDcLKSiDpExbs7QK7lLLBJowKTO9FUlBDJNbFQqg0ovZstqKw/n8cpwuSQMYmM01lYwd+VYpHBFg==}
+  '@gnim-js/gnome-shell@2.0.0-beta.18':
+    resolution: {integrity: sha512-rrQt7I5MCXlTKizFiRDs4kRpims9WBZ9tDm8mX8sWrD9xGJuwtRq0llZ9/TB3h9HXssbeL7y7t3b1nUnxYvrPw==}
     engines: {gjs: '>=1.83.0'}
 
-  '@gnim-js/gtk4@2.0.0-beta.16':
-    resolution: {integrity: sha512-LQzXAWeTvobBmOBRnZ8dyTu+TF7mBLgUPSVSkUBmGWZ7PL1YHIDBPIcg7T6BVJLhJNGuzZ36alO1dd8b01uU7A==}
+  '@gnim-js/gtk4@2.0.0-beta.18':
+    resolution: {integrity: sha512-054T6TMxYkDobSjStrBEIZMJAWAqxlreUkoqKcxgDdhcDoEKquPL444AZTM9XAa8k75SMLc9otoD3QmBB5wPcA==}
     engines: {gjs: '>=1.83.0'}
 
-  '@gnim-js/linux-x64@2.0.0-beta.16':
-    resolution: {integrity: sha512-U2Yl4cwB+YDeHvb2FNzxXieP7b9aSBhDQvIrvRHANZ/t8PpulDmT7/5qTOxLnamZjX2JYjpmY06p+DPTcDCSeg==}
+  '@gnim-js/linux-x64@2.0.0-beta.18':
+    resolution: {integrity: sha512-G2iGx2zc06pVNqK910ktpKhyOV1v9S9W3i+BBQlUJqM7Ga5lR8bSq3WFpK8du2XM+UnxtyBjSgnJVdn+TM3YkQ==}
     cpu: [x64]
     os: [linux]
 
@@ -556,8 +556,8 @@ packages:
     resolution: {integrity: sha512-XxwI8EOhVQgWp6iDL+3b0r86f4d6AX6zSU55HfB4ydCEuXLXc5FcYeOu+nnGftS4TEju/11rt4KJPTMgbfmv4A==}
     engines: {node: '>=10.13.0'}
 
-  gnim@2.0.0-beta.16:
-    resolution: {integrity: sha512-OWggFvWTF/cNQjcvKoozPaUTcqJpKw5QCS9GhYcb8vmVGjphigHZ1OYZK4w10LVfx7HsPjTTFi87dx/02IQ4fw==}
+  gnim@2.0.0-beta.18:
+    resolution: {integrity: sha512-qZ9wKaSEDOehwANAEy8NNV/aEw9jdYKDXZs/z+YVNGYI/gXl/FeELifxrzFJ0aRbCL6TBbNe4wSJ96lQelD8hQ==}
     engines: {gjs: '>=1.83.0'}
     hasBin: true
 
@@ -921,15 +921,15 @@ snapshots:
 
   '@formatjs/icu-skeleton-parser@2.1.11': {}
 
-  '@gnim-js/gnome-shell@2.0.0-beta.16':
+  '@gnim-js/gnome-shell@2.0.0-beta.18':
     dependencies:
-      gnim: 2.0.0-beta.16
+      gnim: 2.0.0-beta.18
 
-  '@gnim-js/gtk4@2.0.0-beta.16':
+  '@gnim-js/gtk4@2.0.0-beta.18':
     dependencies:
-      gnim: 2.0.0-beta.16
+      gnim: 2.0.0-beta.18
 
-  '@gnim-js/linux-x64@2.0.0-beta.16':
+  '@gnim-js/linux-x64@2.0.0-beta.18':
     optional: true
 
   '@humanfs/core@0.19.2':
@@ -1251,11 +1251,11 @@ snapshots:
     dependencies:
       is-glob: 4.0.3
 
-  gnim@2.0.0-beta.16:
+  gnim@2.0.0-beta.18:
     dependencies:
       intl-messageformat: 11.2.14
     optionalDependencies:
-      '@gnim-js/linux-x64': 2.0.0-beta.16
+      '@gnim-js/linux-x64': 2.0.0-beta.18
 
   gnofi@git+ssh://git@github.com/aylur/marble.git#100bb09b19467bbfc01eb8f713b72dbc9e8aa874&path:/packages/gnofi: {}
 
