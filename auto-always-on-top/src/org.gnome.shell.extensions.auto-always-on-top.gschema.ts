@@ -1,8 +1,7 @@
 import { defineSchemaList, Schema } from "gnim/schema"
+import { uuid, "settings-schema" as id } from "../metadata.json"
 
-const ID = "org.gnome.shell.extensions.auto-always-on-top"
-
-export const extensionSchema = new Schema(ID)
+export const extensionSchema = new Schema(id)
   .key("whitelist-mode", "b", {
     default: false,
     summary: "Whether the filter list should behave as a whitelist or blacklist",
@@ -16,4 +15,9 @@ export const extensionSchema = new Schema(ID)
     summary: "List of blacklisted items",
   })
 
-export default defineSchemaList([extensionSchema])
+const schemaList = /* @__PURE__ */ defineSchemaList({
+  gettextDomain: uuid,
+  schemas: [extensionSchema],
+})
+
+export default schemaList

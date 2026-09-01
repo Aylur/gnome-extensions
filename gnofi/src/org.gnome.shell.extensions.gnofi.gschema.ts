@@ -1,6 +1,7 @@
 import { defineSchemaList, Schema } from "gnim/schema"
+import { uuid, "settings-schema" as id } from "../metadata.json"
 
-export const schema = new Schema("org.gnome.shell.extensions.gnofi")
+export const schema = new Schema(id)
   .key("window-hotkey", "as", {
     default: [],
     summary: "Hotkey that opens the picker window",
@@ -71,4 +72,9 @@ export const schema = new Schema("org.gnome.shell.extensions.gnofi")
     default: true,
   })
 
-export default defineSchemaList([schema])
+const schemaList = /* @__PURE__ */ defineSchemaList({
+  gettextDomain: uuid,
+  schemas: [schema],
+})
+
+export default schemaList
