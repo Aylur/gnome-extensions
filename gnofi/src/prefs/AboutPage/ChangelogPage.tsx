@@ -70,6 +70,14 @@ export default function ChangelogPage({ ref, resolve }: DialogProps<void>) {
       <Adw.ToolbarView>
         <Adw.HeaderBar slot="top" showTitle />
         <Adw.PreferencesPage>
+          <Release version="1.1.0">
+            <ChangeSet title={t("Features")}>
+              <Change>{t("Support Gnome 51")}</Change>
+            </ChangeSet>
+            <ChangeSet title={t("Breaking Changes")}>
+              <Change>{t("Gnome 48 is now the minimum supported version")}</Change>
+            </ChangeSet>
+          </Release>
           <Release version="1.0.0">
             <ChangeSet title={t("Maintenance")}>
               <Change>{t("Update to Gnim 2.0-beta")}</Change>

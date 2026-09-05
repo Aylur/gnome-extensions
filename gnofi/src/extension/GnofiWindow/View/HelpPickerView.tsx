@@ -18,7 +18,7 @@ export default function HelpPickerView() {
   return (
     <St.BoxLayout
       xExpand
-      vertical
+      orientation={Clutter.Orientation.VERTICAL}
       showOnSetParent={false}
       visible={isActive}
       styleClass="gnofi-help-box"
@@ -34,7 +34,7 @@ export default function HelpPickerView() {
       />
       <St.BoxLayout
         xExpand
-        vertical
+        orientation={Clutter.Orientation.VERTICAL}
         showOnSetParent={false}
         visible={pickers.as((ps) => ps.length > 0)}
       >

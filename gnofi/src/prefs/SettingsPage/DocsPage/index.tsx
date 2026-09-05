@@ -6,16 +6,7 @@ import { style } from "@gnim-js/gtk4"
 import Adw from "gi://Adw"
 import Gtk from "gi://Gtk"
 import Pango from "gi://Pango"
-import {
-  computed,
-  createRoot,
-  createState,
-  effect,
-  For,
-  newObject,
-  onCleanup,
-  prop,
-} from "gnim"
+import { computed, createState, effect, For, onCleanup } from "gnim"
 import Markdown from "./Markdown"
 import type GLib from "gi://GLib"
 
@@ -42,7 +33,7 @@ export default function DocsPage({ ref, resolve }: DialogProps<void>) {
   let contentpage: Adw.NavigationPage
   let scrollTimeout: GLib.Source
 
-  const { gettext: t, window, toast } = usePrefs()
+  const { gettext: t, window } = usePrefs()
   const [headers, setHeaders] = createState(new Array<Gtk.Label>())
   const [search, setSearch] = createState("")
   const [collapsed, setCollapsed] = createState(false)
@@ -88,22 +79,6 @@ export default function DocsPage({ ref, resolve }: DialogProps<void>) {
     setShowSideBar(true)
     setSearchModeEnabled(true)
     searchentry.grab_focus()
-  }
-
-  function readOnline() {
-    toast(
-      createRoot((dispose) =>
-        newObject(Adw.Toast, {
-          title: prop(t("You can read it online.")),
-          buttonLabel: prop(t("Open in Browser")),
-          onDismissed: dispose,
-          onButtonClicked: () => {
-            dispose()
-            openUri(import.meta.DOCS_URL)
-          },
-        }),
-      ),
-    )
   }
 
   function init(page: Adw.NavigationPage) {
@@ -270,23 +245,12 @@ export default function DocsPage({ ref, resolve }: DialogProps<void>) {
                       marginStart={16}
                       marginEnd={16}
                     >
-                      {Adw.MINOR_VERSION >= 7 ? (
-                        <Markdown
-                          ref={(self) => setHeaders(self.headers)}
-                          md={ipcDoc}
-                          onNavigation={navigate}
-                          onCopy={copyToClipboard}
-                        />
-                      ) : (
-                        <Gtk.Button
-                          css="padding: 3px 18px; color: var(--destructive-bg-color);"
-                          valign={Gtk.Align.CENTER}
-                          halign={Gtk.Align.CENTER}
-                          onClicked={readOnline}
-                        >
-                          {t("This page requires libadwaita >=1.7 to be rendered.")}
-                        </Gtk.Button>
-                      )}
+                      <Markdown
+                        ref={(self) => setHeaders(self.headers)}
+                        md={ipcDoc}
+                        onNavigation={navigate}
+                        onCopy={copyToClipboard}
+                      />
                     </Adw.Bin>
                   </Adw.Clamp>
                 </Gtk.Viewport>

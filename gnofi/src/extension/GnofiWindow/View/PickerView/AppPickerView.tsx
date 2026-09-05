@@ -25,7 +25,7 @@ export default function AppPickerView(props: {
   )
 
   return (
-    <St.BoxLayout xExpand vertical>
+    <St.BoxLayout xExpand orientation={Clutter.Orientation.VERTICAL}>
       <Separator visible={result.as((r) => r.length > 0)} />
       <Grid
         xExpand

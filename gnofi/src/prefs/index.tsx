@@ -70,8 +70,7 @@ async function sendInitialNotification(ctx: PrefsContext) {
 }
 
 export default class extends ExtensionPreferences {
-  // @ts-expect-error typed as async but Gnome46 is non async
-  fillPreferencesWindow(window: Adw.PreferencesWindow) {
+  override async fillPreferencesWindow(window: Adw.PreferencesWindow) {
     if (import.meta.DEVEL) window.add_css_class("devel")
 
     const iconTheme = Gtk.IconTheme.get_for_display(Gdk.Display.get_default()!)

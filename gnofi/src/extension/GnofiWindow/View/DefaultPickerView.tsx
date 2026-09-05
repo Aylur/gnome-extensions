@@ -16,10 +16,15 @@ export default function DefaultPickerView() {
   const searching = bind(gnofi.builtinDefaultPicker, "searching")
 
   return (
-    <St.BoxLayout xExpand showOnSetParent={false} visible={isActive} vertical>
+    <St.BoxLayout
+      xExpand
+      showOnSetParent={false}
+      visible={isActive}
+      orientation={Clutter.Orientation.VERTICAL}
+    >
       <St.BoxLayout
         xExpand
-        vertical
+        orientation={Clutter.Orientation.VERTICAL}
         showOnSetParent={false}
         visible={result.as((r) => r.length === 0)}
       >
@@ -33,7 +38,7 @@ export default function DefaultPickerView() {
       </St.BoxLayout>
       <St.BoxLayout
         xExpand
-        vertical
+        orientation={Clutter.Orientation.VERTICAL}
         showOnSetParent={false}
         visible={result.as((r) => r.length > 0)}
       >

@@ -1,5 +1,4 @@
 import { usePrefs } from "#prefs/index"
-import { useToggleGroup } from "#prefs/utils"
 import { LabelLayout, type LayoutSchema } from "#schema"
 import Adw from "gi://Adw"
 import Gtk from "gi://Gtk"
@@ -25,6 +24,8 @@ export default function LayoutRows<S extends LayoutSchema>(props: {
     props.onChange(props.schema)
   }
 
+  const orientationName = (vertical: boolean) => (vertical ? "vertical" : "horizontal")
+
   const labelLayoutLabels: Record<LabelLayout, string> = {
     [LabelLayout.BOTH]: t("Name and Description"),
     [LabelLayout.NAME]: t("Name Only"),
@@ -39,39 +40,31 @@ export default function LayoutRows<S extends LayoutSchema>(props: {
         title={t("Grid Orientation")}
         subtitle={t("Orientation of the grid and button content")}
       >
-        <Gtk.Box valign={Gtk.Align.CENTER} spacing={4}>
-          <Gtk.Button
-            onClicked={() => set("verticalGrid", true)}
-            ref={useToggleGroup(bind(schema, "verticalGrid"))}
-          >
-            {t("Vertical")}
-          </Gtk.Button>
-          <Gtk.Button
-            onClicked={() => set("verticalGrid", false)}
-            ref={useToggleGroup(bind(schema, "verticalGrid").as((v) => !v))}
-          >
-            {t("Horizontal")}
-          </Gtk.Button>
-        </Gtk.Box>
+        <Adw.ToggleGroup
+          valign={Gtk.Align.CENTER}
+          activeName={bind(schema, "verticalGrid").as(orientationName)}
+          onNotifyActiveName={({ activeName }) =>
+            set("verticalGrid", activeName === "vertical")
+          }
+        >
+          <Adw.Toggle name="vertical" label={t("Vertical")} />
+          <Adw.Toggle name="horizontal" label={t("Horizontal")} />
+        </Adw.ToggleGroup>
       </Adw.ActionRow>
       <Adw.ActionRow
         title={t("Button Content Orientation")}
         subtitle={t("Orientation of the grid and button content")}
       >
-        <Gtk.Box valign={Gtk.Align.CENTER} spacing={4}>
-          <Gtk.Button
-            onClicked={() => set("verticalButton", true)}
-            ref={useToggleGroup(bind(schema, "verticalButton"))}
-          >
-            {t("Vertical")}
-          </Gtk.Button>
-          <Gtk.Button
-            onClicked={() => set("verticalButton", false)}
-            ref={useToggleGroup(bind(schema, "verticalButton").as((v) => !v))}
-          >
-            {t("Horizontal")}
-          </Gtk.Button>
-        </Gtk.Box>
+        <Adw.ToggleGroup
+          valign={Gtk.Align.CENTER}
+          activeName={bind(schema, "verticalButton").as(orientationName)}
+          onNotifyActiveName={({ activeName }) =>
+            set("verticalButton", activeName === "vertical")
+          }
+        >
+          <Adw.Toggle name="vertical" label={t("Vertical")} />
+          <Adw.Toggle name="horizontal" label={t("Horizontal")} />
+        </Adw.ToggleGroup>
       </Adw.ActionRow>
       <Adw.SpinRow
         title={t("Result Limit")}

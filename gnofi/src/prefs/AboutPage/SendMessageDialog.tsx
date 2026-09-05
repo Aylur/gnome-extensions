@@ -1,5 +1,4 @@
 import EntryRow from "#prefs/components/EntryRow"
-import Spinner from "#prefs/components/Spinner"
 import type { DialogProps } from "#prefs/dialog"
 import { usePrefs } from "#prefs/index"
 import Adw from "gi://Adw"
@@ -72,7 +71,7 @@ export default function SendMessageDialog({ ref, resolve }: DialogProps<void>) {
               {(sending) =>
                 sending ? (
                   <Gtk.Box spacing={3}>
-                    <Spinner />
+                    <Adw.Spinner />
                     <Gtk.Label label={t("Sending")} />
                   </Gtk.Box>
                 ) : (
@@ -95,7 +94,7 @@ export default function SendMessageDialog({ ref, resolve }: DialogProps<void>) {
                 "An optional email that I can respond to in case of a question.",
               )}
               onNotifyText={({ text }) => setEmail(text.slice(0, 100))}
-              maxLength={Adw.MINOR_VERSION >= 6 ? 100 : undefined}
+              maxLength={100}
             />
             <MessageRow
               title={t("Message")}

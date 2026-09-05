@@ -34,7 +34,7 @@ declare module "resource:///org/gnome/shell/ui/main.js" {
   }
 
   interface SearchController extends St.Widget {
-    /** Present in GNOME 45–50; removed in 51. */
+    /** GNOME 48–50 only */
     startSearch?(event: Clutter.Event): void
   }
 
@@ -58,7 +58,7 @@ declare module "resource:///org/gnome/shell/ui/main.js" {
   }
 
   interface OsdWindowManager {
-    /** GNOME 46–48 signature. `monitorIndex = -1` shows on all monitors. */
+    /** GNOME 48 signature */
     show(
       monitorIndex: number,
       icon: Gio.Icon | null,
@@ -66,7 +66,7 @@ declare module "resource:///org/gnome/shell/ui/main.js" {
       level?: number,
       maxLevel?: number,
     ): void
-    /** GNOME 49+ signature; `levels` is keyed by monitor index. */
+    /** GNOME 49+ signature */
     show(
       icon: Gio.Icon | null,
       label: string | null,
@@ -82,6 +82,7 @@ declare module "resource:///org/gnome/shell/ui/main.js" {
     ): void
   }
 
+  const modalCount: number
   const panel: Panel
   const wm: WindowManager
   const overview: Overview
@@ -106,7 +107,7 @@ declare module "resource:///org/gnome/shell/ui/panelMenu.js" {
     constructor(menuAlignment: number, nameText?: string, dontCreateMenu?: boolean)
 
     menu: PopupMenu | PopupDummyMenu | null
-    /** GNOME 49+ only; older versions toggle the menu from `vfunc_event`. */
+    /** GNOME 49+ only */
     _clickGesture?: Clutter.ClickGesture
   }
 }
@@ -162,6 +163,12 @@ declare module "gi://Clutter?version=18" {
 
       interface Actor {
         ease(props: EaseParams & Record<string, unknown>): void
+      }
+
+      /** (Clutter 19) */
+      interface Text {
+        set_input_interceptor(interceptor: Actor | null): void
+        get_input_interceptor(): Actor | null
       }
     }
   }

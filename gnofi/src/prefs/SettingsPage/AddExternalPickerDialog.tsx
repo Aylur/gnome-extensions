@@ -1,7 +1,6 @@
 import EntryRow from "#prefs/components/EntryRow"
 import type { DialogProps } from "#prefs/dialog"
 import { usePrefs } from "#prefs/index"
-import { useToggleGroup } from "#prefs/utils"
 import { ExternalPickerSchema } from "#schema"
 import Adw from "gi://Adw"
 import Gtk from "gi://Gtk"
@@ -58,20 +57,16 @@ export default function AddExternalPickerDialog({
         </Adw.HeaderBar>
         <Adw.PreferencesGroup marginEnd={12} marginStart={12} marginBottom={12}>
           <Adw.ActionRow title={t("Type")}>
-            <Gtk.Box valign={Gtk.Align.CENTER} spacing={4}>
-              <Gtk.Button
-                onClicked={() => setType("transient")}
-                ref={useToggleGroup(type.as((t) => t === "transient"))}
-              >
-                {t("Transient")}
-              </Gtk.Button>
-              <Gtk.Button
-                onClicked={() => setType("persistent")}
-                ref={useToggleGroup(type.as((t) => t === "persistent"))}
-              >
-                {t("Persistent")}
-              </Gtk.Button>
-            </Gtk.Box>
+            <Adw.ToggleGroup
+              valign={Gtk.Align.CENTER}
+              activeName={type}
+              onNotifyActiveName={({ activeName }) =>
+                setType(activeName as "transient" | "persistent")
+              }
+            >
+              <Adw.Toggle name="transient" label={t("Transient")} />
+              <Adw.Toggle name="persistent" label={t("Persistent")} />
+            </Adw.ToggleGroup>
           </Adw.ActionRow>
           <EntryRow
             title={nameMissing.as((m) => (m ? t("Name is required") : t("Display Name")))}

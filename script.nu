@@ -20,8 +20,12 @@ export def format-dist [] {
 export def types [] {
     mkdir .gnim
 
-    let latest_ver = open metadata.json | get shell-version | last
-    let gnome_gir = $"node_modules/@gnim-js/gnome-shell/gir-1.0/gnome($latest_ver)"
+    let gir_root = "node_modules/@gnim-js/gnome-shell/gir-1.0"
+    let latest_ver = open metadata.json
+        | get shell-version
+        | where { |v| $"($gir_root)/gnome($v)" | path exists }
+        | last
+    let gnome_gir = $"($gir_root)/gnome($latest_ver)"
 
     flatpak run --command=cp --filesystem=home org.gnome.Sdk -r /usr/share/gir-1.0 ./.gnim/girs
     gnim types -d $gnome_gir -d ./.gnim/girs --alias -i Gtk-3.0 -i Gdk-3.0

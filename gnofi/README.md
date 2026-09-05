@@ -2,7 +2,7 @@
 
 An extensible launcher, picker, search and command palette for Gnome
 
-Supports Gnome 46 and upwards.
+Supports Gnome 48 and upwards.
 
 ![Desktop Screenshot](https://github.com/user-attachments/assets/b444c452-1eb2-4735-94ff-eb3fbf877132)
 

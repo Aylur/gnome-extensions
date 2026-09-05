@@ -54,7 +54,12 @@ export default function PickerButton(props: {
           : `padding:${p}px`,
       )}
     >
-      <St.BoxLayout xExpand vertical={vertical}>
+      <St.BoxLayout
+        xExpand
+        orientation={vertical.as(
+          (v) => Clutter.Orientation[v ? "VERTICAL" : "HORIZONTAL"],
+        )}
+      >
         <St.Bin>
           <With value={icon}>
             {([gicon, iconName]) =>
@@ -84,7 +89,11 @@ export default function PickerButton(props: {
                 v ? Clutter.ActorAlign.CENTER : Clutter.ActorAlign.START,
               )}
               yAlign={Clutter.ActorAlign.CENTER}
-              vertical={layout !== LabelLayout.BOTH_INLINE}
+              orientation={
+                layout !== LabelLayout.BOTH_INLINE
+                  ? Clutter.Orientation.VERTICAL
+                  : Clutter.Orientation.HORIZONTAL
+              }
             >
               {(layout === LabelLayout.BOTH_INLINE ||
                 layout === LabelLayout.BOTH ||

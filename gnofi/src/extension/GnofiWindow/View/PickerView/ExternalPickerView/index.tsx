@@ -42,7 +42,7 @@ export default function ExternalPickerView(props: {
   return (
     <St.BoxLayout
       xExpand
-      vertical
+      orientation={Clutter.Orientation.VERTICAL}
       showOnSetParent={false}
       visible={result.as((r) => r.length > 0)}
     >

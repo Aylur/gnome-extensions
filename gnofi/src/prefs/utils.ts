@@ -3,7 +3,6 @@ import Gio from "gi://Gio"
 import type GioUnix from "gi://GioUnix"
 import GLib from "gi://GLib"
 import Gtk from "gi://Gtk"
-import { effect, type Accessor } from "gnim"
 
 export function traverseWidgetTree(
   widget: Gtk.Widget | null,
@@ -33,15 +32,6 @@ export function copyToClipboard(text: string) {
   )
 }
 
-export function isValidUri(uri: string) {
-  try {
-    GLib.uri_parse(uri, GLib.UriFlags.NONE)
-    return true
-  } catch {
-    return false
-  }
-}
-
 export function openUri(uri: string) {
   const scheme = GLib.uri_parse(uri, GLib.UriFlags.NONE).get_scheme()
   const info = Gio.AppInfo.get_default_for_uri_scheme(scheme)
@@ -67,17 +57,4 @@ export function getSymbolicAppIcon(appInfo?: GioUnix.DesktopAppInfo | null) {
     icon
 
   return iconName ? Gio.Icon.new_for_string(iconName) : appInfo?.get_icon()
-}
-
-// avoid using Adw.ToggleGroup to support older versions
-export function useToggleGroup(selected: Accessor<boolean>) {
-  return (self: Gtk.Button) => {
-    effect(() => {
-      if (selected()) {
-        self.remove_css_class("flat")
-      } else {
-        self.add_css_class("flat")
-      }
-    })
-  }
 }

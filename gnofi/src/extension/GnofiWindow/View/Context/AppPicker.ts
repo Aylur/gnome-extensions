@@ -1,3 +1,4 @@
+import { sendNotification } from "#dbus"
 import Fuse from "fuse.js/basic"
 import Gio from "gi://Gio"
 import GioUnix from "gi://GioUnix"
@@ -89,7 +90,12 @@ export class AppPicker extends Picker<GioUnix.DesktopAppInfo> {
 
   override activate(text: string): void {
     super.activate(text)
-    this.result.at(0)?.launch([], null)
+    const item = this.fuse.search(text).at(0)
+    if (!item?.item.launch([], null)) {
+      sendNotification({
+        summary: item?.item.get_name() ?? "nop",
+      })
+    }
   }
 
   override search(text: string): Array<GioUnix.DesktopAppInfo> {
