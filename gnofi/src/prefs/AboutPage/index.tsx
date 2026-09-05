@@ -1,15 +1,15 @@
 import ButtonRow from "#prefs/components/ButtonRow"
-import { gnofiIcon } from "#prefs/data"
 import { usePrefs } from "#prefs/index"
 import { openUri } from "#prefs/utils"
 import Adw from "gi://Adw"
+import Gio from "gi://Gio"
 import Gtk from "gi://Gtk"
 import ChangelogPage from "./ChangelogPage"
 import LicensePage from "./LicensePage"
 import SendMessageDialog from "./SendMessageDialog"
 
 export default function AboutPage() {
-  const { settings, toast, gettext: t, openDialog } = usePrefs()
+  const { settings, toast, gettext: t, openDialog, prefs } = usePrefs()
 
   function toggleHiddenOptions() {
     const shown = !settings.showHiddenOptions()
@@ -30,7 +30,13 @@ export default function AboutPage() {
     <Adw.PreferencesPage name="about" title={t("About")} iconName="help-about-symbolic">
       <Adw.PreferencesGroup>
         <Gtk.Box halign={Gtk.Align.CENTER} orientation={Gtk.Orientation.VERTICAL}>
-          <Gtk.Image pixelSize={158} marginBottom={6} gicon={gnofiIcon} />
+          <Gtk.Image
+            pixelSize={158}
+            marginBottom={6}
+            gicon={Gio.FileIcon.new(
+              Gio.File.new_build_filenamev([prefs.path, "gnofi.svg"]),
+            )}
+          />
           <Gtk.Label class="title-1" label={t("Gnofi")} />
           <Gtk.Label
             wrap

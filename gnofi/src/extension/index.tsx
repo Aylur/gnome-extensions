@@ -5,7 +5,6 @@ import {
   useExportServiceObjects,
   useGnofiBusName,
 } from "#dbus"
-import { gnofiLogoPath } from "#prefs/data"
 import { createExtensionSettings } from "#schema"
 import { render } from "@gnim-js/gnome-shell"
 import type { Console } from "console"
@@ -93,7 +92,7 @@ export default class extends Extension {
         },
         SendTipMessage: () => {
           sendNotification({
-            imagePath: gnofiLogoPath,
+            imagePath: GLib.build_filenamev([this.path, "gnofi.svg"]),
             summary: t("Tip"),
             body: t(
               'If you want to take advantage of Gnofi\'s extensible features and improve your workflow even more, try clicking the version number in the "About" page.',

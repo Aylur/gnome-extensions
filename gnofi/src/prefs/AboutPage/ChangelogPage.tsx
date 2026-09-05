@@ -70,6 +70,11 @@ export default function ChangelogPage({ ref, resolve }: DialogProps<void>) {
       <Adw.ToolbarView>
         <Adw.HeaderBar slot="top" showTitle />
         <Adw.PreferencesPage>
+          <Release version="1.1.1">
+            <ChangeSet title={t("Maintenance")}>
+              <Change>{t("Avoid importing unused icons in shell process")}</Change>
+            </ChangeSet>
+          </Release>
           <Release version="1.1.0">
             <ChangeSet title={t("Features")}>
               <Change>{t("Support Gnome 51")}</Change>

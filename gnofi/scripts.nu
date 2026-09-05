@@ -33,6 +33,8 @@ def "main build" [--version: string] {
     cp -r src/prefs/data dist/src/prefs
     rm dist/src/prefs/data/index.ts
 
+    cp -r src/gnofi.svg dist/gnofi.svg
+
     if ("po" | path exists) {
         cp -r po/*.po dist/po
     }

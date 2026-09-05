@@ -15,12 +15,14 @@ import {
   sendNotification,
 } from "../dbus"
 import AboutPage from "./AboutPage"
-import { dataPath, gnofiLogoPath } from "./data"
+import { dataPath } from "./data"
 import { createDialogHost, type DialogComponent } from "./dialog"
 import SettingsPage from "./SettingsPage"
 import SupportPage from "./SupportPage"
+import GLib from "gi://GLib"
 
 interface PrefsContext {
+  prefs: ExtensionPreferences
   logger: Console
   gettext: GettextDomain
   settings: ReturnType<typeof createExtensionSettings>
@@ -39,7 +41,7 @@ export function usePrefs() {
 }
 
 async function sendInitialNotification(ctx: PrefsContext) {
-  const { gettext: t, uuid, logger, settings } = ctx
+  const { gettext: t, uuid, logger, settings, prefs } = ctx
 
   if (settings.initialNotification() && !settings.showHiddenOptions()) {
     if (!import.meta.DEVEL) {
@@ -56,7 +58,7 @@ async function sendInitialNotification(ctx: PrefsContext) {
         await proxy.SendTipMessage()
       } else {
         await sendNotification({
-          imagePath: gnofiLogoPath,
+          imagePath: GLib.build_filenamev([prefs.path, "gnofi.svg"]),
           summary: t("Tip"),
           body: t(
             'If you want to take advantage of Gnofi\'s extensible features and improve your workflow even more, try clicking the version number in the "About" page.',
@@ -82,6 +84,7 @@ export default class extends ExtensionPreferences {
     const { DialogHost, openDialog } = createDialogHost(window)
 
     const ctx: PrefsContext = {
+      prefs: this,
       logger: this.getLogger(),
       gettext: createDomain(this),
       settings: createExtensionSettings(this.getSettings()),
