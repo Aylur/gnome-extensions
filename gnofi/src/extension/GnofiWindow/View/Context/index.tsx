@@ -7,6 +7,7 @@ import {
   createState,
   effect,
   For,
+  getContext,
   type GnimNode,
   Portal,
 } from "gnim"
@@ -28,7 +29,7 @@ type PickerSchemaMapContext = {
 const PickerSchemaMapContext = createContext<PickerSchemaMapContext | null>(null)
 
 export function usePickers() {
-  const ctx = PickerSchemaMapContext.use()
+  const ctx = getContext(PickerSchemaMapContext)
   if (!ctx) throw Error("missing PickerSchemaMapContext")
   return ctx
 }

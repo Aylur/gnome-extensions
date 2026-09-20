@@ -9,17 +9,17 @@ importers:
   .:
     dependencies:
       '@gnim-js/gnome-shell':
-        specifier: ^2.0.0-beta.18
-        version: 2.0.0-beta.18
+        specifier: ^2.0.0-beta.30
+        version: 2.0.0-beta.30(gnim@2.0.0-beta.30)
       '@gnim-js/gtk4':
-        specifier: ^2.0.0-beta.18
-        version: 2.0.0-beta.18
+        specifier: ^2.0.0-beta.30
+        version: 2.0.0-beta.30(gnim@2.0.0-beta.30)
       fuse.js:
         specifier: ^7.5.0
         version: 7.5.0
       gnim:
-        specifier: ^2.0.0-beta.18
-        version: 2.0.0-beta.18
+        specifier: ^2.0.0-beta.30
+        version: 2.0.0-beta.30
       gnofi:
         specifier: github:aylur/marble#path:/packages/gnofi
         version: git+ssh://git@github.com/aylur/marble.git#4c0bc07f929ac082f23c9ce6bff3bb6dc8785b79&path:/packages/gnofi
@@ -39,9 +39,6 @@ importers:
       mdast-util-from-markdown:
         specifier: ^2.0.3
         version: 2.0.3
-      nushell:
-        specifier: ^0.111.0
-        version: 0.111.0
       prettier:
         specifier: ^3.9.6
         version: 3.9.6
@@ -261,16 +258,35 @@ packages:
   '@formatjs/icu-skeleton-parser@2.1.11':
     resolution: {integrity: sha512-j8cUmOJzVgkHuS0QiQ6ga76UIoLOFSAMWhs7aZJztH3aAdCOAE6vpC8KVvFB4cU10ON0y2/5oOVmPJ43s2lTwA==}
 
-  '@gnim-js/gnome-shell@2.0.0-beta.18':
-    resolution: {integrity: sha512-rrQt7I5MCXlTKizFiRDs4kRpims9WBZ9tDm8mX8sWrD9xGJuwtRq0llZ9/TB3h9HXssbeL7y7t3b1nUnxYvrPw==}
-    engines: {gjs: '>=1.83.0'}
+  '@gnim-js/darwin-arm64@2.0.0-beta.30':
+    resolution: {integrity: sha512-Wt1WWIpAh+HxpWUcw2r80pdtdGRZCWP73TwjMwi4KMFEGva1JcZqbZqiri5mkXg3/cpuDpZRUWq8lS345NtSGw==}
+    cpu: [arm64]
+    os: [darwin]
 
-  '@gnim-js/gtk4@2.0.0-beta.18':
-    resolution: {integrity: sha512-054T6TMxYkDobSjStrBEIZMJAWAqxlreUkoqKcxgDdhcDoEKquPL444AZTM9XAa8k75SMLc9otoD3QmBB5wPcA==}
-    engines: {gjs: '>=1.83.0'}
+  '@gnim-js/darwin-x64@2.0.0-beta.30':
+    resolution: {integrity: sha512-S2/cddsAQccccBQxKBLZ8PfoinJ1l7DfofbJ1ybzK7CmNNe0SaM9UQgPfhblFmqvj/S7/Iblri00msFurqG0XA==}
+    cpu: [x64]
+    os: [darwin]
 
-  '@gnim-js/linux-x64@2.0.0-beta.18':
-    resolution: {integrity: sha512-G2iGx2zc06pVNqK910ktpKhyOV1v9S9W3i+BBQlUJqM7Ga5lR8bSq3WFpK8du2XM+UnxtyBjSgnJVdn+TM3YkQ==}
+  '@gnim-js/gnome-shell@2.0.0-beta.30':
+    resolution: {integrity: sha512-iPgy8528RwP2VR2rcAcTt7IfufDJqOu3b5afDsLE95Bmh1vgJNqHINS2bp5S9LndAUSUM541wC4cqq2GSv7Y6g==}
+    engines: {gjs: '>=1.83.0'}
+    peerDependencies:
+      gnim: ^2.0.0-beta.30
+
+  '@gnim-js/gtk4@2.0.0-beta.30':
+    resolution: {integrity: sha512-qhRUi1Ohl1qbnuZj40N4TiMHQHqh9+tzNmTujDLCaFPgMEoteSovAY29iM4W96nS5ESYmDu9FsDLawiiOBRMhA==}
+    engines: {gjs: '>=1.74.0'}
+    peerDependencies:
+      gnim: ^2.0.0-beta.30
+
+  '@gnim-js/linux-arm64@2.0.0-beta.30':
+    resolution: {integrity: sha512-UMm20R9BZUJQ4JZgy5IaesCGy5rpfSz0vFZgByNUfUzVYmPRF7vYMb0OQ3PiAFc1xbPaHApg6AdABr9ovRTEGg==}
+    cpu: [arm64]
+    os: [linux]
+
+  '@gnim-js/linux-x64@2.0.0-beta.30':
+    resolution: {integrity: sha512-+gef62CkaknfK/L9BjlV29DGt4/6vojhGn+CQfsJn1dAaEv2rX8qAob0EnYiN3/RTJlSpkfCe5BBJhTM93Imrw==}
     cpu: [x64]
     os: [linux]
 
@@ -293,46 +309,6 @@ packages:
   '@humanwhocodes/retry@0.4.3':
     resolution: {integrity: sha512-bV0Tgo9K4hfPCek+aMAn81RppFKv2ySDQeMoSZuvTASywNTnVJCArCZE2FWqpvIatKu7VMRLWlR1EazvVhDyhQ==}
     engines: {node: '>=18.18'}
-
-  '@nushell/darwin-arm64@0.111.0':
-    resolution: {integrity: sha512-z7GVgsW2moEDGz6faEvfBkhJ0upBILruZgQRl+Zo2YP7yspWZu7Via7TOOV4/LYsiEbknANm/LCE3WTIma5mTw==}
-    cpu: [arm64]
-    os: [darwin]
-
-  '@nushell/darwin-x64@0.111.0':
-    resolution: {integrity: sha512-uK+wRbxGxJFz376QxgGiQprstTMVIx04lQQFBW6jvCCzIwV7QTR801ZlwszCRP+7mEjBCQjeTUGWL2voPzUPIw==}
-    cpu: [x64]
-    os: [darwin]
-
-  '@nushell/linux-arm64@0.111.0':
-    resolution: {integrity: sha512-/ymKEGpGNbd3yIiQ8DEuwoFgksH8I5AlvjwmliKMI98Fiy90FVvoOKazcrjCvNYVg9hHXuIrvWM7MVtWaW2CWg==}
-    cpu: [arm64]
-    os: [linux]
-
-  '@nushell/linux-arm@0.111.0':
-    resolution: {integrity: sha512-JZmTpkza0uScT5/nxabyFDjZiuDFsOVe2b5J+tM0+VnleDzDgYn5MfmUnsDQx7ny1WR+AS77vpSehqT+TKNlVw==}
-    cpu: [arm]
-    os: [linux]
-
-  '@nushell/linux-riscv64@0.111.0':
-    resolution: {integrity: sha512-z7yd+Ly2YMGsvH5tlQC5iiwLvg0INDfDNsWTvtN3LE9nsjD7Utu+fIonkxnPKo1B5PCSranxfpnBVJMDntQ95g==}
-    cpu: [riscv64]
-    os: [linux]
-
-  '@nushell/linux-x64@0.111.0':
-    resolution: {integrity: sha512-o6KAljyJZXwfPlUHeSWkHZWfHXKOI2OA62Cpwy76orqABVDsaf5chshtXaBs4QfhwbawV+3UOXAKXDEBiL7UIQ==}
-    cpu: [x64]
-    os: [linux]
-
-  '@nushell/windows-arm64@0.111.0':
-    resolution: {integrity: sha512-8xy0LAqw45dhZCAgdU5DTPY2HVnusBdR261yNJvSkjHPqyk4RXFWJoFMOHFW27KL2I+MOXCZclpi4PXZ4UmGGA==}
-    cpu: [arm64]
-    os: [win32]
-
-  '@nushell/windows-x64@0.111.0':
-    resolution: {integrity: sha512-50RO6E7YkUTFTN1I6uIVu0AfC6E6eDGwYAHAzSh6/c2/zfX5pRdhaabQPM9PWt7gAnbbaBzVdANRkqtZ7ac97w==}
-    cpu: [x64]
-    os: [win32]
 
   '@types/debug@4.1.13':
     resolution: {integrity: sha512-KSVgmQmzMwPlmtljOomayoR89W4FynCAi3E8PPs7vmDVPe84hT+vGPKkJfThkmXs0x0jAaa9U8uW8bbfyS2fWw==}
@@ -556,9 +532,9 @@ packages:
     resolution: {integrity: sha512-XxwI8EOhVQgWp6iDL+3b0r86f4d6AX6zSU55HfB4ydCEuXLXc5FcYeOu+nnGftS4TEju/11rt4KJPTMgbfmv4A==}
     engines: {node: '>=10.13.0'}
 
-  gnim@2.0.0-beta.18:
-    resolution: {integrity: sha512-qZ9wKaSEDOehwANAEy8NNV/aEw9jdYKDXZs/z+YVNGYI/gXl/FeELifxrzFJ0aRbCL6TBbNe4wSJ96lQelD8hQ==}
-    engines: {gjs: '>=1.83.0'}
+  gnim@2.0.0-beta.30:
+    resolution: {integrity: sha512-0jkR85xToRw1EQqEMz2Lna1IHaSVG4sI+x8Ehzk1Owwoe6fAYoIjLUju6V58O5xqntuO8y95m74NaabXOBz6vQ==}
+    engines: {gjs: '>=1.74.0'}
     hasBin: true
 
   gnofi@git+ssh://git@github.com/aylur/marble.git#4c0bc07f929ac082f23c9ce6bff3bb6dc8785b79&path:/packages/gnofi:
@@ -689,11 +665,6 @@ packages:
 
   natural-compare@1.4.0:
     resolution: {integrity: sha512-OWND8ei3VtNC9h7V60qff3SVobHr996CTwgxubgyQYEpg290h9J0buyECNNJexkFm5sOajh5G116RYA1c8ZMSw==}
-
-  nushell@0.111.0:
-    resolution: {integrity: sha512-8M/zYC+M4tbB1kAy9MNfZLSdETt2KOxZu35StvGol95x7YqvS4I5NxiCALSJxNL+nDA2sCYjGKXdkbNckpD4jg==}
-    engines: {node: '>=22.0.0', pnpm: '>=10'}
-    hasBin: true
 
   optionator@0.9.4:
     resolution: {integrity: sha512-6IpQ7mKUxRcZNLIObR0hz7lxsapSSIYNZJwXPGeF0mTVqGKFIXj1DQcMoT22S3ROcLyY/rz0PWaWZ9ayWmad9g==}
@@ -921,15 +892,24 @@ snapshots:
 
   '@formatjs/icu-skeleton-parser@2.1.11': {}
 
-  '@gnim-js/gnome-shell@2.0.0-beta.18':
-    dependencies:
-      gnim: 2.0.0-beta.18
+  '@gnim-js/darwin-arm64@2.0.0-beta.30':
+    optional: true
 
-  '@gnim-js/gtk4@2.0.0-beta.18':
-    dependencies:
-      gnim: 2.0.0-beta.18
+  '@gnim-js/darwin-x64@2.0.0-beta.30':
+    optional: true
 
-  '@gnim-js/linux-x64@2.0.0-beta.18':
+  '@gnim-js/gnome-shell@2.0.0-beta.30(gnim@2.0.0-beta.30)':
+    dependencies:
+      gnim: 2.0.0-beta.30
+
+  '@gnim-js/gtk4@2.0.0-beta.30(gnim@2.0.0-beta.30)':
+    dependencies:
+      gnim: 2.0.0-beta.30
+
+  '@gnim-js/linux-arm64@2.0.0-beta.30':
+    optional: true
+
+  '@gnim-js/linux-x64@2.0.0-beta.30':
     optional: true
 
   '@humanfs/core@0.19.2':
@@ -947,30 +927,6 @@ snapshots:
   '@humanwhocodes/module-importer@1.0.1': {}
 
   '@humanwhocodes/retry@0.4.3': {}
-
-  '@nushell/darwin-arm64@0.111.0':
-    optional: true
-
-  '@nushell/darwin-x64@0.111.0':
-    optional: true
-
-  '@nushell/linux-arm64@0.111.0':
-    optional: true
-
-  '@nushell/linux-arm@0.111.0':
-    optional: true
-
-  '@nushell/linux-riscv64@0.111.0':
-    optional: true
-
-  '@nushell/linux-x64@0.111.0':
-    optional: true
-
-  '@nushell/windows-arm64@0.111.0':
-    optional: true
-
-  '@nushell/windows-x64@0.111.0':
-    optional: true
 
   '@types/debug@4.1.13':
     dependencies:
@@ -1251,11 +1207,14 @@ snapshots:
     dependencies:
       is-glob: 4.0.3
 
-  gnim@2.0.0-beta.18:
+  gnim@2.0.0-beta.30:
     dependencies:
       intl-messageformat: 11.2.14
     optionalDependencies:
-      '@gnim-js/linux-x64': 2.0.0-beta.18
+      '@gnim-js/darwin-arm64': 2.0.0-beta.30
+      '@gnim-js/darwin-x64': 2.0.0-beta.30
+      '@gnim-js/linux-arm64': 2.0.0-beta.30
+      '@gnim-js/linux-x64': 2.0.0-beta.30
 
   gnofi@git+ssh://git@github.com/aylur/marble.git#4c0bc07f929ac082f23c9ce6bff3bb6dc8785b79&path:/packages/gnofi: {}
 
@@ -1458,17 +1417,6 @@ snapshots:
   ms@2.1.3: {}
 
   natural-compare@1.4.0: {}
-
-  nushell@0.111.0:
-    optionalDependencies:
-      '@nushell/darwin-arm64': 0.111.0
-      '@nushell/darwin-x64': 0.111.0
-      '@nushell/linux-arm': 0.111.0
-      '@nushell/linux-arm64': 0.111.0
-      '@nushell/linux-riscv64': 0.111.0
-      '@nushell/linux-x64': 0.111.0
-      '@nushell/windows-arm64': 0.111.0
-      '@nushell/windows-x64': 0.111.0
 
   optionator@0.9.4:
     dependencies:

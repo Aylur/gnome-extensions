@@ -5,7 +5,7 @@ import Adw from "gi://Adw"
 import Gdk from "gi://Gdk"
 import type GObject from "gi://GObject"
 import Gtk from "gi://Gtk"
-import { createContext } from "gnim"
+import { createContext, getContext } from "gnim"
 import { createDomain, type GettextDomain } from "gnim/intl"
 import { ExtensionPreferences } from "resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js"
 import {
@@ -20,6 +20,7 @@ import { createDialogHost, type DialogComponent } from "./dialog"
 import SettingsPage from "./SettingsPage"
 import SupportPage from "./SupportPage"
 import GLib from "gi://GLib"
+import Soup from "gi://Soup?version=3.0"
 
 interface PrefsContext {
   prefs: ExtensionPreferences
@@ -29,13 +30,14 @@ interface PrefsContext {
   window: Adw.PreferencesWindow
   toast(toast: string | Adw.Toast | Partial<GObject.ConstructorProps<Adw.Toast>>): void
   uuid: string
+  soup: Soup.Session
   openDialog<T>(Dialog: DialogComponent<T>): Promise<T>
 }
 
 const PrefsContext = createContext<PrefsContext | null>(null)
 
 export function usePrefs() {
-  const ctx = PrefsContext.use()
+  const ctx = getContext(PrefsContext)
   if (!ctx) throw Error("missing PrefsContext")
   return ctx
 }
@@ -90,6 +92,7 @@ export default class extends ExtensionPreferences {
       settings: createExtensionSettings(this.getSettings()),
       window,
       uuid: this.uuid,
+      soup: new Soup.Session({ userAgent: "gnome-shell" }),
       openDialog,
       toast(toast) {
         window.add_toast(

@@ -6,7 +6,7 @@
     "erasableSyntaxOnly": true,
     "verbatimModuleSyntax": true,
 
-    "module": "ES2022",
+    "module": "esnext",
     "target": "ES2024",
     "lib": ["ESNext"],
 

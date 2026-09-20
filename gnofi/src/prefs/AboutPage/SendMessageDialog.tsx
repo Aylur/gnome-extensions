@@ -2,44 +2,56 @@ import EntryRow from "#prefs/components/EntryRow"
 import type { DialogProps } from "#prefs/dialog"
 import { usePrefs } from "#prefs/index"
 import Adw from "gi://Adw"
+import GLib from "gi://GLib"
 import Gtk from "gi://Gtk"
+import Soup from "gi://Soup"
 import { createState, With } from "gnim"
-import fetch from "gnim/fetch"
 import MessageRow from "./MessageRow"
+import Gio from "gi://Gio"
 
 export default function SendMessageDialog({ ref, resolve }: DialogProps<void>) {
-  const { gettext: t, logger, toast } = usePrefs()
+  const { gettext: t, logger, toast, soup } = usePrefs()
+  const encoder = new TextEncoder()
+  const decoder = new TextDecoder()
+  const cancellable = new Gio.Cancellable()
   const [text, setText] = createState<string>(t("Hi! I wanted to ask about..."))
   const [email, setEmail] = createState("")
   const [sending, setSending] = createState(false)
 
-  async function sendEmail() {
+  function sendEmail() {
     setSending(true)
-    try {
-      const res = await fetch("https://inbox.aylur.dev/", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
+    const msg = Soup.Message.new("POST", "https://inbox.aylur.dev/")!
+
+    msg.set_request_body_from_bytes(
+      "application/json",
+      encoder.encode(
+        JSON.stringify({
           context: "Gnofi",
           subject: "Gnofi",
           from: email.peek(),
           text: text.peek(),
         }),
+      ),
+    )
+
+    return new Promise<void>((resolve) => {
+      soup.send_and_read_async(msg, GLib.PRIORITY_DEFAULT, cancellable, (_, res) => {
+        try {
+          const bytes = soup.send_and_read_finish(res)
+          if (msg.statusCode >= 200 && msg.statusCode < 300) {
+            toast(t("Message sent"))
+          } else {
+            toast(t("Failed to send the message"))
+            logger.error(Error(decoder.decode(bytes.toArray())))
+          }
+        } catch (error) {
+          logger.error(error)
+          toast(t("Failed to send the message"))
+        } finally {
+          resolve()
+        }
       })
-
-      if (!res.ok) {
-        throw Error(await res.text())
-      }
-
-      toast(t("Message sent"))
-    } catch (error) {
-      logger.error(error)
-      toast(t("Failed to send the message"))
-    } finally {
-      resolve()
-    }
+    })
   }
 
   return (

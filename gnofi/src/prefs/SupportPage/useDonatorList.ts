@@ -1,8 +1,8 @@
 import { usePrefs } from "#prefs/index"
-import Gio from "gi://Gio?version=2.0"
+import Gio from "gi://Gio"
 import GLib from "gi://GLib"
-import { createState } from "gnim"
-import { fetch } from "gnim/fetch"
+import Soup from "gi://Soup"
+import { createState, onCleanup } from "gnim"
 
 type Donator = {
   image?: string
@@ -81,7 +81,9 @@ async function replaceContents(file: Gio.File, content: string) {
 }
 
 export function useDonatorList() {
-  const { logger } = usePrefs()
+  const { logger, soup } = usePrefs()
+  const cancellable = new Gio.Cancellable()
+  const decoder = new TextDecoder()
 
   const disk = Gio.file_new_build_filenamev([
     GLib.get_user_cache_dir(),
@@ -98,16 +100,33 @@ export function useDonatorList() {
     setLoading(true)
     setError("")
 
-    void fetch(import.meta.DONATORS_LIST_URL)
-      .then(async (res) => {
-        if (res.status !== 200) throw Error(res.statusText)
-        const list = validate(await res.json())
-        await replaceContents(disk, JSON.stringify(list))
-        setIsInitial(true)
-        setDonators(list)
-      })
-      .catch((err) => setError(`${err}`))
-      .finally(() => setLoading(false))
+    soup.send_and_read_async(
+      Soup.Message.new("GET", import.meta.DONATORS_LIST_URL)!,
+      GLib.PRIORITY_DEFAULT,
+      cancellable,
+      async (_, res) => {
+        try {
+          const bytes = soup.send_and_read_finish(res)
+          const text = decoder.decode(bytes.toArray())
+          const list = validate(JSON.parse(text))
+          await replaceContents(disk, JSON.stringify(list))
+          setIsInitial(true)
+          setDonators(list)
+        } catch (error) {
+          if (Error.isError(error)) {
+            if (!error.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED)) {
+              setError(error.message)
+              logError(error)
+            }
+          } else {
+            setError(String(error))
+            console.error(error)
+          }
+        } finally {
+          setLoading(false)
+        }
+      },
+    )
   }
 
   readFile(disk)
@@ -116,6 +135,10 @@ export function useDonatorList() {
       setIsInitial(true)
     })
     .catch(logger.error)
+
+  onCleanup(() => {
+    cancellable.cancel()
+  })
 
   return { refetch, isInitial, loading, error, donators }
 }

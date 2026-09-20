@@ -1,6 +1,6 @@
 import { render } from "@gnim-js/gtk4"
 import Adw from "gi://Adw"
-import { createContext } from "gnim"
+import { createContext, getContext } from "gnim"
 import { createDomain, type GettextDomain } from "gnim/intl"
 import { createSettings, type CreateSettings } from "gnim/schema"
 import { extensionSchema } from "org.gnome.shell.extensions.auto-always-on-top.gschema"
@@ -18,7 +18,7 @@ interface PrefsContext {
 const PrefsContext = createContext<PrefsContext | null>(null)
 
 export function usePrefs() {
-  const ctx = PrefsContext.use()
+  const ctx = getContext(PrefsContext)
   if (!ctx) throw Error("missing PrefsContext")
   return ctx
 }

@@ -1,7 +1,7 @@
 // Formatting rules applied to the bundled output in `dist/` to make it easier to review
 
-import stylistic from "@stylistic/eslint-plugin"
-import { defineConfig } from "eslint/config"
+import stylistic from "@stylistic/eslint-plugin";
+import { defineConfig } from "eslint/config";
 
 export default defineConfig(
   { ignores: ["!**/node_modules/"] },
@@ -9,9 +9,9 @@ export default defineConfig(
     files: ["**/dist/**/*.js"],
     plugins: { "@stylistic": stylistic },
     rules: {
-      "no-var": "error",
+      "no-var": "warn",
       "prefer-const": "warn",
-      "curly": ["error", "all"],
+      curly: ["error", "all"],
       "@stylistic/brace-style": ["error", "1tbs", { allowSingleLine: false }],
       "@stylistic/padding-line-between-statements": [
         "error",
@@ -24,7 +24,15 @@ export default defineConfig(
         },
         {
           blankLine: "always",
-          prev: ["function", "class", "export", "block-like", "const", "let", "var"],
+          prev: [
+            "function",
+            "class",
+            "export",
+            "block-like",
+            "const",
+            "let",
+            "var",
+          ],
           next: "*",
         },
         {
@@ -32,7 +40,11 @@ export default defineConfig(
           prev: ["const", "let", "var"],
           next: ["const", "let", "var"],
         },
-        { blankLine: "always", prev: "expression", next: ["const", "let", "var"] },
+        {
+          blankLine: "always",
+          prev: "expression",
+          next: ["const", "let", "var"],
+        },
         { blankLine: "always", prev: "multiline-expression", next: "*" },
         { blankLine: "always", prev: "*", next: "multiline-expression" },
         {
@@ -64,4 +76,4 @@ export default defineConfig(
       ],
     },
   },
-)
+);

@@ -10,7 +10,7 @@ import { render } from "@gnim-js/gnome-shell"
 import type { Console } from "console"
 import Clutter from "gi://Clutter"
 import GLib from "gi://GLib"
-import { createContext } from "gnim"
+import { createContext, getContext } from "gnim"
 import type { GettextDomain } from "gnim/intl"
 import { createDomain } from "gnim/intl"
 import { Gnofi } from "gnofi"
@@ -61,7 +61,7 @@ interface ExtensionContext {
 const ExtensionContext = createContext<ExtensionContext | null>(null)
 
 export function useExtension() {
-  const ctx = ExtensionContext.use()
+  const ctx = getContext(ExtensionContext)
   if (!ctx) throw Error("missing ExtensionContext")
   return ctx
 }
