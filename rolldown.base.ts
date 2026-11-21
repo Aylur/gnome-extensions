@@ -36,6 +36,7 @@ export const base = {
     dir: "dist",
     format: "esm",
     preserveModules: true,
+    preserveModulesRoot: ".",
     entryFileNames,
     comments: true,
   },

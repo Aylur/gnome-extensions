@@ -1,5 +1,5 @@
 import { type Annotations, gtype, property, register, signal } from "gnim/gobject"
-import { Gnofi, Picker } from "gnofi"
+import { Gnofi, Picker } from "#gnofi"
 import type { Request } from "./subprocess"
 import { onCleanup } from "gnim"
 

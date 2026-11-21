@@ -1,7 +1,6 @@
 dist/
 build/
 node_modules/
-.gnim/
 result
 gnofi@aylur.shell-extension.zip
 *.pot

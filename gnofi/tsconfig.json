@@ -24,7 +24,7 @@
     "jsxImportSource": "gnim",
 
     "types": ["gi", "gnim"],
-    "typeRoots": ["./.gnim/types"],
+    "typeRoots": ["../.gnim/types"],
 
     "paths": {
       "#extension/*": ["./src/extension/*"],

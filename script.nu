@@ -16,20 +16,29 @@ export def format-dist [] {
     }
 }
 
-# generate type definitions from gir files
+# generate type definitions from gir files into the shared .gnim/ at the repo root
 export def types [] {
-    mkdir .gnim
+    let gnim_dir = $"($ROOT)/.gnim"
+    mkdir $gnim_dir
 
-    let gir_root = "node_modules/@gnim-js/gnome-shell/gir-1.0"
-    let latest_ver = open metadata.json
-        | get shell-version
-        | where { |v| $"($gir_root)/gnome($v)" | path exists }
-        | last
-    let gnome_gir = $"($gir_root)/gnome($latest_ver)"
+    let gir_root = $"($ROOT)/node_modules/@gnim-js/gnome-shell/gir-1.0"
+    let gnome_ver = ls $gir_root
+        | where type == dir
+        | get name
+        | each { path basename | str replace "gnome" "" | into int }
+        | math max
+    let gnome_gir = $"($gir_root)/gnome($gnome_ver)"
 
-    flatpak run --command=cp --filesystem=home org.gnome.Sdk -r /usr/share/gir-1.0 ./.gnim/girs
-    gnim types -d $gnome_gir -d ./.gnim/girs --alias -i Gtk-3.0 -i Gdk-3.0
+    rm -rf $"($gnim_dir)/girs"
+    flatpak run --command=cp --filesystem=home $"org.gnome.Sdk//($gnome_ver)" -r /usr/share/gir-1.0 $"($gnim_dir)/girs"
+    gnim types -d $gnome_gir -d $"($gnim_dir)/girs" -o $"($gnim_dir)/types" --alias -i Gtk-3.0 -i Gdk-3.0
 }
+
+def "main types" [] {
+    types
+}
+
+def main [] {}
 
 # move dist/ into the local extensions directory
 export def install [] {

@@ -42,10 +42,6 @@ def "main build" [--version: string] {
     script format-dist
 }
 
-def "main types" [] {
-    script types
-}
-
 def "main install" [] {
     script install
 }

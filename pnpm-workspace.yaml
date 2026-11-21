@@ -1,11 +1,16 @@
+packages:
+  - auto-always-on-top
+  - eval
+  - gnofi
+
 allowBuilds:
   esbuild: false
 
 minimumReleaseAgeExclude:
+  - gnim
   - "@gnim-js/gnome-shell"
   - "@gnim-js/gtk4"
   - "@gnim-js/linux-x64"
-  - gnim
   - "@gnim-js/darwin-arm64"
   - "@gnim-js/darwin-x64"
   - "@gnim-js/linux-arm64"

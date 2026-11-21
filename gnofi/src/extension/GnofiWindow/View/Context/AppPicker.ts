@@ -6,7 +6,7 @@ import GLib from "gi://GLib"
 import Shell from "gi://Shell"
 import { connectSignal } from "gnim"
 import { type GType, register } from "gnim/gobject"
-import { Picker } from "gnofi"
+import { Picker } from "#gnofi"
 
 const currentDesktops = GLib.getenv("XDG_CURRENT_DESKTOP")?.split(";")
 

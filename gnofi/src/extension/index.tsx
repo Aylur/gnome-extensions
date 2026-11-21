@@ -5,15 +5,13 @@ import {
   useExportServiceObjects,
   useGnofiBusName,
 } from "#dbus"
+import { Gnofi } from "#gnofi"
 import { createExtensionSettings } from "#schema"
 import { render } from "@gnim-js/gnome-shell"
 import type { Console } from "console"
-import Clutter from "gi://Clutter"
 import GLib from "gi://GLib"
 import { createContext, getContext } from "gnim"
-import type { GettextDomain } from "gnim/intl"
-import { createDomain } from "gnim/intl"
-import { Gnofi } from "gnofi"
+import { type GettextDomain, createDomain } from "gnim/intl"
 import { Extension } from "resource:///org/gnome/shell/extensions/extension.js"
 import GnofiPanelButton from "./GnofiPanelButton"
 import GnofiWindow from "./GnofiWindow"
@@ -71,12 +69,22 @@ export default class extends Extension {
   private dispose: (() => void) | null = null
   private openAboutPage: (() => void) | null = null
 
+  override disable(): void {
+    for (const disable of this.onDisable!) {
+      disable()
+    }
+
+    this.dispose?.()
+    this.dispose = null
+    this.openAboutPage = null
+  }
+
   override enable(): void {
     this.dispose = render(() => {
       const logger = this.getLogger()
       const t = createDomain(this)
       const settings = createExtensionSettings(this.getSettings())
-      const gnofi = new Gnofi({ keys: Clutter })
+      const gnofi = new Gnofi()
       const gnofiLogger = createGnofiLogger(settings)
 
       const onDisable = (this.onDisable = new Set())
@@ -126,15 +134,5 @@ export default class extends Extension {
         </ExtensionContext>
       )
     })
-  }
-
-  override disable(): void {
-    for (const disable of this.onDisable!) {
-      disable()
-    }
-
-    this.dispose?.()
-    this.dispose = null
-    this.openAboutPage = null
   }
 }

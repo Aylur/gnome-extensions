@@ -1,11 +1,5 @@
 {
-  "dependencies": {
-    "@gnim-js/gnome-shell": "^2.0.0-beta.30",
-    "@gnim-js/gtk4": "^2.0.0-beta.30",
-    "gnim": "^2.0.0-beta.30"
-  },
   "scripts": {
-    "types": "nu ./scripts.nu types",
     "dev": "nu ./scripts.nu dev",
     "build": "nu ./scripts.nu build"
   },

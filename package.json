@@ -1,6 +1,14 @@
 {
   "private": true,
   "type": "module",
+  "scripts": {
+    "types": "nu ./script.nu types"
+  },
+  "dependencies": {
+    "@gnim-js/gnome-shell": "^2.0.0-beta.30",
+    "@gnim-js/gtk4": "^2.0.0-beta.30",
+    "gnim": "^2.0.0-beta.30"
+  },
   "devDependencies": {
     "@stylistic/eslint-plugin": "^5.10.0",
     "eslint": "^10.8.1",

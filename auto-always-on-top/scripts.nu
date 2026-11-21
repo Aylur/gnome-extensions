@@ -13,10 +13,6 @@ def "main build" [] {
     script format-dist
 }
 
-def "main types" [] {
-    script types
-}
-
 def "main install" [] {
     script install
 }

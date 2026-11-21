@@ -30,17 +30,14 @@ jobs:
       - name: Install system dependencies
         run: sudo apt install -y libglib2.0-dev-bin libxml2-utils gjs zip
 
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
       - name: Package auto-always-on-top
-        run: |
-          cd auto-always-on-top
-          pnpm install --frozen-lockfile
-          pnpm run pack
+        run: pnpm --dir auto-always-on-top run pack
 
       - name: Package gnofi
-        run: |
-          cd gnofi
-          pnpm install --frozen-lockfile
-          pnpm run pack
+        run: pnpm --dir gnofi run pack
 
       - name: Attach files to release
         uses: softprops/action-gh-release@v2

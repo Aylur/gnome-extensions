@@ -1,4 +1,4 @@
-import { findProviders } from "gnofi"
+import { findProviders } from "#gnofi"
 import type { DialogProps } from "#prefs/dialog"
 import { usePrefs } from "#prefs/index"
 import { getSymbolicAppIcon } from "#prefs/utils"

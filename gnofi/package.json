@@ -3,11 +3,7 @@
   "homepage": "https://github.com/aylur/gnome-extensions",
   "license": "GPL-3.0-only",
   "dependencies": {
-    "@gnim-js/gnome-shell": "^2.0.0-beta.30",
-    "@gnim-js/gtk4": "^2.0.0-beta.30",
-    "fuse.js": "^7.5.0",
-    "gnim": "^2.0.0-beta.30",
-    "gnofi": "github:aylur/marble#path:/packages/gnofi"
+    "fuse.js": "^7.5.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -21,7 +17,6 @@
     "unist-util-visit": "^5.1.0"
   },
   "scripts": {
-    "types": "nu ./scripts.nu types",
     "build": "nu ./scripts.nu build",
     "lint": "ESLINT_FLAGS=\"unstable_native_nodejs_ts_config\" eslint",
     "dev": "nu ./scripts.nu dev",

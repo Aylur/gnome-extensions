@@ -1,7 +1,7 @@
 import St from "gi://St"
 import Clutter from "gi://Clutter"
 import { osdWindowManager } from "resource:///org/gnome/shell/ui/main.js"
-import { SearchPicker } from "gnofi"
+import { SearchPicker } from "#gnofi"
 import { LabelLayout, SearchPickerSchema } from "#schema"
 import { useExtension } from "#extension/index"
 import { type Accessed, bind, For } from "gnim"
@@ -59,7 +59,7 @@ export default function SearchPickerView(props: {
           xExpand={false}
           icon={picker.app?.get_icon()}
           iconSize={18}
-          onClick={() => picker.activate(gnofi.text)}
+          onClick={() => void picker.activate(gnofi.text)}
           padding={[4, 8]}
           name={surplus.as((s) => (s > 0 ? t("%s  %d more").format(name, s) : name))}
           labelLayout={LabelLayout.NAME}

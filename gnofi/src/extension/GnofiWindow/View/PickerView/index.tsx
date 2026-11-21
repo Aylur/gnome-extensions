@@ -1,5 +1,5 @@
 import { useExtension } from "#extension/index"
-import { SearchPicker } from "gnofi"
+import { SearchPicker } from "#gnofi"
 import type { PickerSchemaPair } from "../Context"
 import { AppPicker } from "../Context/AppPicker"
 import AppPickerView from "./AppPickerView"
