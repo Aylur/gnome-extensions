@@ -31,7 +31,7 @@ interface PrefsContext {
   toast(toast: string | Adw.Toast | Partial<GObject.ConstructorProps<Adw.Toast>>): void
   uuid: string
   soup: Soup.Session
-  openDialog<T>(Dialog: DialogComponent<T>): Promise<T>
+  openDialog<T>(Dialog: DialogComponent<T>): Promise<T | null>
 }
 
 const PrefsContext = createContext<PrefsContext | null>(null)

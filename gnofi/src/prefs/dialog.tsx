@@ -14,7 +14,7 @@ export function createDialogHost(window: Adw.PreferencesWindow) {
   const [dialog, setDialog] = createState<{ Component(): GnimNode } | null>(null)
 
   function openDialog<T>(Dialog: DialogComponent<T>) {
-    return new Promise<T>((resolve, reject) => {
+    return new Promise<T | null>((resolve) => {
       setDialog({
         Component() {
           let dialog: Adw.Dialog | Adw.NavigationPage
@@ -31,11 +31,11 @@ export function createDialogHost(window: Adw.PreferencesWindow) {
           onCleanup(() => {
             if (dialog instanceof Adw.Dialog && dialog.is_visible()) {
               dialog.close()
-              reject()
+              resolve(null)
             }
             if (dialog instanceof Adw.NavigationPage && dialog.is_visible()) {
               window.pop_subpage()
-              reject()
+              resolve(null)
             }
           })
 
