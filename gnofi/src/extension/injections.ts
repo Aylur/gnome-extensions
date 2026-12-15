@@ -3,7 +3,7 @@ import Clutter from "gi://Clutter"
 import type GLib from "gi://GLib"
 import Meta from "gi://Meta"
 import Shell from "gi://Shell"
-import { bind, connectSignal, effect, onCleanup, untrack } from "gnim"
+import { connectSignal, effect, onCleanup } from "gnim"
 import { InjectionManager } from "resource:///org/gnome/shell/extensions/extension.js"
 import {
   layoutManager,
@@ -193,11 +193,9 @@ function useCloseOnOverviewChange() {
 
 function useCloseOnPickerClose() {
   const { settings, gnofi } = useExtension()
-  const { closeOverview } = settings
-  const isOpen = bind(gnofi, "is-open")
 
-  effect(() => {
-    if (!isOpen() && untrack(closeOverview)) {
+  connectSignal(gnofi, "notify::is-open", () => {
+    if (!gnofi.isOpen && settings.closeOverview()) {
       overview.hide()
     }
   })
