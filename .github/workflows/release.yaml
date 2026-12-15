@@ -34,15 +34,15 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Package auto-always-on-top
-        run: pnpm --dir auto-always-on-top run pack
+        run: pnpm --dir extensions/auto-always-on-top run pack
 
       - name: Package gnofi
-        run: pnpm --dir gnofi run pack
+        run: pnpm --dir extensions/gnofi run pack
 
       - name: Attach files to release
         uses: softprops/action-gh-release@v2
         with:
           fail_on_unmatched_files: true
           files: |
-            gnofi/gnofi@aylur.shell-extension.zip
-            auto-always-on-top/auto-always-on-top@aylur.shell-extension.zip
+            extensions/gnofi/gnofi@aylur.shell-extension.zip
+            extensions/auto-always-on-top/auto-always-on-top@aylur.shell-extension.zip

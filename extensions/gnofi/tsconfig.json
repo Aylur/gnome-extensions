@@ -1,23 +1,31 @@
 {
   "compilerOptions": {
     "experimentalDecorators": true,
-    "verbatimModuleSyntax": true,
+    "emitDecoratorMetadata": true,
+    "useDefineForClassFields": false,
     "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
 
     "module": "esnext",
     "target": "ES2024",
-    "lib": ["ES2024"],
+    "lib": ["ESNext"],
 
     "inlineSourceMap": true,
     "outDir": "dist",
-    "skipLibCheck": true,
-
-    "strict": true,
     "moduleResolution": "Bundler",
+
+    "skipLibCheck": true,
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitOverride": true,
+
     "jsx": "react-jsx",
     "jsxImportSource": "gnim",
+
     "types": ["gi", "gnim"],
-    "typeRoots": ["../.gnim/types"],
+    "typeRoots": ["../../.gnim/types"],
+
     "paths": {
       "#/*": ["./src/*"]
     }

@@ -1,4 +1,4 @@
-import { base, defineConfig } from "../rolldown.base"
+import { base, defineConfig } from "../../rolldown.base"
 import { url } from "./metadata.json"
 
 declare global {
@@ -7,9 +7,10 @@ declare global {
   }
 }
 
-const DOCS_URL = "https://github.com/Aylur/gnome-extensions/blob/main/gnofi/docs/IPC.md"
+const DOCS_URL =
+  "https://github.com/Aylur/gnome-extensions/blob/main/extensions/gnofi/docs/IPC.md"
 const DONATORS =
-  "https://raw.githubusercontent.com/Aylur/gnome-extensions/refs/heads/main/gnofi/donators.json"
+  "https://raw.githubusercontent.com/Aylur/gnome-extensions/refs/heads/main/extensions/gnofi/donators.json"
 
 const version = process.env.GNOFI_VERSION ?? "dirty"
 const devel = process.env.GNOFI_DEVEL === "true"
@@ -24,7 +25,9 @@ export default defineConfig({
       "import.meta.VERSION": JSON.stringify(version),
       "import.meta.DEVEL": String(devel),
       "import.meta.GIT_URL": JSON.stringify(url),
-      "import.meta.EXAMPLES_URL": JSON.stringify(`${url}/tree/main/examples`),
+      "import.meta.EXAMPLES_URL": JSON.stringify(
+        `${url}/tree/main/extensions/gnofi/examples`,
+      ),
       "import.meta.DONATORS_LIST_URL": JSON.stringify(DONATORS),
       "import.meta.BUGS_URL": JSON.stringify(`${url}/issues/new`),
       "import.meta.DOCS_URL": JSON.stringify(DOCS_URL),

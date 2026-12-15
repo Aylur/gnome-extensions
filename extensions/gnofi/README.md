@@ -109,6 +109,6 @@ echo "${leader}cmd"
 > [!NOTE]
 >
 > The
-> [IPC documentation](https://github.com/Aylur/gnome-extensions/blob/main/gnofi/docs/IPC.md)
+> [IPC documentation](https://github.com/Aylur/gnome-extensions/blob/main/extensions/gnofi/docs/IPC.md)
 > in the preferences window currently cannot be translated. If there is
 > interest, I'll implement it.

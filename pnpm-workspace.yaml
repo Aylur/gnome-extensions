@@ -1,7 +1,5 @@
 packages:
-  - auto-always-on-top
-  - eval
-  - gnofi
+  - extensions/*
 
 allowBuilds:
   esbuild: false

@@ -1,4 +1,4 @@
-import { base, defineConfig } from "../rolldown.base"
+import { base, defineConfig } from "../../rolldown.base"
 
 export default defineConfig([
   {

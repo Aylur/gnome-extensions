@@ -1,4 +1,4 @@
-import { base, defineConfig } from "../rolldown.base.ts"
+import { base, defineConfig } from "../../rolldown.base.ts"
 
 export default defineConfig({
   ...base,

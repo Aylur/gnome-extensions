@@ -1,6 +1,6 @@
 #!/usr/bin/env nu
 
-use ../script.nu
+use ../../script.nu
 
 def "main build" [--version: string] {
     rm -rf dist

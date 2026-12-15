@@ -34,11 +34,11 @@ importers:
         specifier: ^1.5.0
         version: 1.5.0
 
-  auto-always-on-top: {}
+  extensions/auto-always-on-top: {}
 
-  eval: {}
+  extensions/eval: {}
 
-  gnofi:
+  extensions/gnofi:
     dependencies:
       fuse.js:
         specifier: ^7.5.0
