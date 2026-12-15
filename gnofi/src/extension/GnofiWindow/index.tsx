@@ -24,20 +24,20 @@ export default function GnofiWindow() {
     })
   }
 
-  connectSignal(gnofi, "focus", (target) => {
+  connectSignal(gnofi, "focus-entry", () => {
     if (!gnofi.isOpen) return
+    entry.grab_key_focus()
+    modal.keyFocus = entry
+  })
 
-    if (target === "entry") {
-      entry.grab_key_focus()
-      modal.keyFocus = entry
-    } else {
-      modal.focus(target)
-    }
+  connectSignal(gnofi, "move-focus", (direction) => {
+    if (!gnofi.isOpen) return
+    modal.focus(direction)
   })
 
   connectSignal(gnofi, "open", () => {
     modal.open()
-    gnofi.focus("entry")
+    gnofi.focusEntry()
   })
 
   connectSignal(gnofi, "close", () => {
@@ -47,7 +47,7 @@ export default function GnofiWindow() {
   return (
     <Modal
       ref={(self) => (modal = self)}
-      onHide={() => (gnofi.close(), (gnofi.text = ""))}
+      onHide={() => (gnofi.close(), gnofi.reset())}
       onKeyPressEvent={(_, event) => onKeyPress(event)}
       styleClass="popup-menu"
     >

@@ -13,8 +13,8 @@ export default function Controls() {
         xExpand={false}
         xAlign={Clutter.ActorAlign.END}
         showOnSetParent={false}
-        visible={bind(gnofi, "text").as(Boolean)}
-        onButtonPressEvent={() => ((gnofi.text = ""), Clutter.EVENT_STOP)}
+        visible={bind(gnofi, "input").as(Boolean)}
+        onButtonPressEvent={() => (gnofi.reset(), Clutter.EVENT_STOP)}
       >
         <St.Icon iconSize={16} iconName="edit-clear-symbolic" />
       </St.Button>

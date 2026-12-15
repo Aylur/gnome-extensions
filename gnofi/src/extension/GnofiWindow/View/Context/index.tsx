@@ -43,14 +43,8 @@ export function Context(props: { children: GnimNode }) {
     gnofi.builtinDefaultPicker.searchDelay = settings.searchDelay()
   })
 
-  // TODO: Gnim should export its reactive map impl from <For>
-  // so that its possible to iterate over accessors outside of JSX
   render(() => (
-    <Gnofi
-      construct={gnofi}
-      visibleCommand={settings.visibleCommand}
-      commandLeader={settings.commandLeader}
-    >
+    <Gnofi construct={gnofi} commandLeader={settings.commandLeader}>
       <Portal mount={gnofi.builtinDefaultPicker}>
         <For each={settings.searchPickers}>
           {(schema) => (

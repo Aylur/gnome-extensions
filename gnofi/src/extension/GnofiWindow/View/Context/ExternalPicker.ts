@@ -27,18 +27,17 @@ export namespace ExternalPicker {
   }
 }
 
-function isFocusTarget(target: unknown): target is Gnofi.FocusTarget {
-  const targets: Array<Gnofi.FocusTarget> = [
+function isFocusDirection(target: unknown): target is Gnofi.FocusDirection {
+  const directions: Array<Gnofi.FocusDirection> = [
     "left",
     "right",
     "backward",
     "forward",
     "up",
     "down",
-    "entry",
   ]
 
-  return targets.some((t) => t === target)
+  return directions.some((d) => d === target)
 }
 
 // TODO:
@@ -233,7 +232,7 @@ export abstract class ExternalPicker extends Picker<unknown> {
         if (typeof payload !== "string") {
           return this.error(`invalid text call: payload is not a string`)
         }
-        this.gnofi.text = payload
+        this.gnofi.query = payload
         break
       case "close": {
         this.gnofi.close()
@@ -244,12 +243,15 @@ export abstract class ExternalPicker extends Picker<unknown> {
         break
       }
       case "focus": {
-        if (!isFocusTarget(payload)) {
+        if (payload === "entry") {
+          this.gnofi.focusEntry()
+        } else if (isFocusDirection(payload)) {
+          this.gnofi.moveFocus(payload)
+        } else {
           return this.error(
-            `invalid focus call: payload "${payload}" is not a valid FocusTarget`,
+            `invalid focus call: payload "${payload}" is not a valid focus target`,
           )
         }
-        this.gnofi.focus(payload)
         break
       }
       case "log": {

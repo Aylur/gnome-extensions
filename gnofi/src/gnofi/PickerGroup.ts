@@ -43,12 +43,7 @@ export class PickerGroup extends Picker implements Buildable {
     super({ icon, ...props })
     this.searchDelay = searchDelay
 
-    onCleanup(() => {
-      if (this.debounce) {
-        clearTimeout(this.debounce)
-        delete this.debounce
-      }
-    })
+    onCleanup(() => this.cancel())
   }
 
   addPicker(picker: Picker) {
@@ -62,8 +57,11 @@ export class PickerGroup extends Picker implements Buildable {
 
   removePicker(picker: Picker) {
     const cleanup = this.#pickers.get(picker)
-    if (cleanup) cleanup()
+    if (!cleanup) return
+    cleanup()
     this.#pickers.delete(picker)
+    this.notify("pickers")
+    this.notify("result")
   }
 
   [appendChild](object: GObject.Object) {
@@ -83,6 +81,7 @@ export class PickerGroup extends Picker implements Buildable {
   }
 
   override clear(): void {
+    this.cancel()
     super.clear()
     this.pickers.forEach((p) => p.clear())
   }
@@ -99,15 +98,24 @@ export class PickerGroup extends Picker implements Buildable {
   }
 
   override search(text: string): void {
+    this.cancel()
     this.searching = true
-    if (this.debounce) clearTimeout(this.debounce)
 
     this.debounce = setTimeout(() => {
+      delete this.debounce
       super.search(text)
       for (const picker of this.pickers) {
         picker.search(text)
       }
       this.searching = false
     }, this.searchDelay)
+  }
+
+  private cancel() {
+    if (this.debounce) {
+      clearTimeout(this.debounce)
+      delete this.debounce
+    }
+    this.searching = false
   }
 }

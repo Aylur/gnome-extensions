@@ -1,15 +1,13 @@
-import { type Annotations, property, register } from "gnim/gobject"
+import { register } from "gnim/gobject"
 import { type Gnofi } from "./Gnofi"
 import { Picker } from "./Picker"
 
 export namespace HelpPicker {
-  type Props = Annotations<HelpPicker, "showAll" | "enableCompletion">
-
-  export type ReadableProps = Props & Picker.ReadableProps<Picker>
-  export type WritableProps = Props & Picker.WritableProps
+  export type ReadableProps = Picker.ReadableProps<Picker>
+  export type WritableProps = Picker.WritableProps
 
   export interface ConstructorProps extends Picker.ConstructorProps {
-    picker: Gnofi
+    gnofi: Gnofi
   }
 }
 
@@ -19,41 +17,37 @@ export class HelpPicker extends Picker<Picker> {
   declare $writableProperties: HelpPicker.WritableProps
   declare $constructOnlyProperties: HelpPicker.ConstructorProps
 
-  @property(Boolean) showAll = false
-  @property(Boolean) enableCompletion = false
-
-  private picker: Gnofi
+  private gnofi: Gnofi
 
   constructor({
-    picker,
+    gnofi,
     icon = "dialog-question-symbolic",
     ...props
   }: HelpPicker.ConstructorProps) {
     super({ icon, ...props })
-    this.picker = picker
+    this.gnofi = gnofi
   }
 
-  override complete(text: string): string {
-    if (this.enableCompletion) {
-      const p = this.search(text).at(0)
-      return p ? `${this.picker.commandLeader}${p.command} ` : ""
-    }
-    return ""
+  override search(text: string): void {
+    this.result = this.matches(text)
   }
 
-  override activate(text: string | Picker): void {
-    const p = text instanceof Picker ? text : this.search(text).at(0)
-    if (p) this.picker.text = `${this.picker.commandLeader}${p.command} `
+  override activate(text: string): void {
+    const [picker] = this.matches(text)
+    if (picker) this.gnofi.enterCommand(picker)
   }
 
-  override search(text: string): Array<Picker> {
-    const { commandLeader, pickers } = this.picker
-    return (this.result = this.showAll
-      ? pickers
-      : pickers.filter(
-          (picker) =>
-            picker.command.startsWith(text.slice(commandLeader.length)) &&
-            picker.description,
-        ))
+  private matches(text: string): Array<Picker> {
+    const { commandLeader, pickers } = this.gnofi
+    const prefix = text.startsWith(commandLeader)
+      ? text.slice(commandLeader.length)
+      : text
+
+    return pickers.filter(
+      (picker) =>
+        !this.gnofi.isBuiltin(picker) &&
+        picker.command.startsWith(prefix) &&
+        picker.description,
+    )
   }
 }

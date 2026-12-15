@@ -38,7 +38,7 @@ export default function SearchPickerView(props: {
         osdWindowManager.show(monitor, icon, item.name)
       }
     } else {
-      item.activate(gnofi.text)
+      item.activate(gnofi.query)
     }
 
     gnofi.close()
@@ -59,7 +59,7 @@ export default function SearchPickerView(props: {
           xExpand={false}
           icon={picker.app?.get_icon()}
           iconSize={18}
-          onClick={() => void picker.activate(gnofi.text)}
+          onClick={() => void picker.activate(gnofi.query)}
           padding={[4, 8]}
           name={surplus.as((s) => (s > 0 ? t("%s  %d more").format(name, s) : name))}
           labelLayout={LabelLayout.NAME}

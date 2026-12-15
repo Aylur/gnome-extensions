@@ -11,9 +11,7 @@ export default function HelpPickerView() {
   const leader = bind(gnofi, "command-leader")
   const activePicker = bind(gnofi, "active-picker")
   const isActive = computed(() => activePicker() === gnofi.builtinHelpPicker)
-  const pickers = bind(gnofi.builtinHelpPicker, "result").as((pickers) =>
-    pickers.filter((p) => p !== gnofi.dockPicker && p !== gnofi.defaultPicker),
-  )
+  const pickers = bind(gnofi.builtinHelpPicker, "result")
 
   return (
     <St.BoxLayout
@@ -40,12 +38,7 @@ export default function HelpPickerView() {
       >
         <For each={pickers}>
           {(picker) => (
-            <PickerButton
-              padding={[5, 10]}
-              onClick={() =>
-                void (gnofi.text = `${gnofi.commandLeader}${picker.command} `)
-              }
-            >
+            <PickerButton padding={[5, 10]} onClick={() => gnofi.enterCommand(picker)}>
               <St.BoxLayout xExpand>
                 <St.Icon
                   iconSize={20}

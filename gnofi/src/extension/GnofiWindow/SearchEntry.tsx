@@ -16,6 +16,12 @@ export default function SearchEntry(props: {
 
   const { settings, gnofi, gettext: t } = useExtension()
   const activePicker = bind(gnofi, "active-picker")
+  const mode = bind(gnofi, "mode")
+  const input = bind(gnofi, "input")
+  const query = bind(gnofi, "query")
+
+  const hidesCommand = computed(() => mode() === "command" && !settings.visibleCommand())
+  const text = computed(() => (hidesCommand() ? query() : input()))
 
   const hintText = computed(() => {
     const { hint } = activePicker()
@@ -37,14 +43,21 @@ export default function SearchEntry(props: {
     })
   }
 
-  connectSignal(gnofi, "notify::text", () => {
-    entry.clutterText.text = gnofi.text
-  })
+  function onEdit() {
+    const value = entry.text
+    if (value === text()) return
+
+    if (hidesCommand()) {
+      gnofi.query = value
+    } else {
+      gnofi.input = value
+    }
+  }
 
   effect(() => {
     entry.xExpand = true
 
-    connectSignal(entry.clutterText, "notify::text", () => void (gnofi.text = entry.text))
+    connectSignal(entry.clutterText, "notify::text", onEdit)
     connectSignal(entry.clutterText, "key-focus-in", props.onFocus)
     connectSignal(entry.clutterText, "key-focus-out", props.onBlur)
 
@@ -68,7 +81,7 @@ export default function SearchEntry(props: {
       styleClass="gnofi-picker-entry"
       canFocus={settings.focusableEntry}
       hintText={hintText}
-      text={gnofi.text}
+      text={text}
       xExpand
     >
       {hasKeyController && (
