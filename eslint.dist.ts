@@ -2,13 +2,18 @@
 
 import stylistic from "@stylistic/eslint-plugin";
 import { defineConfig } from "eslint/config";
+import inlineExports from "./transforms/inline-exports.ts";
 
 export default defineConfig(
   { ignores: ["!**/node_modules/"] },
   {
     files: ["**/dist/**/*.js"],
-    plugins: { "@stylistic": stylistic },
+    plugins: {
+      "@stylistic": stylistic,
+      dist: { rules: { "inline-exports": inlineExports } },
+    },
     rules: {
+      "dist/inline-exports": "error",
       "no-var": "warn",
       "prefer-const": "warn",
       curly: ["error", "all"],
