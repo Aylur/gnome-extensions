@@ -1,15 +1,15 @@
-import { useExtension } from "#extension/index"
+import { useExtension } from "#/extension/index"
 import {
   AppPickerSchema,
   ExternalPickerSchema,
   PickerSchema,
   SearchPickerSchema,
-} from "#schema"
+} from "#/schema"
 import GioUnix from "gi://GioUnix"
 import GLib from "gi://GLib"
 import St from "gi://St"
 import { bind, onCleanup } from "gnim"
-import { SearchPicker } from "#gnofi"
+import { SearchPicker } from "#/gnofi"
 import type { PickerSchemaPair } from "."
 import { AppPicker } from "./AppPicker"
 import { PersistentExternalPicker } from "./PersistentExternalPicker"

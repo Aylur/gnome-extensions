@@ -1,5 +1,5 @@
-import { useExtension } from "#extension/index"
-import Grid from "#extension/widgets/Grid"
+import { useExtension } from "#/extension/index"
+import Grid from "#/extension/widgets/Grid"
 import gi from "gi"
 import Clutter from "gi://Clutter"
 import GIRepository from "gi://GIRepository"

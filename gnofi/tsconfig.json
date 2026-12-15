@@ -27,11 +27,7 @@
     "typeRoots": ["../.gnim/types"],
 
     "paths": {
-      "#extension/*": ["./src/extension/*"],
-      "#gnofi": ["./src/gnofi/index.ts"],
-      "#prefs/*": ["./src/prefs/*"],
-      "#schema": ["./src/schema.ts"],
-      "#dbus": ["./src/dbus.ts"]
+      "#/*": ["./src/*"]
     }
   },
   "include": ["prefs.ts", "extension.ts", "./src/**/*"]

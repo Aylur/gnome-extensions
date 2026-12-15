@@ -2,8 +2,8 @@ import St from "gi://St"
 import Clutter from "gi://Clutter"
 import Gio from "gi://Gio"
 import { computed, prop, With, type GnimNode, type MaybeAccessor } from "gnim"
-import { LabelLayout } from "#schema"
-import { useExtension } from "#extension/index"
+import { LabelLayout } from "#/schema"
+import { useExtension } from "#/extension/index"
 
 export default function PickerButton(props: {
   onClick: () => void | boolean

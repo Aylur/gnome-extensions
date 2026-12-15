@@ -4,7 +4,7 @@ import PanelButtonGroup from "./PanelButtonGroup"
 import DefaultPickerGroup from "./DefaultPickerGroup"
 import CommandsGroup from "./CommandsGroup"
 import ExternalPickersGroup from "./ExternalPickersGroup"
-import { usePrefs } from "#prefs/index"
+import { usePrefs } from "#/prefs/index"
 
 export default function SettingsPage() {
   const { gettext: t } = usePrefs()

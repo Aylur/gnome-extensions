@@ -1,5 +1,5 @@
-import { useExtension } from "#extension/index"
-import Modal from "#extension/widgets/Modal"
+import { useExtension } from "#/extension/index"
+import Modal from "#/extension/widgets/Modal"
 import Clutter from "gi://Clutter"
 import St from "gi://St"
 import { bind, connectSignal, createState } from "gnim"

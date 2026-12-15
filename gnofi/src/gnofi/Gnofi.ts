@@ -3,7 +3,7 @@ import { type Annotations, gtype, Object, property, register, signal } from "gni
 import { HelpPicker } from "./HelpPicker"
 import { Picker } from "./Picker"
 import { PickerGroup } from "./PickerGroup"
-import Clutter from "gi://Clutter?version=18"
+import Clutter from "gi://Clutter"
 
 export namespace Gnofi {
   export interface KeyEvent {

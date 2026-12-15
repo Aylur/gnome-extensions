@@ -1,4 +1,4 @@
-import { useExtension } from "#extension/index"
+import { useExtension } from "#/extension/index"
 import St from "gi://St"
 import { bind, For } from "gnim"
 import PickerView from "./PickerView"

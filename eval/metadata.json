@@ -3,5 +3,5 @@
   "uuid": "gnome-eval@aylur",
   "description": "Evaluate scripts through DBus",
   "url": "https://github.com/aylur/gnome-extensions",
-  "shell-version": ["48", "49", "50"]
+  "shell-version": ["48", "49", "50", "51"]
 }

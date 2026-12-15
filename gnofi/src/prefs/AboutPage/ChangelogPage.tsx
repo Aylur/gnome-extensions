@@ -1,5 +1,5 @@
-import type { DialogProps } from "#prefs/dialog"
-import { usePrefs } from "#prefs/index"
+import type { DialogProps } from "#/prefs/dialog"
+import { usePrefs } from "#/prefs/index"
 import Adw from "gi://Adw"
 import Gtk from "gi://Gtk"
 import { type GnimNode } from "gnim"
@@ -70,27 +70,9 @@ export default function ChangelogPage({ ref, resolve }: DialogProps<void>) {
       <Adw.ToolbarView>
         <Adw.HeaderBar slot="top" showTitle />
         <Adw.PreferencesPage>
-          <Release version="1.1.2">
-            <ChangeSet title={t("Maintenance")}>
-              <Change>{t("Update Gnim")}</Change>
-            </ChangeSet>
-          </Release>
-          <Release version="1.1.1">
-            <ChangeSet title={t("Maintenance")}>
-              <Change>{t("Avoid importing unused icons in shell process")}</Change>
-            </ChangeSet>
-          </Release>
-          <Release version="1.1.0">
+          <Release version="1.0.0">
             <ChangeSet title={t("Features")}>
               <Change>{t("Support Gnome 51")}</Change>
-            </ChangeSet>
-            <ChangeSet title={t("Breaking Changes")}>
-              <Change>{t("Gnome 48 is now the minimum supported version")}</Change>
-            </ChangeSet>
-          </Release>
-          <Release version="1.0.0">
-            <ChangeSet title={t("Maintenance")}>
-              <Change>{t("Update to Gnim 2.0-beta")}</Change>
             </ChangeSet>
             <ChangeSet title={t("Breaking Changes")}>
               <Change>
@@ -103,6 +85,11 @@ export default function ChangelogPage({ ref, resolve }: DialogProps<void>) {
                   "ExternalPlugins: the clear command is invoked whenever the command is no longer active.",
                 )}
               </Change>
+              <Change>{t("Gnome 48 is now the minimum supported version")}</Change>
+            </ChangeSet>
+            <ChangeSet title={t("Maintenance")}>
+              <Change>{t("Update to Gnim 2.0")}</Change>
+              <Change>{t("Avoid importing unused icons in shell process")}</Change>
             </ChangeSet>
           </Release>
           <Release version="0.5.2">

@@ -1,5 +1,5 @@
-import { useExtension } from "#extension/index"
-import Separator from "#extension/widgets/Separator"
+import { useExtension } from "#/extension/index"
+import Separator from "#/extension/widgets/Separator"
 import Clutter from "gi://Clutter"
 import St from "gi://St"
 import { bind, computed, For } from "gnim"

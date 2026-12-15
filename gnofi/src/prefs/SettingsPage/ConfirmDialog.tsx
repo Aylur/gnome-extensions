@@ -1,5 +1,5 @@
-import type { DialogProps } from "#prefs/dialog"
-import { usePrefs } from "#prefs/index"
+import type { DialogProps } from "#/prefs/dialog"
+import { usePrefs } from "#/prefs/index"
 import Adw from "gi://Adw"
 
 interface ConfirmDialogProps extends DialogProps<boolean> {

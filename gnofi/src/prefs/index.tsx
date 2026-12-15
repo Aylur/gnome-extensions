@@ -1,4 +1,4 @@
-import { createExtensionSettings } from "#schema"
+import { createExtensionSettings } from "#/schema"
 import { render } from "@gnim-js/gtk4"
 import type { Console } from "console"
 import Adw from "gi://Adw"

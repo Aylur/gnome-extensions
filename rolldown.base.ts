@@ -4,7 +4,7 @@ export { defineConfig };
 
 function entryFileNames(chunk: {
   name: string;
-  facadeModuleId?: string;
+  facadeModuleId?: string | null;
 }): string {
   const id = chunk.facadeModuleId ?? "";
   const i = id.lastIndexOf("/node_modules/");

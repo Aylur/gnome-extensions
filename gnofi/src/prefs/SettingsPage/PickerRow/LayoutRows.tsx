@@ -1,5 +1,5 @@
-import { usePrefs } from "#prefs/index"
-import { LabelLayout, type LayoutSchema } from "#schema"
+import { usePrefs } from "#/prefs/index"
+import { LabelLayout, type LayoutSchema } from "#/schema"
 import Adw from "gi://Adw"
 import Gtk from "gi://Gtk"
 import { bind } from "gnim"

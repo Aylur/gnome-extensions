@@ -1,4 +1,4 @@
-import { AppPickerSchema } from "#schema"
+import { AppPickerSchema } from "#/schema"
 import Clutter from "gi://Clutter"
 import type GLib from "gi://GLib"
 import Meta from "gi://Meta"

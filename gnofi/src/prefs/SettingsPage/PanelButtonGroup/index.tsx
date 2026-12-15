@@ -1,5 +1,5 @@
-import { usePrefs } from "#prefs/index"
-import { traverseWidgetTree } from "#prefs/utils"
+import { usePrefs } from "#/prefs/index"
+import { traverseWidgetTree } from "#/prefs/utils"
 import { style } from "@gnim-js/gtk4"
 import Adw from "gi://Adw"
 import Gtk from "gi://Gtk"

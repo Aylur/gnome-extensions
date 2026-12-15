@@ -1,7 +1,7 @@
-import { kofiIcon, paypalIcon } from "#prefs/data"
-import type { DialogComponent, DialogProps } from "#prefs/dialog"
-import { usePrefs } from "#prefs/index"
-import { openUri } from "#prefs/utils"
+import { kofiIcon, paypalIcon } from "#/prefs/data"
+import type { DialogComponent, DialogProps } from "#/prefs/dialog"
+import { usePrefs } from "#/prefs/index"
+import { openUri } from "#/prefs/utils"
 import Adw from "gi://Adw"
 import Gtk from "gi://Gtk"
 

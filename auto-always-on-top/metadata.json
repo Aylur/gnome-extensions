@@ -10,5 +10,5 @@
     "paypal": "KristofDemeter"
   },
   "version-name": "0.2.0",
-  "shell-version": ["48", "49", "50"]
+  "shell-version": ["48", "49", "50", "51"]
 }

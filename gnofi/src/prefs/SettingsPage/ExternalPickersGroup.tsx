@@ -1,6 +1,6 @@
-import { proxyGnomeExtensions } from "#dbus"
-import ButtonRow from "#prefs/components/ButtonRow"
-import { usePrefs } from "#prefs/index"
+import { proxyGnomeExtensions } from "#/dbus"
+import ButtonRow from "#/prefs/components/ButtonRow"
+import { usePrefs } from "#/prefs/index"
 import Adw from "gi://Adw"
 import DocsPage from "./DocsPage"
 

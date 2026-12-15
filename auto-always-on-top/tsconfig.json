@@ -18,7 +18,9 @@
     "jsxImportSource": "gnim",
     "types": ["gi", "gnim"],
     "typeRoots": ["../.gnim/types"],
-    "baseUrl": "./src"
+    "paths": {
+      "#/*": ["./src/*"]
+    }
   },
   "include": ["prefs.ts", "extension.ts", "./src/**/*"]
 }

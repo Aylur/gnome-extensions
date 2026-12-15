@@ -1,4 +1,4 @@
-import { traverseWidgetTree } from "#prefs/utils"
+import { traverseWidgetTree } from "#/prefs/utils"
 import { render } from "@gnim-js/gtk4"
 import Adw from "gi://Adw"
 import type GObject from "gi://GObject"

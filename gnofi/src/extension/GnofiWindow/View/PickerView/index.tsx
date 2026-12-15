@@ -1,10 +1,10 @@
-import { useExtension } from "#extension/index"
-import { SearchPicker } from "#gnofi"
+import { useExtension } from "#/extension/index"
+import { SearchPicker } from "#/gnofi"
 import type { PickerSchemaPair } from "../Context"
 import { AppPicker } from "../Context/AppPicker"
 import AppPickerView from "./AppPickerView"
 import { ExternalPicker } from "../Context/ExternalPicker"
-import { AppPickerSchema, ExternalPickerSchema, SearchPickerSchema } from "#schema"
+import { AppPickerSchema, ExternalPickerSchema, SearchPickerSchema } from "#/schema"
 import SearchPickerView from "./SearchPickerView"
 import ExternalPickerView from "./ExternalPickerView"
 

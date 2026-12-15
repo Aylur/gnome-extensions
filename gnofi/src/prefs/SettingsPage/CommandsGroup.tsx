@@ -1,10 +1,10 @@
-import { usePrefs } from "#prefs/index"
+import { usePrefs } from "#/prefs/index"
 import {
   AppPickerSchema,
   ExternalPickerSchema,
   SearchPickerSchema,
   type PickerSchema,
-} from "#schema"
+} from "#/schema"
 import Adw from "gi://Adw"
 import Gtk from "gi://Gtk"
 import { For } from "gnim"

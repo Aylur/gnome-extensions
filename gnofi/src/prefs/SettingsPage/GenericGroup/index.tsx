@@ -1,6 +1,6 @@
 import Adw from "gi://Adw"
 import HotkeyRow from "./HotkeyRow"
-import { usePrefs } from "#prefs/index"
+import { usePrefs } from "#/prefs/index"
 import Gtk from "gi://Gtk"
 
 export default function GenericGroup() {

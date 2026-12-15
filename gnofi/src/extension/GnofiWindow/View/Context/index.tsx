@@ -1,5 +1,5 @@
-import { useExtension } from "#extension/index"
-import { AppPickerSchema, ExternalPickerSchema, SearchPickerSchema } from "#schema"
+import { useExtension } from "#/extension/index"
+import { AppPickerSchema, ExternalPickerSchema, SearchPickerSchema } from "#/schema"
 import { render } from "@gnim-js/gnome-shell"
 import {
   type Accessor,
@@ -11,7 +11,7 @@ import {
   type GnimNode,
   Portal,
 } from "gnim"
-import { Gnofi, SearchPicker } from "#gnofi"
+import { Gnofi, SearchPicker } from "#/gnofi"
 import { AppPicker } from "./AppPicker"
 import { ExternalPicker } from "./ExternalPicker"
 import Picker from "./Picker"

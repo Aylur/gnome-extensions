@@ -1,13 +1,13 @@
 import St from "gi://St"
 import Clutter from "gi://Clutter"
 import { osdWindowManager } from "resource:///org/gnome/shell/ui/main.js"
-import { SearchPicker } from "#gnofi"
-import { LabelLayout, SearchPickerSchema } from "#schema"
-import { useExtension } from "#extension/index"
+import { SearchPicker } from "#/gnofi"
+import { LabelLayout, SearchPickerSchema } from "#/schema"
+import { useExtension } from "#/extension/index"
 import { type Accessed, bind, For } from "gnim"
-import PickerButton from "#extension/widgets/PickerButton"
-import Separator from "#extension/widgets/Separator"
-import Grid from "#extension/widgets/Grid"
+import PickerButton from "#/extension/widgets/PickerButton"
+import Separator from "#/extension/widgets/Separator"
+import Grid from "#/extension/widgets/Grid"
 
 export default function SearchPickerView(props: {
   picker: SearchPicker

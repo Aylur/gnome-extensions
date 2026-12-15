@@ -1,11 +1,11 @@
-import { usePrefs } from "#prefs/index"
-import { getSymbolicAppIcon } from "#prefs/utils"
+import { usePrefs } from "#/prefs/index"
+import { getSymbolicAppIcon } from "#/prefs/utils"
 import {
   AppPickerSchema,
   ExternalPickerSchema,
   PickerSchema,
   SearchPickerSchema,
-} from "#schema"
+} from "#/schema"
 import Gtk from "gi://Gtk"
 import { type Accessor } from "gnim"
 import AppPickerDetailsDialog from "./AppPickerDetailsDialog"

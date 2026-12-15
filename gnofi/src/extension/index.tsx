@@ -4,9 +4,9 @@ import {
   sendNotification,
   useExportServiceObjects,
   useGnofiBusName,
-} from "#dbus"
-import { Gnofi } from "#gnofi"
-import { createExtensionSettings } from "#schema"
+} from "#/dbus"
+import { Gnofi } from "#/gnofi"
+import { createExtensionSettings } from "#/schema"
 import { render } from "@gnim-js/gnome-shell"
 import type { Console } from "console"
 import GLib from "gi://GLib"

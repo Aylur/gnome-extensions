@@ -1,5 +1,5 @@
-import { usePrefs } from "#prefs/index"
-import { AppPickerSchema, PickerSchema } from "#schema"
+import { usePrefs } from "#/prefs/index"
+import { AppPickerSchema, PickerSchema } from "#/schema"
 import Adw from "gi://Adw"
 import Gio from "gi://Gio"
 import Gtk from "gi://Gtk"

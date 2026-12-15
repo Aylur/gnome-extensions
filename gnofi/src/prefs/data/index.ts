@@ -4,7 +4,7 @@ import GLib from "gi://GLib"
 export const dataPath = GLib.path_get_dirname(import.meta.url)
 
 function fileIcon(name: string) {
-  return Gio.FileIcon.new(Gio.File.new_build_filenamev([dataPath, name]))
+  return Gio.FileIcon.new(Gio.File.new_for_uri(`${dataPath}/${name}`))
 }
 
 export const enterKeyboardShortcutIcon = fileIcon("enter-keyboard-shortcut.svg")

@@ -5,15 +5,15 @@
     "types": "nu ./script.nu types"
   },
   "dependencies": {
-    "@gnim-js/gnome-shell": "^2.0.0-beta.30",
-    "@gnim-js/gtk4": "^2.0.0-beta.30",
-    "gnim": "^2.0.0-beta.30"
+    "@gnim-js/gnome-shell": "^2.1.0",
+    "@gnim-js/gtk4": "^2.1.0",
+    "gnim": "^2.1.1"
   },
   "devDependencies": {
-    "@stylistic/eslint-plugin": "^5.10.0",
-    "eslint": "^10.8.1",
-    "nushell": "^0.115.1",
-    "prettier": "^3.9.6",
-    "rolldown": "^1.2.2"
+    "@stylistic/eslint-plugin": "^6.1.0",
+    "eslint": "^10.17.0",
+    "nushell": "^0.117.0",
+    "prettier": "^3.10.3",
+    "rolldown": "^1.5.0"
   }
 }

@@ -1,6 +1,6 @@
 import St from "gi://St"
 import Clutter from "gi://Clutter"
-import { useExtension } from "#extension/index"
+import { useExtension } from "#/extension/index"
 import { bind } from "gnim"
 
 export default function Controls() {

@@ -1,4 +1,4 @@
-import { sendNotification } from "#dbus"
+import { sendNotification } from "#/dbus"
 import Fuse from "fuse.js/basic"
 import Gio from "gi://Gio"
 import GioUnix from "gi://GioUnix"
@@ -6,7 +6,7 @@ import GLib from "gi://GLib"
 import Shell from "gi://Shell"
 import { connectSignal } from "gnim"
 import { type GType, register } from "gnim/gobject"
-import { Picker } from "#gnofi"
+import { Picker } from "#/gnofi"
 
 const currentDesktops = GLib.getenv("XDG_CURRENT_DESKTOP")?.split(";")
 

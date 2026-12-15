@@ -17,8 +17,7 @@
     "jsx": "react-jsx",
     "jsxImportSource": "gnim",
     "types": ["gi", "gnim"],
-    "typeRoots": ["../.gnim/types"],
-    "baseUrl": "./src"
+    "typeRoots": ["../.gnim/types"]
   },
   "include": ["prefs.ts", "extension.ts", "./src/**/*"]
 }

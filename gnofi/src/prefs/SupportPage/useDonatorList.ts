@@ -1,4 +1,4 @@
-import { usePrefs } from "#prefs/index"
+import { usePrefs } from "#/prefs/index"
 import Gio from "gi://Gio"
 import GLib from "gi://GLib"
 import Soup from "gi://Soup"

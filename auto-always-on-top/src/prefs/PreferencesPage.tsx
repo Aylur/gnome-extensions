@@ -3,8 +3,8 @@ import Gio from "gi://Gio"
 import GLib from "gi://GLib"
 import Gtk from "gi://Gtk"
 import { computed, For } from "gnim"
-import { usePrefs } from "prefs"
-import { CANCELLED_ERROR, NAME, OBJECT_PATH, WindowPicker } from "WindowPicker"
+import { usePrefs } from "#/prefs"
+import { CANCELLED_ERROR, NAME, OBJECT_PATH, WindowPicker } from "#/WindowPicker"
 
 export default function PreferencesPage() {
   let listEdited = -1

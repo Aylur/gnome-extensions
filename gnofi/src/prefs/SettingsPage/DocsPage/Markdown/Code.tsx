@@ -2,7 +2,7 @@ import Gtk from "gi://Gtk"
 import Adw from "gi://Adw"
 import { bind, createState, effect } from "gnim"
 import { style } from "@gnim-js/gtk4"
-import { usePrefs } from "#prefs/index"
+import { usePrefs } from "#/prefs/index"
 
 // optional dependency
 const GtkSource = await import("gi://GtkSource?version=5")

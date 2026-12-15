@@ -1,4 +1,4 @@
-import { usePrefs } from "#prefs/index"
+import { usePrefs } from "#/prefs/index"
 import Adw from "gi://Adw"
 import Gtk from "gi://Gtk"
 import { type Accessor } from "gnim"

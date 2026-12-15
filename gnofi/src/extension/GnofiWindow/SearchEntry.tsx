@@ -1,4 +1,4 @@
-import { useExtension } from "#extension/index"
+import { useExtension } from "#/extension/index"
 import Clutter from "gi://Clutter"
 import St from "gi://St"
 import { bind, computed, connectSignal, effect, Portal } from "gnim"

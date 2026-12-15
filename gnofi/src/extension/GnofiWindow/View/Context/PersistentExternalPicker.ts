@@ -2,7 +2,7 @@ import { register } from "gnim/gobject"
 import { ExternalPicker } from "./ExternalPicker"
 import { errorStr, subprocess } from "./subprocess"
 import { onCleanup } from "gnim"
-import { useExtension } from "#extension/index"
+import { useExtension } from "#/extension/index"
 
 @register
 export class PersistentExternalPicker extends ExternalPicker {

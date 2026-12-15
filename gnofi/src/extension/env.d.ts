@@ -146,7 +146,7 @@ declare module "resource:///org/gnome/shell/ui/layout.js" {
 }
 
 // the augmentation has to target the exact module specifier the types were generated against.
-declare module "gi://Clutter?version=18" {
+declare module "gi://Clutter?version=51" {
   namespace GI {
     namespace Clutter {
       interface EaseParams {
@@ -163,12 +163,6 @@ declare module "gi://Clutter?version=18" {
 
       interface Actor {
         ease(props: EaseParams & Record<string, unknown>): void
-      }
-
-      /** (Clutter 19) */
-      interface Text {
-        set_input_interceptor(interceptor: Actor | null): void
-        get_input_interceptor(): Actor | null
       }
     }
   }
