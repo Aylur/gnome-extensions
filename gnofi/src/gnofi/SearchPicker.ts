@@ -35,6 +35,7 @@ export class SearchPicker extends Picker<SearchProvider.Item> {
 
   private readonly proxy: SearchProvider
   private _resultSurplus = 0
+  private searchId = 0
 
   constructor({ provider, maxItems = 6, ...props }: SearchPicker.ConstructorProps) {
     super(props)
@@ -43,6 +44,7 @@ export class SearchPicker extends Picker<SearchProvider.Item> {
   }
 
   override clear(): void {
+    this.searchId++
     super.clear()
     this.result = []
     this._resultSurplus = 0
@@ -50,8 +52,10 @@ export class SearchPicker extends Picker<SearchProvider.Item> {
 
   override async search(text: string): Promise<void> {
     super.search(text)
+    const id = ++this.searchId
     try {
       const [surplus, res] = await this.proxy.search(text, this.maxItems)
+      if (id !== this.searchId) return
       this._resultSurplus = surplus
       this.result = res
       this.notify("result-surplus")
