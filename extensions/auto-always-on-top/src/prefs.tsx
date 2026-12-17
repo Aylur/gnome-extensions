@@ -1,15 +1,24 @@
+import { GtkRenderer } from "@gnim-js/gtk4"
 import Adw from "gi://Adw"
 import Gio from "gi://Gio"
 import GLib from "gi://GLib"
 import Gtk from "gi://Gtk"
-import { computed, For } from "gnim"
-import { usePrefs } from "#/prefs"
-import { CANCELLED_ERROR, NAME, OBJECT_PATH, WindowPicker } from "#/WindowPicker"
+import { computed, For, render } from "gnim"
+import { createSettings } from "gnim/schema"
+import type { ExtensionPreferences } from "resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js"
+import { createExtensionSettings } from "./org.gnome.shell.extensions.auto-always-on-top.gschema"
+import { CANCELLED_ERROR, NAME, OBJECT_PATH, WindowPicker } from "./WindowPicker"
 
-export default function PreferencesPage() {
+type Props = {
+  prefs: ExtensionPreferences
+  window: Adw.PreferencesWindow
+}
+
+function PreferencesPage({ prefs, window }: Props) {
   let listEdited = -1
 
-  const { logger, window, settings, gettext: t } = usePrefs()
+  const logger = prefs.getLogger()
+  const t = prefs.gettext.bind(prefs)
 
   const {
     whitelistMode,
@@ -18,7 +27,7 @@ export default function PreferencesPage() {
     setWhitelist,
     blacklist,
     setBlacklist,
-  } = settings
+  } = createSettings(prefs.getSettings(), createExtensionSettings())
 
   const list = computed(() => (whitelistMode() ? whitelist() : blacklist()))
 
@@ -31,16 +40,16 @@ export default function PreferencesPage() {
   }
 
   function addItem() {
-    listEdited = list.peek().length
-    setList([...list.peek(), ""])
+    listEdited = list().length
+    setList([...list(), ""])
   }
 
   function removeItem(index: number) {
-    setList(list.peek().filter((_, i) => i !== index))
+    setList(list().filter((_, i) => i !== index))
   }
 
   function setItem(name: string, index: number) {
-    const items = list.peek()
+    const items = list()
     items[index] = name
     listEdited = index
     setList(items)
@@ -134,4 +143,19 @@ export default function PreferencesPage() {
       </Adw.PreferencesGroup>
     </Adw.PreferencesPage>
   )
+}
+
+export function fillWindow(prefs: ExtensionPreferences, window: Adw.PreferencesWindow) {
+  const renderer = new GtkRenderer()
+
+  const dispose = render(
+    renderer,
+    () => <PreferencesPage prefs={prefs} window={window} />,
+    window,
+  )
+
+  window.connect("close-request", () => {
+    dispose()
+    return false
+  })
 }

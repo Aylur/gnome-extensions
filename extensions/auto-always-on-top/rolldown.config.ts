@@ -6,6 +6,7 @@ export default defineConfig({
   transform: {
     ...base.transform,
     define: {
+      "import.meta.GNIM_DEV": JSON.stringify(false),
       "import.meta.GNIM_DISABLE_GLOBAL_OVERRIDES": JSON.stringify(true),
     },
   },
