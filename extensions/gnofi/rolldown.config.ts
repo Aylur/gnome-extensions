@@ -1,12 +1,6 @@
 import { base, defineConfig } from "../../rolldown.base"
 import { url } from "./metadata.json"
 
-declare global {
-  const process: {
-    env: Record<string, string | undefined>
-  }
-}
-
 const DOCS_URL =
   "https://github.com/Aylur/gnome-extensions/blob/main/extensions/gnofi/docs/IPC.md"
 const DONATORS =
@@ -21,6 +15,7 @@ export default defineConfig({
   transform: {
     ...base.transform,
     define: {
+      "import.meta.GNIM_DEV": JSON.stringify(false),
       "import.meta.GNIM_DISABLE_GLOBAL_OVERRIDES": JSON.stringify(true),
       "import.meta.VERSION": JSON.stringify(version),
       "import.meta.DEVEL": String(devel),

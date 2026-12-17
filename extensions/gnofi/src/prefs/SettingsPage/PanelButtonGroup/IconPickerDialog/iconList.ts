@@ -64,7 +64,7 @@ export function getPresetIcons() {
     names.map((name) =>
       themedNames.includes(name)
         ? Gio.ThemedIcon.new(name)
-        : Gio.FileIcon.new(Gio.File.new_for_uri(`${dataPath}/button-icons/${name}.svg`)),
+        : Gio.FileIcon.new(Gio.File.new_for_uri(`${dataPath()}/button-icons/${name}.svg`)),
     ),
   )
 }

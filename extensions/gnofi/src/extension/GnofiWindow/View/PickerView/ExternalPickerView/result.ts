@@ -9,11 +9,6 @@ import { connectSignal, newObject } from "gnim"
 import { ExternalPicker } from "../../Context/ExternalPicker"
 import { errorStr } from "../../Context/subprocess"
 
-const repo =
-  "get_default" in GIRepository.Repository
-    ? GIRepository.Repository.get_default()
-    : GIRepository.Repository.dup_default()
-
 function kebabify(str: string) {
   return str
     .replace(/([a-z])([A-Z])/g, "$1-$2")
@@ -66,6 +61,11 @@ function renderNode(
     if (typeof value === "string") {
       const type = Ctor.find_property(kebabify(key))?.value_type
       if (type && GObject.type_is_a(type, GObject.TYPE_ENUM)) {
+        const repo =
+          GIRepository.__version__ === "2.0"
+            ? GIRepository.Repository.get_default()
+            : GIRepository.Repository.dup_default()
+
         const namespace = repo.find_by_gtype(type)?.get_namespace()
         const name = repo.find_by_gtype(type)?.get_name()
         if (namespace && name) {

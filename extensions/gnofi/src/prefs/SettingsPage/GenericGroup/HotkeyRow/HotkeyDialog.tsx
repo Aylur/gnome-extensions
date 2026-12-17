@@ -95,7 +95,7 @@ export default function HotkeyDialog({ ref, resolve }: DialogProps<string | null
           <Gtk.Label label={t("Enter a new shortcut")} visible={accel.as((a) => !a)} />
           <Gtk.Image
             pixelSize={156}
-            gicon={enterKeyboardShortcutIcon}
+            gicon={enterKeyboardShortcutIcon()}
             visible={accel.as((a) => !a)}
           />
           <Gtk.ShortcutsShortcut

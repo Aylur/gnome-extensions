@@ -1,6 +1,5 @@
 import { useExtension } from "#/extension/index"
 import { AppPickerSchema, ExternalPickerSchema, SearchPickerSchema } from "#/schema"
-import { render } from "@gnim-js/gnome-shell"
 import {
   type Accessor,
   createContext,
@@ -10,6 +9,7 @@ import {
   getContext,
   type GnimNode,
   Portal,
+  render,
 } from "gnim"
 import { Gnofi, SearchPicker } from "#/gnofi"
 import { AppPicker } from "./AppPicker"
@@ -35,7 +35,7 @@ export function usePickers() {
 }
 
 export function Context(props: { children: GnimNode }) {
-  const { settings, gnofi } = useExtension()
+  const { settings, gnofi, renderer } = useExtension()
   const [commands, setCommands] = createState<Array<PickerSchemaPair>>([])
   const [defaultPickers, setDefaultPickers] = createState<Array<PickerSchemaPair>>([])
 
@@ -43,7 +43,7 @@ export function Context(props: { children: GnimNode }) {
     gnofi.builtinDefaultPicker.searchDelay = settings.searchDelay()
   })
 
-  render(() => (
+  render(renderer, () => (
     <Gnofi construct={gnofi} commandLeader={settings.commandLeader}>
       <Portal mount={gnofi.builtinDefaultPicker}>
         <For each={settings.searchPickers}>

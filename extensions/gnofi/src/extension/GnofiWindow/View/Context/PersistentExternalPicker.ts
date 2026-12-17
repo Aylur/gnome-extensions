@@ -29,11 +29,11 @@ export class PersistentExternalPicker extends ExternalPicker {
       this.error(errorStr(error))
     }
 
-    const disabled = onDisable(() => this.proc?.disable())
+    const cancelDisableHandler = onDisable(() => this.proc?.disable())
 
     onCleanup(() => {
       this.proc?.disable()
-      disabled()
+      cancelDisableHandler()
     })
   }
 

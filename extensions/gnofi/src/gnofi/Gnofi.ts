@@ -1,9 +1,10 @@
+import Clutter from "gi://Clutter"
+import GObject from "gi://GObject"
 import { appendChild, removeChild, type Buildable } from "gnim"
-import { type Annotations, gtype, Object, property, register, signal } from "gnim/gobject"
+import { gtype, property, register, signal, type Annotations } from "gnim/gobject"
 import { HelpPicker } from "./HelpPicker"
 import { Picker } from "./Picker"
 import { PickerGroup } from "./PickerGroup"
-import Clutter from "gi://Clutter"
 
 export namespace Gnofi {
   export type Mode = "dock" | "default" | "help" | "command"
@@ -19,7 +20,7 @@ export namespace Gnofi {
     focusedEntry?: boolean
   }
 
-  export type SignalSignatures = Object.SignalSignatures &
+  export type SignalSignatures = GObject.Object.SignalSignatures &
     Annotations<Gnofi, "open" | "close" | "focusEntry" | "moveFocus">
 
   export interface ConstructorProps {
@@ -32,26 +33,6 @@ export namespace Gnofi {
     Annotations<Gnofi, "mode" | "activePicker" | "pickers">
 }
 
-const MODIFIER_KEYS = new Set<number>([
-  Clutter.KEY_Shift_L,
-  Clutter.KEY_Shift_R,
-  Clutter.KEY_Control_L,
-  Clutter.KEY_Control_R,
-  Clutter.KEY_Caps_Lock,
-  Clutter.KEY_Shift_Lock,
-  Clutter.KEY_Meta_L,
-  Clutter.KEY_Meta_R,
-  Clutter.KEY_Alt_L,
-  Clutter.KEY_Alt_R,
-  Clutter.KEY_Super_L,
-  Clutter.KEY_Super_R,
-  Clutter.KEY_Hyper_L,
-  Clutter.KEY_Hyper_R,
-  Clutter.KEY_ISO_Level3_Shift,
-  Clutter.KEY_ISO_Level5_Shift,
-  Clutter.KEY_Num_Lock,
-])
-
 function keyToChar(keyval: number): string | null {
   const unicode = Clutter.keysym_to_unicode(keyval)
   if (!unicode) return null
@@ -61,10 +42,30 @@ function keyToChar(keyval: number): string | null {
 }
 
 @register
-export class Gnofi extends Object implements Buildable {
+export class Gnofi extends GObject.Object implements Buildable {
   declare $signals: Gnofi.SignalSignatures
   declare $writableProperties: Gnofi.Props
   declare $readableProperties: Gnofi.ReadableProps
+
+  private modifier_keys: ReadonlySet<number> = new Set([
+    Clutter.KEY_Shift_L,
+    Clutter.KEY_Shift_R,
+    Clutter.KEY_Control_L,
+    Clutter.KEY_Control_R,
+    Clutter.KEY_Caps_Lock,
+    Clutter.KEY_Shift_Lock,
+    Clutter.KEY_Meta_L,
+    Clutter.KEY_Meta_R,
+    Clutter.KEY_Alt_L,
+    Clutter.KEY_Alt_R,
+    Clutter.KEY_Super_L,
+    Clutter.KEY_Super_R,
+    Clutter.KEY_Hyper_L,
+    Clutter.KEY_Hyper_R,
+    Clutter.KEY_ISO_Level3_Shift,
+    Clutter.KEY_ISO_Level5_Shift,
+    Clutter.KEY_Num_Lock,
+  ])
 
   @property(Boolean) isOpen = false
 
@@ -205,7 +206,7 @@ export class Gnofi extends Object implements Buildable {
 
   issueKey(event: Gnofi.KeyEvent): boolean {
     const { key, ctrl, alt, sup, focusedEntry = null } = event
-    if (MODIFIER_KEYS.has(key)) return false
+    if (this.modifier_keys.has(key)) return false
 
     if (ctrl && key === Clutter.KEY_n) {
       this.moveFocus("forward")
@@ -265,7 +266,7 @@ export class Gnofi extends Object implements Buildable {
     }
   }
 
-  [appendChild](object: Object) {
+  [appendChild](object: GObject.Object) {
     if (object instanceof Picker) {
       this.addPicker(object)
       return true
@@ -273,7 +274,7 @@ export class Gnofi extends Object implements Buildable {
     return false
   }
 
-  [removeChild](object: Object) {
+  [removeChild](object: GObject.Object) {
     if (object instanceof Picker) {
       this.removePicker(object)
       return true

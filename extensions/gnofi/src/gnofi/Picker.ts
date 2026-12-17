@@ -1,11 +1,5 @@
-import {
-  AccumulatorType,
-  type Annotations,
-  Object,
-  property,
-  register,
-  signal,
-} from "gnim/gobject"
+import GObject from "gi://GObject"
+import { type Annotations, property, register, signal } from "gnim/gobject"
 
 export namespace Picker {
   export type Props = Annotations<Picker, "command" | "description" | "hint" | "icon">
@@ -19,12 +13,12 @@ export namespace Picker {
     icon?: string
   }
 
-  export type SignalSignatures = Object.SignalSignatures &
+  export type SignalSignatures = GObject.Object.SignalSignatures &
     Annotations<Picker, "clear" | "search" | "activate" | "complete">
 }
 
 @register
-export class Picker<T = unknown> extends Object {
+export class Picker<T = unknown> extends GObject.Object {
   declare $signals: Picker.SignalSignatures
   declare $readableProperties: Picker.ReadableProps<T>
   declare $writableProperties: Picker.WritableProps
@@ -63,7 +57,7 @@ export class Picker<T = unknown> extends Object {
 
   @signal([String], String, {
     default: false,
-    accumulator: AccumulatorType.FIRST_WINS,
+    accumulator: GObject.AccumulatorType.FIRST_WINS,
   })
   complete(text: string): string {
     throw text

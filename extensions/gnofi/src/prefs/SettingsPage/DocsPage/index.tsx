@@ -40,7 +40,7 @@ export default function DocsPage({ ref, resolve }: DialogProps<void>) {
   const [showSideBar, setShowSideBar] = createState(false)
   const [searchModeEnabled, setSearchModeEnabled] = createState(false)
   const toc = computed(() => headers().filter((toc) => headerDepth(toc) < 4))
-  const ipcDoc = JSON.parse(readFile(ipcDocPath))
+  const ipcDoc = JSON.parse(readFile(ipcDocPath()))
 
   const searchBarStyle = style({
     "&>revealer >box": {

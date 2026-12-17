@@ -5,9 +5,7 @@ import { style } from "@gnim-js/gtk4"
 import { usePrefs } from "#/prefs/index"
 
 // optional dependency
-const GtkSource = await import("gi://GtkSource?version=5")
-  .then((m) => m.default)
-  .catch(() => null)
+const GtkSource = await import("gi://GtkSource").then((m) => m.default).catch(() => null)
 
 function TextView(props: { code: string; langId: string }) {
   const textStyle = style({

@@ -1,17 +1,11 @@
 import Gio from "gi://Gio"
 import GLib from "gi://GLib"
 import { onCleanup } from "gnim"
-import {
-  createDBusInterface,
-  createServiceClass,
-  method,
-  type ProxyProps,
-  signal,
-} from "gnim/dbus"
+import { createDBusInterface, type createServiceClass, method, signal } from "gnim/dbus"
 
-const GNOME_DOMAIN = "org.gnome.Shell.Extensions.Gnofi"
-const GNOFI_OBJECT_PATH = "/org/gnome/Shell/Extensions/Gnofi"
-const GNOFI_DOMAIN = "org.gnome.Shell.Extensions.Gnofi"
+export const GNOME_DOMAIN = "org.gnome.Shell.Extensions.Gnofi"
+export const GNOFI_OBJECT_PATH = "/org/gnome/Shell/Extensions/Gnofi"
+export const GNOFI_DOMAIN = "org.gnome.Shell.Extensions.Gnofi"
 
 export function useGnofiBusName(onFail: () => void) {
   const id = Gio.bus_own_name_on_connection(
@@ -38,11 +32,6 @@ export function useExportServiceObjects(services: Array<Service>) {
   })
 }
 
-export const gnofiProxyProps: ProxyProps = {
-  name: GNOME_DOMAIN,
-  objectPath: GNOFI_OBJECT_PATH,
-}
-
 export const GnofiExtension = createDBusInterface(`${GNOFI_DOMAIN}.Extension`, {
   Open: method({ name: "text", type: "s" }),
   SendTipMessage: method(),
@@ -60,7 +49,7 @@ export const GnofiLogger = createDBusInterface(`${GNOFI_DOMAIN}.Logger`, {
   GetLogs: method([{ name: "object", type: "s" }], [{ name: "logs", type: "a(sit)" }]),
 })
 
-const GnomeExtensions = createDBusInterface(`org.gnome.Shell.Extensions`, {
+const GnomeExtensions = createDBusInterface("org.gnome.Shell.Extensions", {
   ExtensionStateChanged: signal(
     { name: "uuid", type: "s" },
     { name: "state", type: "a{sv}" },

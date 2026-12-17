@@ -1,10 +1,10 @@
 import { traverseWidgetTree } from "#/prefs/utils"
-import { render } from "@gnim-js/gtk4"
 import Adw from "gi://Adw"
 import type GObject from "gi://GObject"
 import Gtk from "gi://Gtk"
-import { bind, effect, onCleanup } from "gnim"
+import { bind, effect, onCleanup, render } from "gnim"
 import { property, register } from "gnim/gobject"
+import { usePrefs } from ".."
 
 type State = "error" | "warning" | "none"
 
@@ -30,6 +30,7 @@ export default class EntryRow extends Adw.EntryRow {
     this.state = _state
     this.explanation = explanation
 
+    const { renderer } = usePrefs()
     const state = bind(this as EntryRow, "state")
     const expl = bind(this as EntryRow, "explanation")
     const labels = new Array<Gtk.Label>()
@@ -37,7 +38,7 @@ export default class EntryRow extends Adw.EntryRow {
     traverseWidgetTree(this, (w) => {
       if (w instanceof Gtk.Label) {
         labels.push(w)
-        render(() => <Gtk.Label construct={w} css="transition:200ms;" />)
+        render(renderer, () => <Gtk.Label construct={w} css="transition:200ms;" />)
       }
     })
 
@@ -60,7 +61,7 @@ export default class EntryRow extends Adw.EntryRow {
       labels.length = 0
     })
 
-    render(() => (
+    render(renderer, () => (
       <EntryRow construct={this as EntryRow}>
         <Gtk.MenuButton
           slot="suffix"

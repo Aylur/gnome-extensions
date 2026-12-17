@@ -1,6 +1,8 @@
 import { type Annotations, property, register } from "gnim/gobject"
 import { Picker } from "./Picker"
 import { SearchProvider } from "./SearchProviderProxy"
+import { useExtension } from "#/extension"
+import type { Console } from "console"
 
 export namespace SearchPicker {
   type Props = Picker.Props & Annotations<SearchPicker, "maxItems">
@@ -23,6 +25,8 @@ export class SearchPicker extends Picker<SearchProvider.Item> {
   declare $writableProperties: SearchPicker.WritableProps
   declare $constructOnlyProperties: SearchPicker.ConstructorProps
 
+  #logger: Console
+
   @property(Number) maxItems
 
   @property(Number) get resultSurplus() {
@@ -39,7 +43,9 @@ export class SearchPicker extends Picker<SearchProvider.Item> {
 
   constructor({ provider, maxItems = 6, ...props }: SearchPicker.ConstructorProps) {
     super(props)
-    this.proxy = new SearchProvider(provider)
+    const { logger } = useExtension()
+    this.#logger = logger
+    this.proxy = new SearchProvider(provider, logger)
     this.maxItems = maxItems
   }
 
@@ -60,7 +66,7 @@ export class SearchPicker extends Picker<SearchProvider.Item> {
       this.result = res
       this.notify("result-surplus")
     } catch (error) {
-      console.error(error)
+      this.#logger.error(error)
     }
   }
 
@@ -75,7 +81,7 @@ export class SearchPicker extends Picker<SearchProvider.Item> {
         await this.proxy.launch(text)
       }
     } catch (error) {
-      console.error(error)
+      this.#logger.error(error)
     }
   }
 }

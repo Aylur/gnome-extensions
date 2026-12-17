@@ -1,8 +1,3 @@
-declare module "*.txt" {
-  const text: string
-  export default text
-}
-
 interface ImportMeta {
   DEVEL: string
   VERSION: string

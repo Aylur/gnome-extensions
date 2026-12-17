@@ -16,10 +16,10 @@ interface Props extends DialogProps<Provider | null> {
 export default function AddSearchProviderDialog({ filter, ref, resolve }: Props) {
   let searchentry: Gtk.SearchEntry
 
-  const { window, gettext: t } = usePrefs()
+  const { window, gettext: t, logger } = usePrefs()
   const [search, setSearch] = createState("")
 
-  const fullList = findProviders()
+  const fullList = findProviders(logger)
     .filter((p) => filter?.(p) ?? true)
     .map((provider) => ({
       ...provider,

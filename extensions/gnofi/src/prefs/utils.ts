@@ -18,9 +18,9 @@ export function traverseWidgetTree(
   }
 }
 
+// synchronous by purpose
 export function readFile(file: string | Gio.File) {
   const f = typeof file === "string" ? Gio.File.new_for_path(file) : file
-
   const [, bytes] = f.load_contents(null)
   return new TextDecoder().decode(bytes)
 }

@@ -1,9 +1,17 @@
-import { render } from "@gnim-js/gtk4"
+import { usePrefs } from "#/prefs"
 import Adw from "gi://Adw"
 import Gdk from "gi://Gdk"
 import GObject from "gi://GObject"
 import Gtk from "gi://Gtk"
-import { createRoot, getScope, prop, With, type GnimNode, type MaybeAccessor } from "gnim"
+import {
+  createRoot,
+  getScope,
+  prop,
+  render,
+  With,
+  type GnimNode,
+  type MaybeAccessor,
+} from "gnim"
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type GConstructor = abstract new (...args: any[]) => GObject.Object
@@ -27,6 +35,7 @@ export default function DragAndDrop<T extends GConstructor>({
   let dragY: number
   let cleanup: null | (() => void)
 
+  const { renderer } = usePrefs()
   const scope = getScope()
   const isEnabled = prop(enable, false)
 
@@ -52,7 +61,7 @@ export default function DragAndDrop<T extends GConstructor>({
                 cleanup?.()
                 cleanup = createRoot(
                   () =>
-                    render(() => (
+                    render(renderer, () => (
                       <Adw.Bin ref={(ref) => (child = ref)}>
                         {onDragBegin(widget!)}
                       </Adw.Bin>

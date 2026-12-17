@@ -1,8 +1,8 @@
-import { render } from "@gnim-js/gnome-shell"
+import { useExtension } from "#/extension"
 import Clutter from "gi://Clutter"
 import GObject from "gi://GObject"
 import St from "gi://St"
-import { bind, type Buildable, connectSignal, setChildren } from "gnim"
+import { bind, type Buildable, connectSignal, render, setChildren } from "gnim"
 import { property, register } from "gnim/gobject"
 
 export function chunks<T>(size: number, arr: T[]): T[][] {
@@ -98,7 +98,8 @@ export default class Grid extends St.Widget implements Buildable {
     this.rowSpacing = rowSpacing
     this.breakpoint = breakpoint
 
-    render(this.render.bind(this), this)
+    const { renderer } = useExtension()
+    render(renderer, this.render.bind(this), this)
   }
 
   private render(this: Grid) {

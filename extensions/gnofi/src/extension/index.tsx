@@ -7,12 +7,12 @@ import {
 } from "#/dbus"
 import { Gnofi } from "#/gnofi"
 import { createExtensionSettings } from "#/schema"
-import { render } from "@gnim-js/gnome-shell"
+import { GnomeRenderer } from "@gnim-js/gnome-shell"
 import type { Console } from "console"
 import GLib from "gi://GLib"
-import { createContext, getContext } from "gnim"
+import { createContext, getContext, onCleanup } from "gnim"
 import { type GettextDomain, createDomain } from "gnim/intl"
-import { Extension } from "resource:///org/gnome/shell/extensions/extension.js"
+import type { Extension } from "resource:///org/gnome/shell/extensions/extension.js"
 import GnofiPanelButton from "./GnofiPanelButton"
 import GnofiWindow from "./GnofiWindow"
 import Injections from "./injections"
@@ -51,6 +51,7 @@ interface ExtensionContext {
   gettext: GettextDomain
   extension: Extension
   settings: ExtensionSettings
+  renderer: GnomeRenderer
   gnofi: Gnofi
   gnofiLogger: GnofiLogger
   onDisable(fn: () => void): () => void
@@ -64,75 +65,63 @@ export function useExtension() {
   return ctx
 }
 
-export default class extends Extension {
-  private onDisable: Set<() => void> | null = null
-  private dispose: (() => void) | null = null
-  private openAboutPage: (() => void) | null = null
+export function main(extension: Extension, renderer: GnomeRenderer) {
+  const onDisable = new Set<() => void>()
+  const logger = extension.getLogger()
+  const t = createDomain(extension)
+  const settings = createExtensionSettings(extension.getSettings())
+  const gnofi = new Gnofi()
+  const gnofiLogger = createGnofiLogger(settings)
 
-  override disable(): void {
-    for (const disable of this.onDisable!) {
+  function openAboutPage() {
+    settings.setPreferencesPage("about")
+    extension.openPreferences()
+  }
+
+  const gnofiService = new GnofiExtension.Service(() => ({
+    Open(text) {
+      gnofi.open(text)
+    },
+    SendTipMessage: () => {
+      sendNotification({
+        imagePath: GLib.build_filenamev([extension.path, "gnofi.svg"]),
+        summary: t("Tip"),
+        body: t(
+          'If you want to take advantage of Gnofi\'s extensible features and improve your workflow even more, try clicking the version number in the "About" page.',
+        ),
+        actions: [[t("Open About Page"), openAboutPage]],
+      })
+    },
+  }))
+
+  const ctx: ExtensionContext = {
+    logger,
+    gettext: t,
+    extension,
+    renderer,
+    settings,
+    gnofi,
+    gnofiLogger,
+    onDisable(fn) {
+      onDisable.add(fn)
+      return () => onDisable.delete(fn)
+    },
+  }
+
+  useGnofiBusName(() => logger.error(Error(t("Failed to own Gnofi DBus Name"))))
+  useExportServiceObjects([gnofiLogger, gnofiService])
+
+  onCleanup(() => {
+    for (const disable of onDisable) {
       disable()
     }
+  })
 
-    this.dispose?.()
-    this.dispose = null
-    this.openAboutPage = null
-  }
-
-  override enable(): void {
-    this.dispose = render(() => {
-      const logger = this.getLogger()
-      const t = createDomain(this)
-      const settings = createExtensionSettings(this.getSettings())
-      const gnofi = new Gnofi()
-      const gnofiLogger = createGnofiLogger(settings)
-
-      const onDisable = (this.onDisable = new Set())
-
-      this.openAboutPage = () => {
-        settings.setPreferencesPage("about")
-        this.openPreferences()
-      }
-
-      const gnofiService = new GnofiExtension.Service(() => ({
-        Open(text) {
-          gnofi.open(text)
-        },
-        SendTipMessage: () => {
-          sendNotification({
-            imagePath: GLib.build_filenamev([this.path, "gnofi.svg"]),
-            summary: t("Tip"),
-            body: t(
-              'If you want to take advantage of Gnofi\'s extensible features and improve your workflow even more, try clicking the version number in the "About" page.',
-            ),
-            actions: [[t("Open About Page"), () => this.openAboutPage?.()]],
-          })
-        },
-      }))
-
-      const ctx: ExtensionContext = {
-        logger,
-        gettext: t,
-        extension: this,
-        settings,
-        gnofi,
-        gnofiLogger,
-        onDisable(fn) {
-          onDisable.add(fn)
-          return () => onDisable.delete(fn)
-        },
-      }
-
-      useGnofiBusName(() => logger.error(Error(t("Failed to own Gnofi DBus Name"))))
-      useExportServiceObjects([gnofiLogger, gnofiService])
-
-      return (
-        <ExtensionContext value={ctx}>
-          <Injections />
-          <GnofiPanelButton />
-          <GnofiWindow />
-        </ExtensionContext>
-      )
-    })
-  }
+  return (
+    <ExtensionContext value={ctx}>
+      <Injections />
+      <GnofiPanelButton />
+      <GnofiWindow />
+    </ExtensionContext>
+  )
 }

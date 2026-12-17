@@ -1,4 +1,4 @@
-import { GnofiLogger, gnofiProxyProps } from "#/dbus"
+import { GNOFI_OBJECT_PATH, GnofiLogger, GNOME_DOMAIN } from "#/dbus"
 import type { DialogProps } from "#/prefs/dialog"
 import { usePrefs } from "#/prefs/index"
 import { copyToClipboard } from "#/prefs/utils"
@@ -66,7 +66,10 @@ export default function ExternalPickerLogsPage({ ref, resolve, schema }: Props) 
   const [logs, setLogs] = createState<Log[]>([])
   const isEmpty = computed(() => logs().length === 0)
   const fullText = new Array<string>()
-  const proxy = new GnofiLogger.Proxy(gnofiProxyProps)
+  const proxy = new GnofiLogger.Proxy({
+    name: GNOME_DOMAIN,
+    objectPath: GNOFI_OBJECT_PATH,
+  })
 
   function clearLocal() {
     setLogs([])

@@ -1,9 +1,10 @@
-import GdkPixbuf from "gi://GdkPixbuf?version=2.0"
-import Gio from "gi://Gio?version=2.0"
-import GioUnix from "gi://GioUnix?version=2.0"
-import GLib from "gi://GLib?version=2.0"
-import GObject from "gi://GObject?version=2.0"
+import type { Console } from "console"
+import GdkPixbuf from "gi://GdkPixbuf"
+import Gio from "gi://Gio"
+import GioUnix from "gi://GioUnix"
+import GLib from "gi://GLib"
 import { createInterfaceInfo, createProxyClass, method } from "gnim/dbus"
+import { register } from "gnim/gobject"
 
 type ItemVariant = {
   "id": GLib.Variant<"s">
@@ -72,23 +73,31 @@ const SearchProvider2Inteface = createInterfaceInfo("org.gnome.Shell.SearchProvi
   LaunchSearch: method("as", "u"),
 })
 
+@register
 export class SearchProvider extends createProxyClass(SearchProvider2Inteface) {
+  #logger: Console
   #name: string
   appInfo: GioUnix.DesktopAppInfo | null
 
-  static {
-    GObject.registerClass(this)
-  }
-
-  constructor(props: SearchProvider.Props) {
+  constructor(props: SearchProvider.Props, logger: Console) {
     super({
       name: props.busName,
       objectPath: props.objectPath,
     })
 
+    this.#logger = logger
     this.#name = props.busName
     this.appInfo = GioUnix.DesktopAppInfo.new(props.desktopId)
-    this.initAsync().catch(console.error)
+    this.initAsync().catch(() => logger.error())
+  }
+
+  private logError(error: unknown) {
+    if (
+      error instanceof GLib.Error &&
+      !error.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.TIMED_OUT)
+    ) {
+      this.#logger.error(this.#name, error)
+    }
   }
 
   async search(
@@ -102,7 +111,7 @@ export class SearchProvider extends createProxyClass(SearchProvider2Inteface) {
       const items = metas.map((dict) => new SearchItem(this, dict as ItemVariant))
       return [Math.max(ids.length - limit, 0), await Promise.all(items)]
     } catch (error) {
-      console.error(this.#name, error)
+      this.logError(error)
       return [0, []]
     }
   }
@@ -111,7 +120,7 @@ export class SearchProvider extends createProxyClass(SearchProvider2Inteface) {
     try {
       await this.LaunchSearch([text], Date.now() / 1000)
     } catch (error) {
-      console.error(this.#name, error)
+      this.logError(error)
     }
   }
 
@@ -119,12 +128,12 @@ export class SearchProvider extends createProxyClass(SearchProvider2Inteface) {
     try {
       await this.ActivateResult(item.id, text ? [text] : [], Date.now() / 1000)
     } catch (error) {
-      console.error(this.#name, error)
+      this.logError(error)
     }
   }
 }
 
-export function findProviders() {
+export function findProviders(logger: Console) {
   return GLib.get_system_data_dirs().flatMap((path) => {
     const dirpath = GLib.build_filenamev([path, "gnome-shell", "search-providers"])
 
@@ -162,7 +171,7 @@ export function findProviders() {
         const key = desktopId + busName + objectPath
 
         if (version !== "2") {
-          console.warn(
+          logger.warn(
             "Ignoring non version 2 SearchProvider",
             desktopId,
             busName,
@@ -183,7 +192,7 @@ export function findProviders() {
           desktopId,
         }
       } catch (error) {
-        console.error(error)
+        logger.error(error)
         return []
       }
     })

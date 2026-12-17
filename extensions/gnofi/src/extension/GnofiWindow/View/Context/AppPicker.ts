@@ -8,13 +8,13 @@ import { connectSignal } from "gnim"
 import { type GType, register } from "gnim/gobject"
 import { Picker } from "#/gnofi"
 
-const currentDesktops = GLib.getenv("XDG_CURRENT_DESKTOP")?.split(";")
-
 function hasCommonItem(list1: string[], list2: string[]): boolean {
   return list1.some((item) => list2.includes(item))
 }
 
 function shouldShow(app: Gio.AppInfo): app is GioUnix.DesktopAppInfo {
+  const currentDesktops = GLib.getenv("XDG_CURRENT_DESKTOP")?.split(";")
+
   if (!(app instanceof GioUnix.DesktopAppInfo)) {
     return false
   }

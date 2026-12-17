@@ -120,7 +120,7 @@ export function useDonatorList() {
             }
           } else {
             setError(String(error))
-            console.error(error)
+            logger.error(error)
           }
         } finally {
           setLoading(false)

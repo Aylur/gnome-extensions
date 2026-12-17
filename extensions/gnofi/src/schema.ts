@@ -5,7 +5,7 @@ import GObject from "gi://GObject"
 import { computed } from "gnim"
 import { property, register } from "gnim/gobject"
 import { createSettings } from "gnim/schema"
-import { schema } from "./org.gnome.shell.extensions.gnofi.gschema"
+import { createExtensionSchema } from "./org.gnome.shell.extensions.gnofi.gschema"
 
 type Dict<T = unknown> = Record<string, T>
 
@@ -251,6 +251,7 @@ function createSchemaCache() {
 }
 
 export function createExtensionSettings(settings: Gio.Settings) {
+  const schema = createExtensionSchema()
   const { commands, setCommands, searchPickers, setSearchPickers, ...rest } =
     createSettings(settings, schema)
 

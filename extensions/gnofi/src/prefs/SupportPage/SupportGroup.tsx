@@ -62,7 +62,7 @@ export default function SupportGroup() {
         tooltipText={kofi}
         onActivated={() => openDialog(donateAlert(kofi))}
       >
-        <Gtk.Image slot="prefix" pixelSize={24} gicon={kofiIcon} />
+        <Gtk.Image slot="prefix" pixelSize={24} gicon={kofiIcon()} />
         <Gtk.Image iconName="adw-external-link-symbolic" />
       </Adw.ActionRow>
       <Adw.ActionRow
@@ -71,7 +71,7 @@ export default function SupportGroup() {
         tooltipText={paypal}
         onActivated={() => openDialog(donateAlert(paypal))}
       >
-        <Gtk.Image slot="prefix" pixelSize={24} gicon={paypalIcon} />
+        <Gtk.Image slot="prefix" pixelSize={24} gicon={paypalIcon()} />
         <Gtk.Image iconName="adw-external-link-symbolic" />
       </Adw.ActionRow>
     </Adw.PreferencesGroup>

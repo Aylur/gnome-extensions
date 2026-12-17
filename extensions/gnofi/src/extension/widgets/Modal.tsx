@@ -1,8 +1,8 @@
-import { render } from "@gnim-js/gnome-shell"
+import { useExtension } from "#/extension"
 import Clutter from "gi://Clutter"
 import type GObject from "gi://GObject"
 import St from "gi://St"
-import { connectSignal, onCleanup } from "gnim"
+import { connectSignal, onCleanup, render } from "gnim"
 import { property, register, signal } from "gnim/gobject"
 import { MonitorConstraint } from "resource:///org/gnome/shell/ui/layout.js"
 import { layoutManager } from "resource:///org/gnome/shell/ui/main.js"
@@ -103,7 +103,8 @@ export default class Modal extends St.Widget {
   constructor({ visible = false, ...props }: Partial<GObject.ConstructorProps<Modal>>) {
     super({ ...props, visible, offscreenRedirect: Clutter.OffscreenRedirect.ALWAYS })
     layoutManager.modalDialogGroup.add_child(this)
-    render(this.render.bind(this), this)
+    const { renderer } = useExtension()
+    render(renderer, this.render.bind(this), this)
   }
 
   private render(this: Modal) {
