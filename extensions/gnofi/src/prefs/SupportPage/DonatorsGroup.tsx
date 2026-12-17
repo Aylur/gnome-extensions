@@ -7,13 +7,13 @@ import { useDonatorList } from "./useDonatorList"
 
 export default function DonatorsGroup() {
   const { gettext: t } = usePrefs()
-  const { refetch, isInitial, loading, error, donators } = useDonatorList()
+  const { refetch, isOnDisk, loading, error, donators } = useDonatorList()
   const noDonators = computed(
-    () => !isInitial() && !loading() && !error() && donators().length === 0,
+    () => isOnDisk() && !loading() && !error() && donators().length === 0,
   )
 
   const description = computed(() => {
-    if (!isInitial()) return t("Fetch the list of donators from GitHub")
+    if (!isOnDisk()) return t("Fetch the list of donators from GitHub")
     if (noDonators())
       return t(
         "There have been no donations yet. Be the first one to appear on this list!",
@@ -32,10 +32,10 @@ export default function DonatorsGroup() {
           onClicked={refetch}
         >
           <Adw.ButtonContent
-            iconName={isInitial.as((l) =>
-              l ? "folder-download-symbolic" : "view-refresh-symbolic",
+            iconName={isOnDisk.as((l) =>
+              l ? "view-refresh-symbolic" : "folder-download-symbolic",
             )}
-            label={isInitial.as((l) => (l ? t("Load") : t("Refresh")))}
+            label={isOnDisk.as((l) => (l ? t("Refresh") : t("Load")))}
           />
         </Gtk.Button>
       </Gtk.Box>
@@ -62,14 +62,12 @@ export default function DonatorsGroup() {
           </Adw.ActionRow>
         )}
       </For>
-      <Adw.ActionRow
-        visible={noDonators}
-        title={t("This could be your name")}
-        subtitle={t("Possibly a monthly donator")}
-      >
-        <Gtk.Image slot="prefix" pixelSize={32} iconName="avatar-default-symbolic" />
-        <Gtk.Label label="10$" />
-      </Adw.ActionRow>
+      <Gtk.ListBoxRow visible={noDonators} activatable={false} selectable={false}>
+        <Gtk.Box marginTop={8} marginBottom={8} halign={Gtk.Align.CENTER}>
+          <Gtk.Label label={t("There are no donators yet.")} />
+          <Gtk.Image valign={Gtk.Align.CENTER} iconName="face-sad-symbolic" />
+        </Gtk.Box>
+      </Gtk.ListBoxRow>
     </Adw.PreferencesGroup>
   )
 }

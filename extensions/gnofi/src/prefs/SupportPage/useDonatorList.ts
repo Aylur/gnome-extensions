@@ -60,7 +60,10 @@ async function replaceContents(file: Gio.File, content: string) {
   const encoder = new TextEncoder()
 
   return new Promise<boolean>((resolve, reject) => {
-    file.get_parent()?.make_directory_with_parents(null)
+    const parent = file.get_parent()
+    if (!parent?.query_exists(null)) {
+      file.get_parent()?.make_directory_with_parents(null)
+    }
 
     file.replace_contents_async(
       encoder.encode(content),
@@ -91,7 +94,7 @@ export function useDonatorList() {
     "donators.json",
   ])
 
-  const [isInitial, setIsInitial] = createState(false)
+  const [isOnDisk, setIsOnDisk] = createState(false)
   const [loading, setLoading] = createState(false)
   const [error, setError] = createState("")
   const [donators, setDonators] = createState<Donator[]>([])
@@ -110,7 +113,7 @@ export function useDonatorList() {
           const text = decoder.decode(bytes.toArray())
           const list = validate(JSON.parse(text))
           await replaceContents(disk, JSON.stringify(list))
-          setIsInitial(true)
+          setIsOnDisk(true)
           setDonators(list)
         } catch (error) {
           if (Error.isError(error)) {
@@ -132,7 +135,7 @@ export function useDonatorList() {
   readFile(disk)
     .then((content) => {
       setDonators(validate(content))
-      setIsInitial(true)
+      setIsOnDisk(true)
     })
     .catch(logger.error)
 
@@ -140,5 +143,5 @@ export function useDonatorList() {
     cancellable.cancel()
   })
 
-  return { refetch, isInitial, loading, error, donators }
+  return { refetch, isOnDisk, loading, error, donators }
 }
