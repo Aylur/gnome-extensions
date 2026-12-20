@@ -7,7 +7,7 @@ import { computed, For, render } from "gnim"
 import { createSettings } from "gnim/schema"
 import type { ExtensionPreferences } from "resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js"
 import { createExtensionSettings } from "./org.gnome.shell.extensions.auto-always-on-top.gschema"
-import { CANCELLED_ERROR, NAME, OBJECT_PATH, WindowPicker } from "./WindowPicker"
+import { CANCELLED_ERROR, NOT_FOUND_ERROR, WindowPicker } from "./WindowPicker"
 
 type Props = {
   prefs: ExtensionPreferences
@@ -17,6 +17,7 @@ type Props = {
 function PreferencesPage({ prefs, window }: Props) {
   let listEdited = -1
 
+  const windowPicker = new WindowPicker()
   const logger = prefs.getLogger()
   const t = prefs.gettext.bind(prefs)
 
@@ -55,30 +56,25 @@ function PreferencesPage({ prefs, window }: Props) {
     setList(items)
   }
 
-  async function pickClass(index: number) {
-    const proxy = new WindowPicker.Proxy({
-      name: NAME,
-      objectPath: OBJECT_PATH,
-    })
+  function toast(title: string) {
+    window.add_toast(new Adw.Toast({ title, timeout: 1000 }))
+  }
 
+  async function pickClass(index: number) {
     try {
-      const [name] = await proxy.Pick()
+      const [name] = await windowPicker.pick()
       if (name) setItem(name, index)
     } catch (error) {
-      if (
-        error instanceof GLib.Error &&
-        Gio.dbus_error_get_remote_error(error) === CANCELLED_ERROR
-      ) {
-        return
+      if (error instanceof GLib.Error) {
+        const name = Gio.dbus_error_get_remote_error(error)
+        if (name === CANCELLED_ERROR) return
+        if (name === NOT_FOUND_ERROR) {
+          toast(t("Could not find window"))
+        }
+      } else {
+        toast(t("Something went wrong, could not pick window"))
+        logger.error(error)
       }
-
-      logger.error(error)
-      window.add_toast(
-        new Adw.Toast({
-          title: t("Could not find window"),
-          timeout: 1000,
-        }),
-      )
     }
   }
 

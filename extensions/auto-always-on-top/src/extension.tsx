@@ -7,12 +7,7 @@ import type { Extension } from "resource:///org/gnome/shell/extensions/extension
 import * as LookginGlass from "resource:///org/gnome/shell/ui/lookingGlass.js"
 import * as Main from "resource:///org/gnome/shell/ui/main.js"
 import { createExtensionSettings } from "./org.gnome.shell.extensions.auto-always-on-top.gschema"
-import {
-  CANCELLED_ERROR,
-  NOT_FOUND_ERROR,
-  OBJECT_PATH,
-  WindowPicker,
-} from "./WindowPicker"
+import { CANCELLED_ERROR, NOT_FOUND_ERROR, WindowPicker } from "./WindowPicker"
 
 class WindowNotFound extends Error {
   constructor(msg: string) {
@@ -28,7 +23,7 @@ class PickCancelled extends Error {
   }
 }
 
-function Pick(cancellable: Gio.Cancellable): Promise<[string]> {
+function pickWindow(cancellable: Gio.Cancellable): Promise<[string]> {
   const lookingGlass = Main.createLookingGlass()
   const inspector = new LookginGlass.Inspector(lookingGlass)
   const handler = cancellable.connect(() => inspector._close())
@@ -78,11 +73,7 @@ function Pick(cancellable: Gio.Cancellable): Promise<[string]> {
 export function main(extension: Extension) {
   const cancellable = Gio.Cancellable.new()
   const settings = createSettings(extension.getSettings(), createExtensionSettings())
-  const windowPicker = new WindowPicker.Service(() => ({
-    Pick: () => Pick(cancellable),
-  }))
-
-  windowPicker.export(Gio.DBus.session, OBJECT_PATH)
+  const unexportPicker = new WindowPicker().exportService(() => pickWindow(cancellable))
 
   const handler = global.display.connect("window-created", (_, w) => {
     if (w.windowType !== Meta.WindowType.NORMAL) {
@@ -102,6 +93,6 @@ export function main(extension: Extension) {
   return function disable() {
     global.display.disconnect(handler)
     cancellable.cancel()
-    windowPicker.unexport()
+    unexportPicker()
   }
 }
