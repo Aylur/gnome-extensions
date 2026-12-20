@@ -1,4 +1,4 @@
-import { GNOFI_OBJECT_PATH, GnofiLogger, GNOME_DOMAIN } from "#/dbus"
+import { GnofiLogger } from "#/dbus"
 import type { DialogProps } from "#/prefs/dialog"
 import { usePrefs } from "#/prefs/index"
 import { copyToClipboard } from "#/prefs/utils"
@@ -7,21 +7,15 @@ import Adw from "gi://Adw"
 import GLib from "gi://GLib"
 import type GObject from "gi://GObject"
 import Gtk from "gi://Gtk"
-import {
-  computed,
-  connectSignal,
-  createState,
-  effect,
-  For,
-  setChildren,
-  type Buildable,
-} from "gnim"
+import { computed, createState, effect, For, setChildren, type Buildable } from "gnim"
 import { register } from "gnim/gobject"
 
 @register
 class LogsBox extends Gtk.Box implements Buildable {
-  // logs are only appended, so we can skip the work <For> would do otherwise
-  // to diff the list of previous and next children
+  /**
+   * logs are only appended, so we can skip the work <For> would do otherwise
+   * to diff the list of previous and next children
+   */
   [setChildren](children: GObject.Object[], prev: GObject.Object[]) {
     const last = children.at(-1)
     if (last instanceof Gtk.Widget) {
@@ -66,10 +60,7 @@ export default function ExternalPickerLogsPage({ ref, resolve, schema }: Props) 
   const [logs, setLogs] = createState<Log[]>([])
   const isEmpty = computed(() => logs().length === 0)
   const fullText = new Array<string>()
-  const proxy = new GnofiLogger.Proxy({
-    name: GNOME_DOMAIN,
-    objectPath: GNOFI_OBJECT_PATH,
-  })
+  const gnofiLogger = new GnofiLogger()
 
   function clearLocal() {
     setLogs([])
@@ -78,7 +69,7 @@ export default function ExternalPickerLogsPage({ ref, resolve, schema }: Props) 
 
   function clear() {
     clearLocal()
-    proxy.Clear(schema.id).catch(logger.error)
+    gnofiLogger.clearRemote(schema.id).catch(logger.error)
   }
 
   function scrollToBottom() {
@@ -99,18 +90,16 @@ export default function ExternalPickerLogsPage({ ref, resolve, schema }: Props) 
     toast(t("Copied logs to clipboard"))
   }
 
-  connectSignal(proxy, "cleared", (key) => {
-    if (key === schema.id) clearLocal()
+  gnofiLogger.onClearedRemote((id) => {
+    if (id === schema.id) clearLocal()
   })
 
-  connectSignal(proxy, "log", (id, log, level, timestamp) => {
+  gnofiLogger.onLogRemote((id, log, level, timestamp) => {
     if (id === schema.id) append({ log, level, timestamp })
   })
 
   async function init() {
-    await proxy.initAsync()
-
-    const [logs] = await proxy.GetLogs(schema.id).catch((error) => {
+    const [logs] = await gnofiLogger.getLogsRemote(schema.id).catch((error) => {
       logger.error(error)
       return [[]]
     })

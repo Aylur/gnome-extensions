@@ -1,10 +1,4 @@
-import {
-  GnofiExtension,
-  GnofiLogger,
-  sendNotification,
-  useExportServiceObjects,
-  useGnofiBusName,
-} from "#/dbus"
+import { GnofiExtension, GnofiLogger, Notifications } from "#/dbus"
 import { Gnofi } from "#/gnofi"
 import { createExtensionSettings } from "#/schema"
 import { GnomeRenderer } from "@gnim-js/gnome-shell"
@@ -18,13 +12,13 @@ import GnofiWindow from "./GnofiWindow"
 import Injections from "./injections"
 
 type ExtensionSettings = ReturnType<typeof createExtensionSettings>
-type GnofiLogger = ReturnType<typeof createGnofiLogger>
 
 function createGnofiLogger({ saveLogsInMemory }: ExtensionSettings) {
   type Log = [log: string, level: GLib.LogLevelFlags, timestamp: number]
   const logs = new Map<string, Log[]>()
+  const logger = new GnofiLogger()
 
-  return new GnofiLogger.Service(({ Cleared, Log }) => ({
+  return logger.exportService(({ Cleared, Log }) => ({
     Clear(key) {
       logs.delete(key)
       Cleared(key)
@@ -53,7 +47,7 @@ interface ExtensionContext {
   settings: ExtensionSettings
   renderer: GnomeRenderer
   gnofi: Gnofi
-  gnofiLogger: GnofiLogger
+  gnofiLogger: ReturnType<typeof createGnofiLogger>
   onDisable(fn: () => void): () => void
 }
 
@@ -72,18 +66,20 @@ export function main(extension: Extension, renderer: GnomeRenderer) {
   const settings = createExtensionSettings(extension.getSettings())
   const gnofi = new Gnofi()
   const gnofiLogger = createGnofiLogger(settings)
+  const notifications = new Notifications()
+  const gnofiExtensionService = new GnofiExtension()
 
   function openAboutPage() {
     settings.setPreferencesPage("about")
     extension.openPreferences()
   }
 
-  const gnofiService = new GnofiExtension.Service(() => ({
+  gnofiExtensionService.exportService(() => ({
     Open(text) {
       gnofi.open(text)
     },
     SendTipMessage: () => {
-      sendNotification({
+      notifications.send({
         imagePath: GLib.build_filenamev([extension.path, "gnofi.svg"]),
         summary: t("Tip"),
         body: t(
@@ -107,9 +103,6 @@ export function main(extension: Extension, renderer: GnomeRenderer) {
       return () => onDisable.delete(fn)
     },
   }
-
-  useGnofiBusName(() => logger.error(Error(t("Failed to own Gnofi DBus Name"))))
-  useExportServiceObjects([gnofiLogger, gnofiService])
 
   onCleanup(() => {
     for (const disable of onDisable) {

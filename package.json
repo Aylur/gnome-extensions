@@ -5,9 +5,9 @@
     "types": "nu ./script.nu types"
   },
   "dependencies": {
-    "@gnim-js/gnome-shell": "^2.1.0",
-    "@gnim-js/gtk4": "^2.1.0",
-    "gnim": "^2.1.1"
+    "@gnim-js/gnome-shell": "^2.1.1",
+    "@gnim-js/gtk4": "^2.1.1",
+    "gnim": "^2.2.1"
   },
   "devDependencies": {
     "@stylistic/eslint-plugin": "^6.1.0",

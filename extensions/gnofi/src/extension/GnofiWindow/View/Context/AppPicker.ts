@@ -1,4 +1,3 @@
-import { sendNotification } from "#/dbus"
 import Fuse from "fuse.js/basic"
 import Gio from "gi://Gio"
 import GioUnix from "gi://GioUnix"
@@ -7,6 +6,7 @@ import Shell from "gi://Shell"
 import { connectSignal } from "gnim"
 import { type GType, register } from "gnim/gobject"
 import { Picker } from "#/gnofi"
+import { usePrefs } from "#/prefs"
 
 function hasCommonItem(list1: string[], list2: string[]): boolean {
   return list1.some((item) => list2.includes(item))
@@ -91,11 +91,7 @@ export class AppPicker extends Picker<GioUnix.DesktopAppInfo> {
   override activate(text: string): void {
     super.activate(text)
     const item = this.fuse.search(text).at(0)
-    if (!item?.item.launch([], null)) {
-      sendNotification({
-        summary: item?.item.get_name() ?? "nop",
-      })
-    }
+    item?.item.launch([], null)
   }
 
   override search(text: string): Array<GioUnix.DesktopAppInfo> {

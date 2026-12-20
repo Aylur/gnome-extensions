@@ -1,4 +1,4 @@
-import { proxyGnomeExtensions } from "#/dbus"
+import { ShellExtensions } from "#/dbus"
 import ButtonRow from "#/prefs/components/ButtonRow"
 import { usePrefs } from "#/prefs/index"
 import Adw from "gi://Adw"
@@ -7,12 +7,7 @@ import DocsPage from "./DocsPage"
 export default function ExternalPickersGroup() {
   const { uuid, settings, gettext: t, openDialog } = usePrefs()
   const { showHiddenOptions, saveLogsInMemory, setSaveLogsInMemory } = settings
-
-  async function reload() {
-    const proxy = await proxyGnomeExtensions()
-    await proxy.DisableExtension(uuid)
-    await proxy.EnableExtension(uuid)
-  }
+  const gnome = new ShellExtensions()
 
   return (
     <Adw.PreferencesGroup visible={showHiddenOptions} title={t("External Pickers")}>
@@ -32,7 +27,7 @@ export default function ExternalPickersGroup() {
       <ButtonRow
         startIconName="view-refresh-symbolic"
         title={t("Reload Gnofi")}
-        onActivated={() => void reload()}
+        onActivated={() => void gnome.restartRemote(uuid)}
       />
     </Adw.PreferencesGroup>
   )

@@ -67,17 +67,17 @@ export default function Picker(props: {
   if (schema instanceof ExternalPickerSchema) {
     function err(err: string) {
       logger.error(id, err)
-      gnofiLogger.implementation.log(id, err, GLib.LogLevelFlags.LEVEL_ERROR)
+      gnofiLogger.log(id, err, GLib.LogLevelFlags.LEVEL_ERROR)
     }
 
     function warn(warn: string) {
       logger.warn(id, warn)
-      gnofiLogger.implementation.log(id, warn, GLib.LogLevelFlags.LEVEL_WARNING)
+      gnofiLogger.log(id, warn, GLib.LogLevelFlags.LEVEL_WARNING)
     }
 
     function log(log: string) {
       logger.log(id, log)
-      gnofiLogger.implementation.log(id, log, GLib.LogLevelFlags.LEVEL_MESSAGE)
+      gnofiLogger.log(id, log, GLib.LogLevelFlags.LEVEL_MESSAGE)
     }
 
     if (schema.type === "transient") {

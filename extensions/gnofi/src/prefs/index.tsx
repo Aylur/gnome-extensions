@@ -10,13 +10,7 @@ import Soup from "gi://Soup"
 import { createContext, getContext } from "gnim"
 import { createDomain, type GettextDomain } from "gnim/intl"
 import type { ExtensionPreferences } from "resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js"
-import {
-  GNOFI_OBJECT_PATH,
-  GnofiExtension,
-  GNOME_DOMAIN,
-  proxyGnomeExtensions,
-  sendNotification,
-} from "../dbus"
+import { GnofiExtension, Notifications, ShellExtensions } from "../dbus"
 import AboutPage from "./AboutPage"
 import { dataPath } from "./data"
 import { createDialogHost, type DialogComponent } from "./dialog"
@@ -25,6 +19,7 @@ import SupportPage from "./SupportPage"
 
 interface PrefsContext {
   renderer: GtkRenderer
+  notifications: Notifications
   prefs: ExtensionPreferences
   logger: Console
   gettext: GettextDomain
@@ -45,7 +40,7 @@ export function usePrefs() {
 }
 
 async function sendInitialNotification(ctx: PrefsContext) {
-  const { gettext: t, uuid, logger, settings, prefs } = ctx
+  const { gettext: t, uuid, logger, settings, prefs, notifications } = ctx
 
   if (settings.initialNotification() && !settings.showHiddenOptions()) {
     if (!import.meta.DEVEL) {
@@ -53,18 +48,13 @@ async function sendInitialNotification(ctx: PrefsContext) {
     }
 
     try {
-      const proxy = await proxyGnomeExtensions()
-      const [info] = await proxy.GetExtensionInfo(uuid)
+      const [info] = await new ShellExtensions().getExtensionInfoRemote(uuid)
       const enabled = info["enabled"]?.unpack()
 
       if (typeof enabled === "boolean" && enabled) {
-        const proxy = new GnofiExtension.Proxy({
-          name: GNOME_DOMAIN,
-          objectPath: GNOFI_OBJECT_PATH,
-        })
-        await proxy.SendTipMessage()
+        await new GnofiExtension().sendTipMessageRemote()
       } else {
-        await sendNotification({
+        await notifications.send({
           imagePath: GLib.build_filenamev([prefs.path, "gnofi.svg"]),
           summary: t("Tip"),
           body: t(
@@ -87,12 +77,15 @@ export function main(
 
   const iconTheme = Gtk.IconTheme.get_for_display(Gdk.Display.get_default()!)
   const iconPath = dataPath().replace("file://", "") + "/icons"
+  const notifications = new Notifications()
+
   if (!iconTheme.get_search_path()!.includes(iconPath)) {
     iconTheme.add_search_path(iconPath)
   }
 
   const ctx: PrefsContext = {
     renderer,
+    notifications,
     prefs,
     logger: prefs.getLogger(),
     gettext: createDomain(prefs),

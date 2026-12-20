@@ -3,8 +3,7 @@ import GdkPixbuf from "gi://GdkPixbuf"
 import Gio from "gi://Gio"
 import GioUnix from "gi://GioUnix"
 import GLib from "gi://GLib"
-import { createInterfaceInfo, createProxyClass, method } from "gnim/dbus"
-import { register } from "gnim/gobject"
+import { call, type CallOptions, createInterfaceInfo, method } from "gnim/dbus"
 
 type ItemVariant = {
   "id": GLib.Variant<"s">
@@ -65,30 +64,26 @@ export class SearchItem {
   }
 }
 
-const SearchProvider2Inteface = createInterfaceInfo("org.gnome.Shell.SearchProvider2", {
-  GetInitialResultSet: method(["as"], ["as"]),
-  GetSubsearchResultSet: method(["as", "as"], ["as"]),
-  GetResultMetas: method(["as"], ["aa{sv}"]),
-  ActivateResult: method("s", "as", "u"),
-  LaunchSearch: method("as", "u"),
-})
-
-@register
-export class SearchProvider extends createProxyClass(SearchProvider2Inteface) {
+export class SearchProvider {
   #logger: Console
   #name: string
+  #options: CallOptions
   appInfo: GioUnix.DesktopAppInfo | null
 
-  constructor(props: SearchProvider.Props, logger: Console) {
-    super({
-      name: props.busName,
-      objectPath: props.objectPath,
-    })
+  // should be static and shared by instances, its just easier this way
+  #interface = createInterfaceInfo("org.gnome.Shell.SearchProvider2", {
+    GetInitialResultSet: method(["as"], ["as"]),
+    GetSubsearchResultSet: method(["as", "as"], ["as"]),
+    GetResultMetas: method(["as"], ["aa{sv}"]),
+    ActivateResult: method("s", "as", "u"),
+    LaunchSearch: method("as", "u"),
+  })
 
+  constructor(props: SearchProvider.Props, logger: Console) {
     this.#logger = logger
     this.#name = props.busName
+    this.#options = { name: props.busName, objectPath: props.objectPath }
     this.appInfo = GioUnix.DesktopAppInfo.new(props.desktopId)
-    this.initAsync().catch(() => logger.error())
   }
 
   private logError(error: unknown) {
@@ -106,8 +101,18 @@ export class SearchProvider extends createProxyClass(SearchProvider2Inteface) {
   ): Promise<[surplus: number, results: Array<SearchItem>]> {
     try {
       // TODO: make use of GetSubsearchResultSet
-      const [ids] = await this.GetInitialResultSet([text])
-      const [metas] = await this.GetResultMetas(ids.slice(0, limit))
+      const [ids] = await call(
+        this.#interface,
+        "GetInitialResultSet",
+        [[text]],
+        this.#options,
+      )
+      const [metas] = await call(
+        this.#interface,
+        "GetResultMetas",
+        [ids.slice(0, limit)],
+        this.#options,
+      )
       const items = metas.map((dict) => new SearchItem(this, dict as ItemVariant))
       return [Math.max(ids.length - limit, 0), await Promise.all(items)]
     } catch (error) {
@@ -118,7 +123,12 @@ export class SearchProvider extends createProxyClass(SearchProvider2Inteface) {
 
   async launch(text: string) {
     try {
-      await this.LaunchSearch([text], Date.now() / 1000)
+      await call(
+        this.#interface,
+        "LaunchSearch",
+        [[text], Date.now() / 1000],
+        this.#options,
+      )
     } catch (error) {
       this.logError(error)
     }
@@ -126,7 +136,12 @@ export class SearchProvider extends createProxyClass(SearchProvider2Inteface) {
 
   async activate(item: SearchItem, text?: string) {
     try {
-      await this.ActivateResult(item.id, text ? [text] : [], Date.now() / 1000)
+      await call(
+        this.#interface,
+        "ActivateResult",
+        [item.id, text ? [text] : [], Date.now() / 1000],
+        this.#options,
+      )
     } catch (error) {
       this.logError(error)
     }

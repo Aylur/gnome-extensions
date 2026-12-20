@@ -73,7 +73,7 @@ You can open the picker window through D-Bus:
 ```sh
 gdbus call \
   --session \
-  --dest org.gnome.Shell.Extensions.Gnofi \
+  --dest org.gnome.Shell \
   --object-path /org/gnome/Shell/Extensions/Gnofi \
   --method org.gnome.Shell.Extensions.Gnofi.Extension.Open \
   "" # text to fill the text entry
